@@ -1,0 +1,30 @@
+# AES50 FPGA 开发框架
+
+当前提供可综合的 24 bit 立体声 PCM 回环和自检仿真。正式 AES50 收发、时钟同步、PHY 和 Codec 接口、板级顶层及引脚约束待根据目标板卡实现。
+
+| 路径 | 用途 |
+| --- | --- |
+| [rtl/](rtl/) | 同一时钟域内的 PCM 回环 |
+| [sim/](sim/) | SystemVerilog 测试台与共用源文件清单 |
+| [vivado/](vivado/) | 指定 FPGA 器件后生成工程 |
+| [上板验证](docs/board-bringup.md) | 硬件选择、调试点与逐阶段判据 |
+| [音频验收](docs/audio-acceptance.md) | 正弦波测量、MP3 听测与记录模板 |
+
+## Linux 仿真
+
+在仓库根目录运行任一目标。Verilator 路径需要支持 --binary 和 --timing 的版本及对应 C++ 工具链，VCS 路径需要可用的许可证。
+
+~~~bash
+make sim-verilator
+make sim-vcs
+~~~
+
+仿真以 48 kHz 样点间隔计算左右声道正弦 PCM（1 kHz / 1.5 kHz），覆盖零值、满幅边界和下游暂停。测试台比对 4800 对样本的数值、声道和顺序，并检查等待期间数据稳定。仿真握手时钟与实际音频采样时钟独立。可用 make sim-iverilog 做同一套回归。
+
+## Vivado 工程
+
+~~~bash
+vivado -mode batch -source vivado/create_project.tcl -tclargs FPGA_PART
+~~~
+
+将 FPGA_PART 替换为完整器件号。工程生成到 build/vivado/，当前顶层为 pcm_loopback。待加入板级顶层、XDC 和实际 I/O 后再生成上板 bitstream。

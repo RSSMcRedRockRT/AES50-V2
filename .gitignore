@@ -1,0 +1,12 @@
+/build/
+/.Xil/
+*.jou
+*.log
+*.vcd
+*.wdb
+*.bit
+*.ltx
+/.idea/
+/ucli.key
+/csrc/
+/obj_dir/
