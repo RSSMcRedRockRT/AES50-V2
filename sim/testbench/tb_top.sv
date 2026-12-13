@@ -39,6 +39,11 @@ module tb_top #(parameter bit FAULT = 0);
     timeunit 1ns; timeprecision 1fs;
     localparam realtime AUDIO_PERIOD = 1000000000.0/49152000;
     localparam int SAMPLES = FAULT ? 8239 : 4139;
+`ifdef AES50_VIVADO_PROJECT
+    localparam VECTOR_PREFIX = "";
+`else
+    localparam VECTOR_PREFIX = "sim/vectors/";
+`endif
     logic audio_clk = 0, rmii_clk = 0, reset = 1, connected = 1;
     always #(AUDIO_PERIOD/2) audio_clk = ~audio_clk;
     always #10 rmii_clk = ~rmii_clk;
@@ -94,8 +99,8 @@ module tb_top #(parameter bit FAULT = 0);
     end
 
     initial begin
-        if (FAULT) $readmemh("sim/vectors/top_fault.hex", reference_data);
-        else $readmemh("sim/vectors/top_normal.hex", reference_data);
+        if (FAULT) $readmemh({VECTOR_PREFIX, "top_fault.hex"}, reference_data);
+        else $readmemh({VECTOR_PREFIX, "top_normal.hex"}, reference_data);
         repeat (6) @(negedge audio_clk);
         reset = 0;
         for (int tick = 0; tick < SAMPLES; tick++) begin

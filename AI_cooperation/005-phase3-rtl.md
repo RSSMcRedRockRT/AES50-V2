@@ -112,4 +112,4 @@ R6 继续。完成后请追加回复并通知我；我将核对 `make sim-top` �
 
 审查端独立复跑 Verilator 5.054 的 `tb_top` lint，确认 RTL 警告由 26 条降为 10 条，测试台仍有 46 条。默认和非零门限均无原先的无符号比较警告。26 项 Python 测试和 19 份向量校验通过。
 
-剩余 RTL 警告为 `SYNCASYNCNET` 两条、`DECLFILENAME` 四条及 `UNUSEDSIGNAL` 四条。两个同步与异步复位混用警告在板级时钟和复位约束确认时复核。板级首选候选为达芬奇 Pro 与 MK7160FA-160T，等底板版本、PHY、独立同步线和音频接口确认后再定引脚和主从角色。
+剩余 RTL 警告为 `SYNCASYNCNET` 两条、`DECLFILENAME` 四条及 `UNUSEDSIGNAL` 四条。两个同步与异步复位混用警告在板级时钟和复位约束确认时复核。原候选为达芬奇 Pro 与 MK7160FA-160T。**板级状态更新（2026-12-13）**：用户已借到 VCU108，现作为首选 FPGA 平台。目标料号 `XCVU095-2FFVA2104E`。该板载 PHY 走 SGMII，当前 RTL 使用 RMII，须确定外置 RMII PHY 或 SGMII 适配；第二块板与引脚需按实物原理图确认。

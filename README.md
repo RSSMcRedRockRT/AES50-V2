@@ -29,8 +29,11 @@ make sim-vcs
 
 ## Vivado 工程
 
+当前主板目标是 VCU108，FPGA part 为 `xcvu095-ffva2104-2-e`。分别生成发送端和接收端 Vivado 工程：
+
 ~~~bash
-vivado -mode batch -source vivado/create_project.tcl -tclargs FPGA_PART
+vivado -mode batch -source vivado/create_board_project.tcl -tclargs tx xcvu095-ffva2104-2-e
+vivado -mode batch -source vivado/create_board_project.tcl -tclargs rx xcvu095-ffva2104-2-e
 ~~~
 
-将 FPGA_PART 替换为完整器件号。工程生成到 build/vivado/，当前顶层为 pcm_loopback。待加入板级顶层、XDC 和实际 I/O 后再生成上板 bitstream。
+工程生成到 `build/vivado/发送板/` 和 `build/vivado/接收板/`，综合顶层为 `aes50_endpoint`。当前工程包含 RTL、仿真测试台和逻辑时钟约束。VCU108 板级引脚、I/O 标准、外接 RMII PHY、同步前端和 Codec 尚未接入。板载 RJ45 使用 SGMII PHY，而当前 RTL 是 RMII。取得第二块板和确定接口硬件后，补充板级顶层与 XDC，完成时序检查和 bitstream 生成。
