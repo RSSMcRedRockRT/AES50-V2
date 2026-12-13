@@ -1,10 +1,12 @@
 # AES50 FPGA 开发框架
 
-当前提供可综合的 24 bit 立体声 PCM 回环和自检仿真。正式 AES50 收发、时钟同步、PHY 和 Codec 接口、板级顶层及引脚约束待根据目标板卡实现。
+当前提供 AES50 软件参考模型和 48 kHz、24 bit 立体声双向 RTL。主从同步、音频组帧与解帧、RMII 收发及跨时钟域传输已通过仿真。目标板集成、实物时钟恢复和模拟音频验收待上板验证。
 
 | 路径 | 用途 |
 | --- | --- |
-| [rtl/](rtl/) | 同一时钟域内的 PCM 回环 |
+| [rtl/](rtl/) | AES50 主从端点、同步、I²S、组帧与解帧及 RMII 收发 |
+| [docs/SPEC/](docs/SPEC/README.md) | 需求、架构、时序和验证规格 |
+| [sw/](sw/README.md) | 软件参考模型、参考向量和测试 |
 | [sim/](sim/) | SystemVerilog 测试台与共用源文件清单 |
 | [vivado/](vivado/) | 指定 FPGA 器件后生成工程 |
 | [上板验证](docs/board-bringup.md) | 硬件选择、调试点与逐阶段判据 |
@@ -20,6 +22,10 @@ make sim-vcs
 ~~~
 
 仿真以 48 kHz 样点间隔计算左右声道正弦 PCM（1 kHz / 1.5 kHz），覆盖零值、满幅边界和下游暂停。测试台比对 4800 对样本的数值、声道和顺序，并检查等待期间数据稳定。仿真握手时钟与实际音频采样时钟独立。可用 make sim-iverilog 做同一套回归。
+
+运行 `make sim-demo` 可独立检查两个演示模块。`pcm_test_tone` 需要外部提供 48 kHz 采样脉冲，输出 1 kHz、24 bit 正弦 PCM。`rmii_tx` 接收已组装的 MAC 帧字节，在 50 MHz 时钟下发送，自动加前导码、FCS 和帧间隔。测试覆盖波形样本、线序、CRC 和发送断供恢复。
+
+`make sim-top` 运行双板正常和故障场景，对照软件模型逐样本校验双向 PCM。`make check-vectors` 核对参考向量。
 
 ## Vivado 工程
 
