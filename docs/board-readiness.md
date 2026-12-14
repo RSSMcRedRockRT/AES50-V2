@@ -12,23 +12,25 @@ VCU108 的 RJ45 板载 PHY 为 Marvell M88E1111，FPGA 侧使用 SGMII。UltraZe
 
 ## VCU108 套件配件确认
 
-用户提供的 VCU108 Quick Start Guide 照片显示套件包含原配电源、USB 线、以太网线、SMA 线、两块 FMC 回环板、PCIe 回环板和 QSFP 回环模块。它们可以用于 VCU108 上电、自检、JTAG 下载和接口回环。已购 Cat5 线可作为 AES50 台架线缆备用。照片中的 Vivado voucher 属于随套件提供的历史授权凭证，当前机器已有 Vivado 和许可证服务，不需要为本项目再次购买 Vivado。
+用户提供的 VCU108 Quick Start Guide 列出了原配电源、USB 线、以太网线、SMA 线、两块 FMC 回环板、PCIe 回环板和 QSFP 回环模块。借用时以盒内实际配件为准，首次上板优先找齐原配电源和 USB 数据线。回环附件用于对应接口的自检。已购 Cat5 线可用于短线台架。本机已有 Vivado 和许可证服务。
+
+VCU108 的原理图和 Master XDC 随 [AMD XTP405](https://docs.amd.com/v/u/en-US/VCU108-Schematics-XTP405) 提供。[Avnet 载板原理图](https://www.avnet.com/fsp/opasdata/d120001/medias/docus/190/PRJ-US3CAR-1-01-02-Schematic-Prints.pdf#page=11) 第 11 页列出 UltraZed-EV 的 JA1、JA2 PL Pmod 接线，图纸标为 PCB Rev 1、BOM 01、Variant 02。按实物版本核对后，用原厂 XDC 对照 FPGA 封装脚。
 
 ## 采购清单
 
 | 用途 | 数量与型号 | 下单或借用条件 |
 | --- | --- | --- |
-| 线材和现有仪器 | **已具备或随板提供**：Cat5 网线、VCU108 原配电源、USB 线、SMA 线、示波器。**可能需要补**：2–4 根 3.5 mm 音频线或信号源到模块的转接线、两端各一套杜邦/排针跳线。 | 先根据 PCM1808、PCM5102A、LAN8720 实物排针购买对应母对母或母对公线。VCU108 套件的电源、JTAG USB、以太网线和 SMA 线不需要重复购买。单线验收使用四对全通网线。 [AES50 物理层](https://aes.org/project-status/aes50-r/) |
+| 线材和仪器 | 已有 Cat5 网线和示波器。先清点两板原配电源和 JTAG 数据线，优先借用函数发生器。缺件时补短排针线、信号源到 ADC 的转接线及 DAC 到示波器的测量线。 | 按模块排针间距、针座公母和实际插口选线。短排针线用于台架，50 MHz RMII 接线质量需实测。 |
 | 立体声 ADC/DAC | 已购 PCM1808 带晶振模块 2 块、PCM5102A 模块 2 块。首轮每板先接 1 块 DAC，PCM1808 主端接 1 块作为时钟源和模拟输入，另一块 ADC 预留。 | 到货后逐块确认模块针脚、供电、逻辑电平、PCM1808 晶振频率及 MCK 方向、MD0/MD1 模式和 PCM5102A 的 FMT/XSMT/SCK 配置。首轮不把两个独立 ADC 晶振同时当作同步采样时钟。PCM5102A 可由 BCLK+LRCK 三线模式工作，板级验证其实际模块的 SCK 配置。 [PCM1808 数据手册](https://www.ti.com/lit/ds/symlink/pcm1808.pdf) · [PCM5102A 数据手册](https://www.ti.com/lit/ds/symlink/pcm5102a.pdf#page=25) |
 | 双板 RMII 数据口 | 已购 LAN8720 模块 2 块，计划每块 FPGA 的 PL 接 1 块。 | 模块版本、针脚、供电和时钟跳线需实物核对。每端 LAN8720 与本地 FPGA RMII MAC 按模块配置共享或正确分配 50 MHz REF_CLK。以太网链路两端不需要共用同一个 50 MHz 时钟。核对 VCU108 Pmod 的电平转换、UltraZed PL Pmod 的 Bank 电压和模块 I/O 电平后再制作线束。先各自完成 MDIO 读 PHY ID、RMII loopback 和以太网收发，再接双板。PHY 的 RJ45 数据口只用于分线台架，AES50 同步前端仍另行连接。 [LAN8720A 产品资料](https://www.microchip.com/en-us/product/LAN8720A) |
-| AES50 同步线前端 | **暂缓采购**。每端需要同步线收发、方向控制、终端和恢复时钟电路。 | 当前 LAN8720 只解决 100BASE-TX 数据口，不能承载 AES50 独立同步线。等两块板的 PL 引脚和电平确定后，再按原理图采购差分收发器、终端、RJ45/磁性器件或采用可测的短线分立前端。 [参考前端设计](https://github.com/YetAnotherElectronicsChannel/AES50/tree/60e772eda29255a76d9534b8647d04de1b76c80c/Hardware%20Design) |
-| 音频时钟 | 主端 1 路 49.152 MHz 本地参考，从端 1 套恢复电路。候选分别为 ECS `ECS-3225MV-491.52-CN-TR` 和 Cirrus `CS2600-CN`。 | 可先借用信号源提供共同的参考验证数字通路。独立恢复方案需验证从端以 3.072 MHz 同步为频率参考乘 16、短长脉冲通过、失锁静音和重锁。旧参考板的 CS2100 已停产。CS2600 评估子卡依赖配套母板，采购评估套件前先核对整套物料。 [ECS 振荡器](https://ecsxtal.com/products/oscillators/surface-mount-oscillators/ecs-3225mv-491-52-cn-tr/) · [Cirrus CS2600](https://www.cirrus.com/products/cs2600) · [CS2100 停产说明](https://www.cirrus.com/products/cs2100) |
+| AES50 同步线前端 | 两端各需 1 套差分同步收发前端，从端另需 1 套时钟恢复。 | 按前端原理图确定物料后再采购。最终单线前端需把 100BASE-TX 数据和独立音频同步接到同一 RJ45。 [参考前端设计](https://github.com/YetAnotherElectronicsChannel/AES50/tree/60e772eda29255a76d9534b8647d04de1b76c80c/Hardware%20Design) |
+| 音频时钟 | 主端优先评估已购 PCM1808 模块晶振能否引出，供 FPGA 生成 49.152 MHz。从端恢复时钟的候选为 Cirrus CS2600。 | 核对主端 MCK 的频率、电平和引出方式。从端方案需验证 3.072 MHz 到 49.152 MHz 倍频、短长脉冲、失锁静音和重锁。选评估套件前核对配套母板。 [PCM1808 数据手册](https://www.ti.com/lit/ds/symlink/pcm1808.pdf) · [Cirrus CS2600](https://www.cirrus.com/products/cs2600) |
 
 临时共用音频参考只用于尽早验证双向数字收发和左右声道。随后用独立差分同步线和从端恢复时钟验证失锁、回送及重连，再把同步和数据合入同一根网线。验收流程以 [上板验证](board-bringup.md) 和 [音频验收](audio-acceptance.md) 为准。
 
 ## 已购模块的台架推进
 
-1. 拍摄两种模块各自正反面和排针丝印。记录 PCM1808 晶振标记、可配置跳线、LAN8720 模块 PCB 版本及其 50 MHz 时钟选择电阻/跳线，不要只凭芯片型号套用模块针序。
+1. 用订单商品页或三种模块的正反面照片匹配排针和供电。记录 PCM1808 晶振标记、可配置跳线，以及 LAN8720 模块 PCB 版本和 50 MHz 时钟选择电阻或跳线。
 2. VCU108 和 UltraZed-EV 分别先做独立 I/O 工程。验证 PCM1808 MCK、BCK、LRCK、DOUT，PCM5102A BCK、LRCK、DIN 与模拟输出，再验证 LAN8720 的 50 MHz、MDC/MDIO、CRS_DV、RXD、TX_EN、TXD。此阶段不接两块板之间的线。
 3. 每块 LAN8720 按本模块配置与所在 FPGA 端点提供有效的 RMII 50 MHz 时钟。两端链路时钟可独立。先证明各端本地 PHY 与 FPGA 收发正常，再用短 Cat5e 做双板数字回环。
 4. 两个 PCM5102A 可分别作为两板的模拟播放监视口。PCM1808 第二块先留作备件，只有确认从端 ADC 的采样时钟能由恢复时钟驱动后，才用于从端模拟输入。

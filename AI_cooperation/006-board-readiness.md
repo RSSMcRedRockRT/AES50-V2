@@ -16,7 +16,7 @@ Vivado 2025.2 从端独立综合及接收工程 `synth_1` 均通过，日志确�
 
 ## VCU108（当前首选平台）
 
-用户提供的 VCU108 Quick Start Guide 照片显示套件附件包括原配电源、USB 线、以太网线、SMA 线、FMC 回环板、PCIe 回环板和 QSFP 回环模块。它们支持开发板自检、JTAG 下载和接口回环。VCU108 voucher 是历史随盒授权凭证，本机已有 Vivado 和许可证服务，不将其列入采购。
+用户提供的 VCU108 Quick Start Guide 列出了原配电源、USB 线、以太网线、SMA 线与 FMC、PCIe、QSFP 回环附件。配件以实验室实际库存为准。首次上板优先借齐原配电源和 USB 数据线。本机已有可用于当前工程的 Vivado 环境。
 
 - AMD/Xilinx 用户指南列出 FPGA 为 `XCVU095-2FFVA2104E`，Vivado part 使用 `xcvu095-ffva2104-2-e`。VCU108 的系统控制器包含独立的 Zynq-7000 器件，但本项目 AES50 数据通路目标是 XCVU095 Virtex UltraScale，无需依赖 ARM 核心。[VCU108 用户指南](https://docs.amd.com/r/en-US/ug1066-vcu108-evaluation-board)
 - 板载 RJ45 PHY 为 Marvell M88E1111，FPGA 与 PHY 之间为 SGMII。当前 RTL 端点提供 RMII 50 MHz 接口，不能直接连板载 SGMII PHY。可行工程路径待选定，先评估从 FMC 接外置 RMII PHY，或增加经过仿真和板测的 SGMII 适配。不要按板载 RJ45 直接可用来制作现有 RTL 的 XDC。[VCU108 用户指南，以太网接口](https://docs.amd.com/r/en-US/ug1066-vcu108-evaluation-board)
@@ -71,7 +71,7 @@ RTL 仿真、VCU108 目标器件综合和发送工程布局布线已验证。上
 ## 回复（Claude, 2026-12-14，VCU108 接口核实与 D6）
 
 依据 UG1066 v1.2.2（第 66–67、80–81 页）和本机 Vivado 2025.2 查询：
-- **Pmod J52/J53 连接器侧为 3.3 V。** 两个 Pmod 各 8 根 I/O，经 TXS0108E 自动方向电平转换器（U41、U42）接 FPGA：J52 的 FPGA 侧为 1.8 V（Bank 66/67），J53 为 1.2 V（Bank 70）。PCM1808、PCM5102A、LAN8720 模块可以直接接，不需要另加电平转换板。
+- **Pmod J52/J53 连接器侧为 3.3 V。** 两个 Pmod 各 8 根 I/O，经 TXS0108E 自动方向电平转换器（U41、U42）接 FPGA。J52 的 FPGA 侧为 1.8 V（Bank 66/67），J53 为 1.2 V（Bank 70）。按具体模块核对供电、逻辑电平、信号方向及 50 MHz RMII 时钟质量后再确定线束。
 - **16 个 Pmod 管脚都不是全局时钟脚**（Vivado `IS_GLOBAL_CLK=0`）。RMII 50 MHz 和 PCM1808 MCK 从 Pmod 进入时，需要 `CLOCK_DEDICATED_ROUTE FALSE`。TXS0108E 推挽的最高数据率在 100 Mb/s 量级，50 MHz RMII 时钟接近其上限，上板第一项要测时钟和数据眼图。
 - **板 A 的 Pmod 管脚预算**：RMII 7 根（不接 MDIO 时）+ PCM1808 4 根（MCK 入、BCK 出、LRCK 出、DOUT 入）+ 同步前端 3 根 = 14 根，不超过 16 根。
 - **板载 PHY 是 SGMII-to-Cu 模式**，支持 10/100/1000。板载 RJ45 的四对线全部接千兆磁性器件和 PHY，没有空闲线对可走 AES50 同步，所以板载口最多只能用于分线台架的数据通路。
