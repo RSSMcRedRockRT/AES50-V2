@@ -29,11 +29,11 @@ make sim-vcs
 
 ## Vivado 工程
 
-当前主板目标是 VCU108，FPGA part 为 `xcvu095-ffva2104-2-e`。分别生成发送端和接收端 Vivado 工程：
+暂定 VCU108 为发送板（主端，`xcvu095-ffva2104-2-e`），Avnet UltraZed-EV 为接收板（从端，`xczu7ev-fbvb900-1-i`）。两端均双向收发。用户提供的套件标识为 `AES-ZU7EV-1-SK-G Rev 1.0`。接收工程采用 Avnet 板卡定义的器件，核心板与底板各自的版本待核实。在对应工程目录尚不存在时运行下列命令。
 
 ~~~bash
 vivado -mode batch -source vivado/create_board_project.tcl -tclargs tx xcvu095-ffva2104-2-e
-vivado -mode batch -source vivado/create_board_project.tcl -tclargs rx xcvu095-ffva2104-2-e
+vivado -mode batch -source vivado/create_board_project.tcl -tclargs rx xczu7ev-fbvb900-1-i
 ~~~
 
-工程生成到 `build/vivado/发送板/` 和 `build/vivado/接收板/`，综合顶层为 `aes50_endpoint`。当前工程包含 RTL、仿真测试台和逻辑时钟约束。VCU108 板级引脚、I/O 标准、外接 RMII PHY、同步前端和 Codec 尚未接入。板载 RJ45 使用 SGMII PHY，而当前 RTL 是 RMII。取得第二块板和确定接口硬件后，补充板级顶层与 XDC，完成时序检查和 bitstream 生成。
+工程生成到 `build/vivado/发送板/` 和 `build/vivado/接收板/`。综合顶层为 `aes50_endpoint`，包含 RTL、仿真测试台和逻辑时钟约束。VCU108 板载网口使用 SGMII。UltraZed-EV 板载 Marvell 88E1512 通过 RGMII 接处理器侧 MIO。现有 RMII 端点需外接 PL PHY 和同步前端。生成可下载比特流前还需完成板级顶层、引脚和电平约束及时序验证。见[板卡证据](AI_cooperation/006-board-readiness.md)。

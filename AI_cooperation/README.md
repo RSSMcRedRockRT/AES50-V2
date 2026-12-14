@@ -34,4 +34,5 @@
 | 002 | [AES50 独立线协议证据](002-wire-evidence.md) | 已结论，独立采集待用户 D3 |
 | 003 | [R1–R10 复查与新意见 C1–C4](003-recheck-r1-r10.md) | 已关闭，C2 待 D2 |
 | 004 | [阶段二：软件模拟器跑通（T1–T5）](004-phase2-simulator.md) | 已完成，T1–T5 审查通过 |
-| 005 | [阶段三：RTL](005-phase3-rtl.md) | Codex 执行中 |
+| 005 | [阶段三：RTL](005-phase3-rtl.md) | 完成，R1–R6 审查通过 |
+| 006 | [板卡证据与上板准备](006-board-readiness.md) | 进行中，VCU108 接口已核实，D6 已定 |

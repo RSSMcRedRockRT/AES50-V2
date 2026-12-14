@@ -9,7 +9,7 @@ RJ45 -> PHY -> RMII RX 与 MAC FCS -> AES50 解帧和音频块校验
     -> RMII 到音频 CDC -> 固定节拍播放 -> Codec DAC
 RJ45 时钟 A <-> 差分前端 A [clk_a_rx, clk_a_tx, clk_a_tx_en]
 RJ45 时钟 B <-> 差分前端 B [clk_b_rx, clk_b_tx, clk_b_tx_en]
-主端本地晶振 -> 板级时钟链 -> 主端 1024*fs
+主端本地晶振（首轮为 PCM1808 模块晶振，D6）-> MCK -> FPGA MMCM -> 主端 1024*fs
 A_RX/B_RX -> MDI-X RX 选择 -> ASSM 检测、回送监测或从端 PLL 参考
 从端 PLL 参考 -> 从端恢复 1024*fs
 各端 1024*fs -> WS、BCLK、MCLK -> ADC/DAC 与本地 PCM 域

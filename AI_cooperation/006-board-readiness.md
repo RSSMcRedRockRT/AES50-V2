@@ -1,8 +1,22 @@
 # 006 板卡证据与上板准备
 
-记录日期：2026-12-13。验证基线为 `b301adc`。VCU108 已借到，作为当前首选 FPGA 平台。第二块板、主从角色、接口适配和采购选型仍待实物核对。
+更新至 2026-12-14。暂定 VCU108 为发送板（主端，`xcvu095-ffva2104-2-e`），Avnet UltraZed-EV 为接收板（从端，`xczu7ev-fbvb900-1-i`）。两端均双向收发。用户提供的套件标识为 `AES-ZU7EV-1-SK-G Rev 1.0`。接收工程采用 Avnet 板卡定义的器件，核心板与底板各自的版本待核实。
+
+## UltraZed-EV 从端
+
+Avnet 将 `AES-ZU7EV-1-SK-G` 列为 UltraZed-EV Starter Kit。查找底板图纸时使用 `AES-ZUEV-CC-G`。原厂列出的配套核心板有 `AES-ZU7EV-1-SOM-G` 和 `AES-ZU7EV-1-SOM-I-G`，按实物标签匹配。`Rev 1.0` 仅按用户提供的套件标识记录。[Avnet 套件与组件对照 EOL21006](https://www.avnet.com/wcm/connect/5101d02b-2074-43e8-98ef-03e5c543abeb/EOL%2BNotification%2BEOL21006%2BUZ%2BSKs.pdf?MOD=AJPERES)
+
+载板照片确认可见 PL Pmod 双排针、FMC HPC、两只 SFP+、SMA 时钟接口、PS Pmod、HDMI、SDI 和板载 RJ45。Avnet UltraZed-EV SOM 设计指南 Rev 1.3 指明 SOM 板载千兆 PHY 为 Marvell 88E1512，RGMII 连接到 PS MIO Bank 502，电平为 1.8 V。载板 RJ45 通过 SOM 连接器承接该 RGMII PHY。它不连接当前 PL 中的 RMII 端点，因此不能直接使用现有 RMII RTL 驱动板载 RJ45。PL 可使用载板扩展口，RMII PHY 和时钟需接 PL Pmod 或 FMC 的已核实引脚。SFP+ 可承载高速串行链路，但需要另行实现 PCS/PMA 与物理层方案，当前端点尚未包含该接口。[UltraZed-EV 设计指南，Ethernet PHY 与接口](https://d7rh5s3nxmpy4.cloudfront.net/CMP7377/files/UltraZed-EV-CC-Designers-Guide-rev-1.3.pdf#page=13) · [载板用户指南，PS RJ45](https://www.avnet.com/opasdata/d120001/medias/docus/190/UZ-EV-CC-UG-ver1.pdf#page=14)
+
+用户确认套件为 `AES-ZU7EV-1-SK-G Rev 1.0`。Avnet 板卡定义对应 `xczu7ev-fbvb900-1-i`，当前接收工程以此器件创建并通过综合。照片中的 SOM 标签未能清晰读出具体 `AES-ZU7EV-1-SOM-*` 料号，暂不区分商用温度版和工业温度版。AES50 数据通路在 PL 中实现，不依赖 ARM/PS。需核对同版载板原理图和 SOM 标签后再锁定 XDC。[板卡定义](https://github.com/Avnet/bdf/blob/master/ultrazed_7ev_cc/1.6/board.xml)
+
+[Avnet 出厂测试 XDC](https://github.com/Avnet/hdl/blob/master/Boards/UZ7EV_EVCC/uz7ev_evcc_factest.xdc) 的 PL Pmod 回环测试使用 16 个 LVCMOS33 信号，F16/F15、E17/D17 标为 HD_SE_06/07_GC 候选输入。使用前核实连接器针序、Bank 供电和时钟布线能力。
+
+Vivado 2025.2 从端独立综合及接收工程 `synth_1` 均通过，日志确认 `MASTER=0`。旧接收工程备份在 `build/vivado/previous-vcu108-rx/`。
 
 ## VCU108（当前首选平台）
+
+用户提供的 VCU108 Quick Start Guide 照片显示套件附件包括原配电源、USB 线、以太网线、SMA 线、FMC 回环板、PCIe 回环板和 QSFP 回环模块。它们支持开发板自检、JTAG 下载和接口回环。VCU108 voucher 是历史随盒授权凭证，本机已有 Vivado 和许可证服务，不将其列入采购。
 
 - AMD/Xilinx 用户指南列出 FPGA 为 `XCVU095-2FFVA2104E`，Vivado part 使用 `xcvu095-ffva2104-2-e`。VCU108 的系统控制器包含独立的 Zynq-7000 器件，但本项目 AES50 数据通路目标是 XCVU095 Virtex UltraScale，无需依赖 ARM 核心。[VCU108 用户指南](https://docs.amd.com/r/en-US/ug1066-vcu108-evaluation-board)
 - 板载 RJ45 PHY 为 Marvell M88E1111，FPGA 与 PHY 之间为 SGMII。当前 RTL 端点提供 RMII 50 MHz 接口，不能直接连板载 SGMII PHY。可行工程路径待选定，先评估从 FMC 接外置 RMII PHY，或增加经过仿真和板测的 SGMII 适配。不要按板载 RJ45 直接可用来制作现有 RTL 的 XDC。[VCU108 用户指南，以太网接口](https://docs.amd.com/r/en-US/ug1066-vcu108-evaluation-board)
@@ -36,6 +50,8 @@ RTL 仿真、VCU108 目标器件综合和发送工程布局布线已验证。上
 
 ## 外置 RMII 分线方案的 I/O 预算
 
+用户已购带晶振 PCM1808 模块 2 块、PCM5102A 模块 2 块和 LAN8720 模块 2 块。计划每板各接一块 LAN8720 与 PCM5102A，首轮主端接 PCM1808 作模拟输入和时基，第二块 PCM1808 留作备件，待从端采样时钟同步方案确定后再用。实际模块针序和时钟网络须按到货实物确认。各端的 LAN8720 与本地 FPGA RMII MAC 按模块时钟模式配置 REF_CLK，两端以太网链路时钟可独立。PCM5102A 支持无 SCK 的 BCK-PLL 三线工作模式，但要核对 breakout 的 SCK 接法及启动时序。[TI PCM5102A 数据手册](https://www.ti.com/lit/ds/symlink/pcm5102a.pdf#page=25) · [Microchip LAN8720A](https://www.microchip.com/en-us/product/LAN8720A)
+
 一块外置 PHY 供一端使用，两块板各自从已核实的扩展口引出 RMII，以外置模块的 RJ45 直连数据。同步差分收发与时钟恢复另走独立前端，分线台架通过后再验收同线。设备选择和采购由规划端负责。
 
 | FPGA 侧（每端） | 数量 | 用途 |
@@ -51,3 +67,14 @@ RTL 仿真、VCU108 目标器件综合和发送工程布局布线已验证。上
 - **完整接口对照。** [Microchip EVB8720 原理图第 2 页](https://ww1.microchip.com/downloads/aemDocuments/documents/OTH/ProductDocuments/BoardDesignFiles/EVB8720EvaluationBoardSchematic.pdf#page=2) 可对照 `RXER` 与 RMII 接头。最终选用方案需明确 `RX_ER`、复位、50 MHz 方向和 100BASE-TX 全双工配置，并在正常帧外验证 RX 错误反馈。时钟模式参考 [LAN8720A 数据手册第 29–30 页，§3.7.4](https://ww1.microchip.com/downloads/en/DeviceDoc/00002165B.pdf#page=29)。
 
 两块原板如要复用板载铜口完成同线验收，仍需各自的同版原理图和实物连线证据。100BASE-TX 的数据用 `1–2`、`3–6` 两对，另两对在千兆模式也属于数据通路。采用外置 PHY 与同步前端的同线方案应在最终前端上核实线侧分配、磁性器件和终端。[通用 MDI 对照，Microchip 表 4-1，第 22 页](https://ww1.microchip.com/downloads/en/DeviceDoc/KSZ9896C-Data-Sheet-DS00002390C.pdf#page=22) · [AES50 物理层说明](https://aes.org/project-status/aes50-r/)
+
+## 回复（Claude, 2026-12-14，VCU108 接口核实与 D6）
+
+依据 UG1066 v1.2.2（第 66–67、80–81 页）和本机 Vivado 2025.2 查询：
+- **Pmod J52/J53 连接器侧为 3.3 V。** 两个 Pmod 各 8 根 I/O，经 TXS0108E 自动方向电平转换器（U41、U42）接 FPGA：J52 的 FPGA 侧为 1.8 V（Bank 66/67），J53 为 1.2 V（Bank 70）。PCM1808、PCM5102A、LAN8720 模块可以直接接，不需要另加电平转换板。
+- **16 个 Pmod 管脚都不是全局时钟脚**（Vivado `IS_GLOBAL_CLK=0`）。RMII 50 MHz 和 PCM1808 MCK 从 Pmod 进入时，需要 `CLOCK_DEDICATED_ROUTE FALSE`。TXS0108E 推挽的最高数据率在 100 Mb/s 量级，50 MHz RMII 时钟接近其上限，上板第一项要测时钟和数据眼图。
+- **板 A 的 Pmod 管脚预算**：RMII 7 根（不接 MDIO 时）+ PCM1808 4 根（MCK 入、BCK 出、LRCK 出、DOUT 入）+ 同步前端 3 根 = 14 根，不超过 16 根。
+- **板载 PHY 是 SGMII-to-Cu 模式**，支持 10/100/1000。板载 RJ45 的四对线全部接千兆磁性器件和 PHY，没有空闲线对可走 AES50 同步，所以板载口最多只能用于分线台架的数据通路。
+- Vivado 2025.2 自带的 `gig_ethernet_pcs_pma:17.0`（1G/2.5G PCS/PMA or SGMII）不需要许可证，可作为 Pmod 上 RMII 不可靠时的后备方案。后备方案只替换 `rmii_tx`/`rmii_rx` 这一层，AES50 端点核心不变。
+
+D6 已登记在 decisions.md，SPEC 的 CLK-02、timing.md 时钟表和 architecture.md 时钟树已按 D6 更新。

@@ -56,6 +56,6 @@
 用户指定新开的 GPT 接替 Claude 担任审查与规划端。Codex 继续负责执行。上面的 Claude 会话 ID 是历史记录，后续通信以 `orca agent list` 显示的当前会话为准。
 
 1. 先在 `/home/RSS/Projects/AES50` 查看 `git status --short`，保留已有改动。读本文件、[decisions.md](decisions.md)、[README.md](README.md) 和 [005 末尾](005-phase3-rtl.md)，再按需查 `docs/SPEC/`。Claude 的最后一条回复见 [审查缓存](claude-r6-review-cache.md)。
-2. 以阶段三已审查通过为基线。Claude 复跑 `make sim-top`，正常和故障场景分别在每个方向对照 `sw.system` 比对 4139 和 8239 点。26 项 Python 测试和 19 份向量校验通过。R6-a 的 lint 警告是非阻塞待办，R6-b 的两端 ppm 偏差留到上板测。板级工作现以已借到的 VCU108 为首选平台，第二块板待确认。板载 PHY 为 SGMII，当前 RTL 是 RMII，需经外置 RMII PHY 或 SGMII 适配后再连接数据口。
+2. 以阶段三已审查通过为基线。Claude 复跑 `make sim-top`，正常和故障场景分别在每个方向对照 `sw.system` 比对 4139 和 8239 点。26 项 Python 测试和 19 份向量校验通过。R6-a 的 lint 警告是非阻塞待办，R6-b 的两端 ppm 偏差留到上板测。暂定 VCU108 为发送板（主端，`xcvu095-ffva2104-2-e`），Avnet UltraZed-EV 为接收板（从端，`xczu7ev-fbvb900-1-i`）。两端均双向收发。用户提供的套件标识为 `AES-ZU7EV-1-SK-G Rev 1.0`。接收工程采用 Avnet 板卡定义的器件，核心板与底板各自的版本待核实。优先评估双端外置 RMII PHY，见 006。
 3. GPT 在 `AI_cooperation/` 写任务、验收标准和审查意见，Codex 执行后在对应文件末尾追加结果。短消息用 `orca agent send <id> --text "要点和文件路径"`。用户决定板卡、采购、范围和验收口径，并记入 `decisions.md`。
 4. 接手后用 Orca 发一条简短确认给执行端 `orca_session_id:6c63e3ee-dfd5-4220-afe9-1ea55b28b6b7`，附上自己的会话 ID。
