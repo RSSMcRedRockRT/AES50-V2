@@ -75,3 +75,9 @@
 `create_board_project.tcl` 第五参数为歌曲生成目录。歌曲版导出 `build/artifacts/vcu108-music/`，使用 `program_board.tcl -tclargs tx-music` 下载，接收板沿用当前比特流。10 秒合成和弦版综合、实现、bitgen 通过，WNS/WHS/WPWS +0.166/+0.031/+0.080 ns，BRAM 690/1728。保留 PCS CDC-1/13 与非 GCIO MCK PLCK-58，详情见报告。当前音源为人工生成夹具，验收歌曲等待用户提供，听感和双板完整歌曲链路待实测。
 
 `make sim-music` 覆盖播放器字序/循环/结束/复位/单字 ROM，正常运行 967 对样本经 bench core、双向桥和接收端 I2S 解码后与输入 PCM 逐位一致，恢复后再校验 487 对。独立 Python 转换测试和原有模型测试共 30 项通过。原有端点正常/故障/桥接回归、19 份参考向量、组件和 ±200 ppm 桥接检查通过。12.288 MHz 板级时钟仿真通过。歌曲模式操作入口为 `docs/music-demo.md`。
+
+## 2026-12-16 用户歌曲构建
+
+用户已提供 `music/Feint - My Sunset.mp3` 和同名 `.flac`。MP3 解码为 44.1 kHz 双声道约 326.12 秒。FLAC 文件当前不能识别有效采样率、声道和 PCM，因此采用 MP3。选开头 0–10 秒，转换为 480000 对 48 kHz/24 位立体声采样，头尾 10 ms 淡变。实际歌曲版已重新综合、布局布线并导出至 `build/artifacts/vcu108-music/`，该目录的 `song.json`、`reference.wav` 和 `release.json` 绑定本次歌曲内容和比特流。接收板使用 `ultrazed-aes50` 版本。
+
+新增 `python3 -B -m sim.music_regression --song build/music`，支持歌曲开头静音，直接检查播放 PCM 的固定延迟并从 I2S 捕获样本。完整 ROM 加速播放两轮共 960007 对核对通过，开头 4096 对通过 bench core/桥接/I2S 逐位比较，断线恢复后再核对 4096 对。完整歌曲的现场听感待两板及模块物理连接。当前主机 USB 列表没有开发板调试线，歌曲版尚未实板下载。
