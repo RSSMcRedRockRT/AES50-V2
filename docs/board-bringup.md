@@ -1,6 +1,35 @@
 # 上板验证
 
-目标链路：信号源 → TX ADC / Codec → TX PCM → AES50 发送 → 线缆 → AES50 接收 → RX PCM → RX DAC / Codec → 仪器或音箱。
+## 当前可执行的双板分线演示接线
+
+软件比特流目前按 VCU108 SGMII 主端、UltraZed RMII 从端构建。先按模块丝印和商品图核对针脚，所有信号共地。断电接线，上电前检查 VCC 未误接到信号针。
+
+1. **数据网口**。VCU108 板载 RJ45 用 Cat5e 直连 UltraZed 上 LAN8720 模块的 RJ45。VCU108 不接 LAN8720。UltraZed LAN8720 的 RMII `RXD0/RXD1/CRS_DV/TXD0/TXD1/TX_EN` 依次接 PL Pmod JB 的 2/3/4/7/8/10 针，模块 `REFCLK` 接 JB1，模块 `MDC/MDIO` 在当前从端接 JA8/JA9。模块针脚以 V1142 实物标记为准。该模块的 `nINT/REFCLK` 功能和 50 MHz 时钟跳线需要收货后确认，`REFCLK` 必须配置成向 FPGA 输出。
+2. **时钟和同步**。PCM1808 模块的 12.288 MHz MCK 输出分接 VCU108 J52 针8 和 UltraZed JB针9。VCU108 J52针2 `sync_out` 接 UltraZed JA针7 `sync_in`。UltraZed JA针4 `sync_out` 接 VCU108 J52针4 `sync_in`。两板 GND 相连，短线优先。
+3. **音频输入**。PCM1808 的 BCK/LRCK 接 VCU108 J52 针1/针3，DOUT 接 J52针7。PCM1808 配置为从模式，板上晶振输出 MCK。先不把第二块 PCM1808 接进系统。
+4. **音频输出**。两块 PCM5102A 的 BCK、LCK、DIN 分别接所在 FPGA 的 BCK、LRCK、DAC 数据输出。VCU108 信号来自 J52针1、针3、针5。UltraZed 信号来自 JA针1、针2、针3。DAC 模块供电、FMT/XSMT/SCK 按模块说明和丝印连接。3.5 mm 输出接示波器或音箱。
+
+VCU108 J52针9/10和 UltraZed 两组 Pmod 的针5/11为地。不要用 J52 的 3.3 V 针给模块供电，除非确认该模块 VCC 输入额定值和接线。先测 MCK 频率，再连到两块 FPGA。此方案中的同步仍走独立杜邦线，网线只承载以太网数据，不是最终 AES50 单线方案。
+
+### Bitstream
+
+| 板卡 | 工程 | Bitstream |
+| --- | --- | --- |
+| VCU108 主端，SGMII | [发送板.xpr](../build/vivado/发送板/发送板.xpr) | [vcu108_sgmii_aes50_top.bit](../build/artifacts/vcu108-aes50/vcu108_sgmii_aes50_top.bit) |
+| UltraZed-EV 从端，RMII | [接收板.xpr](../build/vivado/接收板/接收板.xpr) | [ultrazed_aes50_top.bit](../build/artifacts/ultrazed-aes50/ultrazed_aes50_top.bit) |
+
+两个 bitstream 均为 12.288 MHz MCK 配置。时钟、链路协商、桥接整帧处理和跨域复位已有仿真覆盖，布局布线结果及保留警告见[软件结果与时序审核](board-readiness.md#本轮软件结果)。当前主机 JTAG 扫描返回 `No JTAG cable found`，完整端点的下载和音频联调需要两板连接后执行。
+
+完整演示链路为信号源 → VCU108 PCM1808 → FPGA → 板载 RJ45 → Cat5e → UltraZed LAN8720 → FPGA → PCM5102A → 示波器。
+
+下载前连接原配电源和 USB JTAG。默认只连接要下载的板子，执行下列对应命令。脚本自动选择唯一匹配器件，下载后刷新 DONE 状态并核验，只写 FPGA 易失配置。
+
+```sh
+/opt/Xilinx/2025.2/Vivado/bin/vivado -mode batch -nolog -nojournal -source vivado/program_board.tcl -tclargs tx
+/opt/Xilinx/2025.2/Vivado/bin/vivado -mode batch -nolog -nojournal -source vivado/program_board.tcl -tclargs rx
+```
+
+若需保持两板同时连电脑，脚本会逐条 JTAG 链查找目标 FPGA。识别到同型号多个目标时会打印歧义错误，断开多余的同型号板卡后重试。[AMD 下载与 DONE 状态说明](https://docs.amd.com/r/2025.2-English/ug908-vivado-programming-debugging/Programming-the-Hardware-Device)
 
 ## 板级输入
 
@@ -11,19 +40,47 @@
 
 ## VCU108 与 UltraZed-EV 台架准备
 
-暂定 VCU108 为发送板（主端，`xcvu095-ffva2104-2-e`），Avnet UltraZed-EV 为接收板（从端，`xczu7ev-fbvb900-1-i`）。两端均双向收发。用户提供的套件标识为 `AES-ZU7EV-1-SK-G Rev 1.0`。接收工程采用 Avnet 板卡定义的器件，核心板与底板各自的版本待核实。
+暂定 VCU108 为发送板（主端，`xcvu095-ffva2104-2-e`），Avnet UltraZed-EV 为接收板（从端，`xczu7ev-fbvb900-1-e`）。两端均双向收发。套件标识为 `AES-ZU7EV-1-SK-G Rev 1.0`，按 Avnet 商用 SOM 配置使用 `-1-e` 器件等级。
 
-正弦演示计划用信号源向 PCM1808 输入 1 kHz 正弦，VCU108 采集并发送，UltraZed-EV 接收后通过 PL 输出 I²S 给 PCM5102A。示波器 CH1 观察输入，CH2 观察 DAC 对应声道的模拟输出。先确认两测点可共地，探头地夹接信号地。两端外接 PL RMII PHY，短台架另接同步收发和恢复电路。UltraZed-EV 板载 88E1512/RGMII 路径终止于 PS MIO，不属于当前 PL RMII 工程。
+### UltraZed-EV 单板 I/O 自检
 
-已购模块为带晶振 PCM1808 两块、PCM5102A 两块和 LAN8720 两块。模块到手后先拍清 PCB 正反面、排针标注与时钟跳线，再按模块版本制作线束。首轮用主端一块 PCM1808 作输入和音频时基，两板各用一块 PCM5102A 观测输出；第二块 ADC 暂作备件。两块 LAN8720 分别接两板 PL。每端 PHY 与本地 FPGA RMII MAC 按模块时钟模式配置有效的 50 MHz REF_CLK，两端以太网链路时钟可以独立。先分别验证本地 RMII 收发，再连接双板。
+2026-12-15，Vivado 通过绿色 JTAG 模块识别出 `xczu7` 和 `arm_dap`。已构建并临时下载 [Pmod GPIO 自检](../rtl/ultrazed_pmod_smoke.sv)，该 bitstream 只配置易失 PL，没有写入 QSPI 或 eMMC。实现 DRC 为零错误。设计使用 SOM 的 300 MHz 差分时钟输出，在 JA Pmod 的 1-4 脚输出同相、约 1.12 Hz 方波。
+
+测量时不连接音频或 LAN8720 模块。示波器设为 DC 耦合、10×探头，地夹接 JA 的 5 脚或 11 脚，探头尖端接 JA 的 1 脚。预期看到约 0-3.3 V 方波，周期约 0.895 s。工程、约束与复现脚本位于 `rtl/ultrazed_pmod_smoke.sv`、`vivado/ultrazed_smoke.xdc`、`vivado/create_ultrazed_smoke.tcl` 和 `vivado/program_ultrazed_smoke.tcl`。示波器读数确认后再推进 LAN8720/音频模块接线。
+
+Pmod 插座是 2.54 mm 间距，普通 2.54 mm 杜邦线可以连接。JA 的 5、11 脚是地，6、12 脚是 3.3 V，插线时以连接器上的 1 脚标记为准，不把 3.3 V 接到信号脚。当前自检的 JA1-4 对应 FPGA 封装脚 B15、A15、A17、A16，四个输出同相。
+
+无需外接线也可用 JTAG 观察内部波形。`ultrazed-ila` 工程在 300 MHz 时钟域采集 28 位计数器和 JA 输出，Vivado Hardware Manager 已成功触发并导出 1024 个样本到 `build/artifacts/ultrazed-ila/ila_capture.csv`。UART 由载板 CP2105 连接 Zynq PS MIO，Port 0 对应 MIO34/35，Port 1 对应 MIO32/33，需要 ARM/PS 软件初始化后才有串口数据。UART 适合输出状态和计数值，PL 内部时序波形使用 ILA。
+
+### VCU108 单板 LED 自检
+
+Vivado 通过板载 Digilent JTAG 识别到 `xcvu095_0`，已临时下载独立 LED 自检 bitstream。启动状态为 HIGH，bitstream DRC 零错误，布线后建立和保持时序余量分别为 +2.204 ns 和 +0.079 ns。自检用板载 300 MHz 时钟驱动用户 LED DS7，用户已现场确认 LED 闪烁。
+
+Vivado 工程位于 `build/vivado/vcu108-smoke/vcu108-smoke.xpr`，构建和下载脚本分别为 `vivado/create_vcu108_smoke.tcl` 和 `vivado/program_vcu108_smoke.tcl`。引脚和电平取自 VCU108 Rev. 1.0 Master XDC。
+
+### UltraZed-EV 1 kHz 音频自检
+
+独立工程 `build/vivado/ultrazed-audio-demo/ultrazed-audio-demo.xpr` 复用项目正弦发生器和 I²S 发送器。用板载时钟生成标称 3.072 MHz BCK 和 48 kHz LRCK，两路发送相同的 24 位 1 kHz 正弦。Vivado XSim 从顶层 I²S 输出逐位解码 96 个立体声帧并验证幅值、声道顺序及帧周期。实现 DRC 零错误，建立和保持时序余量分别为 +14.503 ns 和 +0.010 ns。
+
+通过板载 JTAG 下载 `build/artifacts/ultrazed-audio-demo/ultrazed_audio_demo.bit`，同时关联同目录同名 `.ltx`。在 Hardware Manager 中把 JTAG 频率设置为 3 MHz，打开 ILA 并触发采集。探针 `debug_capture.pins_1[2:2]`、`debug_capture.pins_2[1:1]`、`debug_capture.pins[0:0]` 依次对应内部 BCK、LRCK、DIN。ILA 以标称 12.288 MHz 采样，16,384 点覆盖约 1.33 ms。[AMD 调试核时钟设置](https://docs.amd.com/r/2025.2-English/ug908-vivado-programming-debugging/Debug-Cores-Clocking-Guidelines)
+
+实板 JTAG 下载和 ILA 采集已通过。BCK 为每 4 个 ILA 样本一周期，LRCK 为每 256 个样本一周期。按 BCK 上升沿解码 63 个完整立体声帧，左右声道一致，与预期正弦 PCM 对齐后的最大误差为 0 LSB。`build/artifacts/ultrazed-audio-demo/` 下的 `audio_capture.ila`、`audio_capture.csv`、`audio_pcm.csv` 和 `audio_pcm.png` 保存原始采样和解码结果。实体引脚电气特性及 DAC 模拟输出还需现场测量。
+
+I²S 信号从载板丝印 `JX2 JA PL PMOD` 引出，1 脚 BCK、2 脚 LRCK、3 脚 DIN、5 或 11 脚 GND。按收货模块核对 VIN、FMT、XSMT 和 SCK 配置后，再接 PCM5102A。模拟输出幅度和毛刺留到实验室用示波器测量。[TI PCM5102A 数据手册](https://www.ti.com/lit/ds/symlink/pcm5102a.pdf#page=15)
+
+### 音频与网口台架
+
+正弦演示计划用信号源向 PCM1808 输入 1 kHz 正弦，VCU108 采集并发送，UltraZed-EV 接收后通过 PL 输出 I²S 给 PCM5102A。示波器 CH1 观察输入，CH2 观察 DAC 对应声道的模拟输出。先确认两测点可共地，探头地夹接信号地。当前分线台架使用 VCU108 板载 SGMII RJ45 和 UltraZed PL Pmod 上的 LAN8720，另外用短线分发共用 MCK、双向同步和地。UltraZed-EV 板载 88E1512/RGMII 路径终止于 PS MIO，不属于当前 PL 工程。
+
+已购模块为带晶振 PCM1808 两块、PCM5102A 两块和 LAN8720 两块。模块到手后先拍清 PCB 正反面、排针标注与时钟跳线，再按模块版本制作线束。首轮用主端一块 PCM1808 作输入和音频时基，两板各用一块 PCM5102A 观测输出；第二块 ADC 暂作备件。一块 LAN8720 接 UltraZed PL Pmod，VCU108 使用板载 PHY。LAN8720 模块向 UltraZed 提供有效的 50 MHz REF_CLK。先验证模块的 REFCLK 和 MDIO，再连接双板数据口。
 
 VCU108 快速入门手册列出了原配 12 V 电源、USB 线、以太网线、SMA 线和接口回环附件。借板时核对实物，优先找齐原配电源和 USB 数据线。首轮模块测试按接口准备排针线和模拟音频转接线。最终单线台架还需要两端同步收发和从端时钟恢复，待选定接口与电平后确定物料。
 
 AES50 端点的数据面由 XCVU095 的 FPGA 可编程逻辑实现，不需要 ARM 核心。VCU108 板上的 Zynq-7000 器件属于板载系统控制器，本项目不依赖它来收发 AES50。[VCU108 用户指南](https://docs.amd.com/r/en-US/ug1066-vcu108-evaluation-board)
 
-- VCU108 板载 RJ45 PHY 为 Marvell M88E1111，板级连接使用 SGMII。当前 AES50 RTL 端点端口为 RMII，因此现有 RTL 不能直接连接板载 RJ45。需要先选定 FMC/扩展口外接 RMII PHY，或者实现并验证 SGMII MAC/PHY 适配。[VCU108 用户指南，板载以太网](https://docs.amd.com/r/en-US/ug1066-vcu108-evaluation-board)
-- VCU108 FMC 电压配置和 FPGA Bank VCCO 决定外接模块的电平兼容性。先依据 VCU108 用户指南、原理图和外接模块原理图核对 VADJ、时钟输入脚、空闲 I/O、连接器朝向与回流地，再定线束和电平转换。不要先把 3.3 V RMII 模块直接连到 FMC。
-- VCU108 不提供本项目所需的 AES50 独立同步线收发和恢复时钟功能。该路径仍需 FMC/扩展口上的差分收发与时钟恢复前端，或外置模块。Codec 可先用扩展 I²S 模块或外部 PCM 测试源，具体型号和电平待确认。
+- VCU108 板载 RJ45 PHY 为 Marvell M88E1111，FPGA 侧 SGMII PCS/PMA bitstream 已生成。UltraZed LAN8720 使用 RMII 接 PL Pmod。两 PHY 通过 Cat5e 互通，实际链路仍需上板检查。[VCU108 用户指南，板载以太网](https://docs.amd.com/r/en-US/ug1066-vcu108-evaluation-board)
+- VCU108 发送端用其 PHY 的 `SGMIICLK_P/N` 625 MHz 接收参考时钟。PCM1808 MCK 经 J52 针8输入，当前 DRC 报告该 I/O 非 GCIO 脚并记录了非专用时钟路径。首次下载后应先在 J52 针8确认 MCK 为 12.288 MHz，再确认音频 MMCM 锁定和链路状态。
+- VCU108 板载铜口的四对双绞线都用于以太网，AES50 同步仍需要两根额外逻辑同步线和共地。当前硬件尚无单网线同步差分收发和从端时钟恢复前端。
 - 逐板核实完整 FPGA 料号和板卡版本，取原配 12 V 电源及 USB JTAG 线。VCU108 使用板载 Digilent JTAG，接口为 Micro-B。下载前按板卡快速入门指南接电，勿将外形相似的 ATX 6-pin 电源线插入板上电源接口。[VCU108 快速入门](https://www.amd.com/content/dam/amd/en/documents/products/adaptive-socs-and-fpgas/boards-kits/quickstart-guides/xtp400-vcu108-quickstart.pdf)
 
 ### 接口核对
@@ -55,7 +112,7 @@ VCU108 和其他借用板的官方资料入口、已核实的信号和仍缺的�
 | --- | --- |
 | 1. 配置与时钟 | JTAG 下载并记录版本。测参考时钟和 Codec 所需时钟，确认复位释放与时钟锁定。检查实现时序和跨时钟域报告。 |
 | 2. 本地 Codec | 先用 FPGA 内部已知 PCM 测 DAC，再用模拟信号测 ADC，并完成 ADC 到 DAC 本地回环。分别验证左右声道、电平与持续输出。Codec 接口为 I²S/TDM 时检查帧同步、位时钟和数据对齐。 |
-| 3. 双板互通 | 主从 FPGA 板直连，分别验证两个方向，再同时双向传输。先用不同声道的测试音核对路由。记录时钟锁定、帧错误、FIFO 溢出和欠载，覆盖掉线重连与复位。板 A 提供 48 kHz 时基，板 B 恢复时钟，验证两路立体声。 |
+| 3. 双板互通 | 按接线表连接板载 RJ45 与 LAN8720 RJ45、共用 MCK 和同步线。先验证主端 ADC 到接收板 DAC。UltraZed 当前以内部测试音作为反向发送源。记录时钟锁定、帧错误、FIFO 溢出和欠载，覆盖掉线重连与复位。两板当前共用 PCM1808 MCK 作为音频参考，验证立体声。 |
 | 4. 端到端音频 | 测量正弦波并进行 MP3 播放听测。两端均可抓取 PCM 时，用已知序列对齐通道与端到端延迟后逐样本比对。参见 [音频验收](audio-acceptance.md)。 |
 
 硬件调试建议在各自时钟域探测锁定或有效状态、帧错误计数、FIFO 水位与异常计数，以及 ADC 和 DAC 侧样本。ILA 可在失锁、错误计数变化或 FIFO 异常时触发，按故障所在阶段缩小排查范围。

@@ -1,10 +1,12 @@
-if {$argc != 2} {
-    error {Usage: vivado -mode batch -source vivado/create_board_project.tcl -tclargs tx|rx FPGA_PART}
+if {$argc < 2 || $argc > 4} {
+    error {Usage: vivado -mode batch -source vivado/create_board_project.tcl -tclargs tx|rx FPGA_PART ?build? ?12.288|24.576?}
 }
-lassign $argv role part
+lassign $argv role part action mck_mhz
+if {$mck_mhz eq ""} {set mck_mhz 12.288}
+if {$mck_mhz ni {12.288 24.576}} {error {Supported MCK frequencies are 12.288 and 24.576 MHz}}
 switch -- $role {
-    tx { set name 发送板; set master 1 }
-    rx { set name 接收板; set master 0 }
+    tx { set name 发送板; set board vcu108; set expected_part xcvu095-ffva2104-2-e }
+    rx { set name 接收板; set board ultrazed; set expected_part xczu7ev-fbvb900-1-e }
     default { error {Expected tx or rx} }
 }
 if {[llength [get_parts -quiet $part]] != 1} {
@@ -13,29 +15,143 @@ if {[llength [get_parts -quiet $part]] != 1} {
 
 set root [file normalize [file join [file dirname [info script]] ..]]
 set destination [file join $root build vivado $name]
-if {[file exists $destination]} {
-    error "Project directory already exists: $destination"
+if {$part ne $expected_part} {error "Board $board requires $expected_part"}
+set project_file [file join $destination $name.xpr]
+if {[file isfile $project_file]} {
+    open_project $project_file
+    if {[get_property PART [current_project]] ne $part} {error {Existing project part differs}}
+    foreach fileset {sources_1 constrs_1 sim_1} {
+        set old_files [get_files -of_objects [get_filesets $fileset]]
+        if {[llength $old_files]} {remove_files -fileset $fileset $old_files}
+    }
+} else {
+    create_project $name $destination -part $part
 }
-create_project $name $destination -part $part
 set_property target_language Verilog [current_project]
 set_property simulator_language Mixed [current_project]
-foreach module {aes50_sync aes50_i2s aes50_frame rmii_tx rmii_rx aes50_cdc aes50_endpoint} {
-    import_files -fileset sources_1 -norecurse [file join $root rtl $module.sv]
+foreach module {aes50_sync aes50_i2s aes50_frame rmii_tx rmii_rx aes50_cdc aes50_endpoint pcm_test_tone lan8720_mdio aes50_bench_core} {
+    add_files -fileset sources_1 -norecurse [file join $root rtl $module.sv]
 }
-set_property top aes50_endpoint [get_filesets sources_1]
-set_property generic "MASTER=$master" [get_filesets sources_1]
+if {$board eq "vcu108"} {
+    foreach module {rmii_gmii_bridge vcu108_sgmii_clocking vcu108_sgmii_aes50_top} {
+        add_files -fileset sources_1 -norecurse [file join $root rtl ${module}.sv]
+    }
+    if {[llength [get_ips -quiet vcu108_sgmii_pcs]] == 0} {
+        create_ip -name gig_ethernet_pcs_pma -vendor xilinx.com -library ip -version 17.0 -module_name vcu108_sgmii_pcs
+    }
+    set_property -dict [list CONFIG.Standard {SGMII} CONFIG.Physical_Interface {LVDS} CONFIG.SGMII_Mode {10_100_1000} CONFIG.MaxDataRate {1G} CONFIG.Management_Interface {false} CONFIG.Auto_Negotiation {true} CONFIG.RefClkRate {125}] [get_ips vcu108_sgmii_pcs]
+    generate_target all [get_ips vcu108_sgmii_pcs]
+    set top vcu108_sgmii_aes50_top
+} else {
+    add_files -fileset sources_1 -norecurse [file join $root rtl ${board}_aes50_top.sv]
+    set top ${board}_aes50_top
+}
+set_property top $top [get_filesets sources_1]
+set_property generic "MCK_24M576=[expr {$mck_mhz eq {24.576}}]" [get_filesets sources_1]
+set_property STEPS.SYNTH_DESIGN.ARGS.FLATTEN_HIERARCHY none [get_runs synth_1]
 
-import_files -fileset sim_1 -norecurse [file join $root sim testbench tb_top.sv]
+add_files -fileset sim_1 -norecurse [file join $root sim testbench tb_top.sv]
+add_files -fileset sim_1 -norecurse [file join $root sim testbench tb_lan8720_mdio.sv]
+add_files -fileset sim_1 -norecurse [file join $root sim testbench tb_bench_clocks.sv]
+add_files -fileset sim_1 -norecurse [file join $root sim testbench tb_rmii_gmii_bridge.sv]
+if {$board eq "vcu108"} {
+    add_files -fileset sim_1 -norecurse [file join $root rtl ultrazed_aes50_top.sv]
+    add_files -fileset sim_1 -norecurse [file join $root sim testbench tb_sgmii_clocking.sv]
+} else {
+    add_files -fileset sim_1 -norecurse [file join $root rtl rmii_gmii_bridge.sv]
+    set_property USED_IN_SIMULATION false [get_files [file join $root sim testbench tb_bench_clocks.sv]]
+}
 foreach vector {top_normal.hex top_fault.hex} {
-    set imported [import_files -fileset sim_1 -norecurse [file join $root sim vectors $vector]]
-    set_property file_type {Memory Initialization Files} $imported
+    set vector_file [file join $root sim vectors $vector]
+    add_files -fileset sim_1 -norecurse $vector_file
+    set_property file_type {Memory Initialization Files} [get_files $vector_file]
 }
 set_property verilog_define {AES50_VIVADO_PROJECT} [get_filesets sim_1]
 set_property top tb_top [get_filesets sim_1]
 set_property xsim.simulate.runtime all [get_filesets sim_1]
 
-import_files -fileset constrs_1 -norecurse [file join $root vivado endpoint_clocks.xdc]
+if {$board eq "vcu108"} {
+    add_files -fileset constrs_1 -norecurse [file join $root vivado vcu108_sgmii_aes50.xdc]
+    set frequency_file [file join $destination mck_frequency.xdc]
+    set handle [open $frequency_file w]
+    puts $handle "create_clock -name mck -period [expr {1000.0 / $mck_mhz}] \[get_ports mclk_in\]"
+    puts $handle {create_clock -name phy_clk625 -period 1.600 [get_ports clk625_phy_p]}
+    close $handle
+    add_files -fileset constrs_1 -norecurse $frequency_file
+    set_property PROCESSING_ORDER EARLY [get_files $frequency_file]
+    add_files -fileset constrs_1 -norecurse [file join $root vivado vcu108_sgmii_aes50_timing.xdc]
+    set board_timing [get_files [file join $root vivado vcu108_sgmii_aes50_timing.xdc]]
+} else {
+    add_files -fileset constrs_1 -norecurse [file join $root vivado ${board}_aes50.xdc]
+    set frequency_file [file join $destination mck_frequency.xdc]
+    set handle [open $frequency_file w]
+    puts $handle "create_clock -name mck -period [expr {1000.0 / $mck_mhz}] \[get_ports mclk_in\]"
+    puts $handle {create_clock -name rmii_ref -period 20.000 [get_ports rmii_refclk]}
+    close $handle
+    add_files -fileset constrs_1 -norecurse $frequency_file
+    set_property PROCESSING_ORDER EARLY [get_files $frequency_file]
+    add_files -fileset constrs_1 -norecurse [file join $root vivado ${board}_aes50_timing.xdc]
+    set board_timing [get_files [file join $root vivado ${board}_aes50_timing.xdc]]
+}
+set_property USED_IN_SYNTHESIS false $board_timing
+set_property PROCESSING_ORDER LATE $board_timing
+if {$board eq "vcu108"} {
+    add_files -fileset constrs_1 -norecurse [file join $root vivado aes50_sgmii_timing.xdc]
+    set timing_file [get_files [file join $root vivado aes50_sgmii_timing.xdc]]
+    set_property USED_IN_SYNTHESIS false $timing_file
+    set_property PROCESSING_ORDER LATE $timing_file
+} else {
+    add_files -fileset constrs_1 -norecurse [file join $root vivado aes50_bench_timing.xdc]
+    set timing_file [get_files [file join $root vivado aes50_bench_timing.xdc]]
+    set_property USED_IN_SYNTHESIS false $timing_file
+    set_property PROCESSING_ORDER LATE $timing_file
+}
 update_compile_order -fileset sources_1
 update_compile_order -fileset sim_1
-puts "Created [get_property NAME [current_project]]: $part MASTER=$master"
+puts "Configured [get_property NAME [current_project]]: $part top=$top MCK=$mck_mhz MHz"
+if {$action eq "build"} {
+    set reports [file join $root build artifacts ${board}-aes50]
+    file mkdir $reports
+    # A failed rebuild must not leave a previous release available for download.
+    file delete -force [file join $reports ${top}.bit]
+    reset_run synth_1
+    launch_runs impl_1 -to_step write_bitstream -jobs 1
+    wait_on_run impl_1
+    if {[get_property PROGRESS [get_runs impl_1]] ne {100%}} {
+        error "Implementation failed: [get_property STATUS [get_runs impl_1]]"
+    }
+    open_run impl_1
+    report_timing_summary -delay_type min_max -report_unconstrained -file [file join $reports timing_summary.rpt]
+    report_clocks -file [file join $reports clocks.rpt]
+    report_cdc -details -file [file join $reports cdc.rpt]
+    report_drc -file [file join $reports drc.rpt]
+    report_clock_interaction -file [file join $reports clock_interaction.rpt]
+    report_exceptions -coverage -file [file join $reports exceptions.rpt]
+    report_io -file [file join $reports io.rpt]
+    report_bus_skew -file [file join $reports bus_skew.rpt]
+    report_methodology -file [file join $reports methodology.rpt]
+    set skew_handle [open [file join $reports bus_skew.rpt] r]
+    set skew_text [read $skew_handle]
+    close $skew_handle
+    if {[string first {VIOLATED} $skew_text] >= 0} {
+        error {CDC bus skew constraints failed. Inspect bus_skew.rpt}
+    }
+    set setup_path [get_timing_paths -delay_type max -max_paths 1]
+    set hold_path [get_timing_paths -delay_type min -max_paths 1]
+    if {![llength $setup_path] || ![llength $hold_path]} {
+        error {Implementation produced no setup or hold timing path for signoff}
+    }
+    if {[get_property SLACK $setup_path] < 0.0 || [get_property SLACK $hold_path] < 0.0} {
+        error "Timing failed: setup=[get_property SLACK $setup_path] ns hold=[get_property SLACK $hold_path] ns"
+    }
+    set timing_handle [open [file join $reports timing_summary.rpt] r]
+    set timing_text [read $timing_handle]
+    close $timing_handle
+    if {[string first {All user specified timing constraints are met.} $timing_text] < 0} {
+        error {Timing summary failed, including pulse width or clock-skew checks}
+    }
+    set run_dir [get_property DIRECTORY [get_runs impl_1]]
+    file copy -force [file join $run_dir ${top}.bit] $reports
+    puts "ARTIFACTS=$reports"
+}
 close_project

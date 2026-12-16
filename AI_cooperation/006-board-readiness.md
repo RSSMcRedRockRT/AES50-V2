@@ -1,6 +1,6 @@
 # 006 板卡证据与上板准备
 
-更新至 2026-12-14。暂定 VCU108 为发送板（主端，`xcvu095-ffva2104-2-e`），Avnet UltraZed-EV 为接收板（从端，`xczu7ev-fbvb900-1-i`）。两端均双向收发。用户提供的套件标识为 `AES-ZU7EV-1-SK-G Rev 1.0`。接收工程采用 Avnet 板卡定义的器件，核心板与底板各自的版本待核实。
+更新至 2026-12-15。暂定 VCU108 为发送板（主端，`xcvu095-ffva2104-2-e`），Avnet UltraZed-EV 为接收板（从端，`xczu7ev-fbvb900-1-e`）。两端均双向收发。套件标识 `AES-ZU7EV-1-SK-G Rev 1.0` 对应 Avnet 商用 SOM 配置。UltraZed 的 SOM、载板详细版本仍待实物标签确认。
 
 ## UltraZed-EV 从端
 
@@ -8,7 +8,11 @@ Avnet 将 `AES-ZU7EV-1-SK-G` 列为 UltraZed-EV Starter Kit。查找底板图纸
 
 载板照片确认可见 PL Pmod 双排针、FMC HPC、两只 SFP+、SMA 时钟接口、PS Pmod、HDMI、SDI 和板载 RJ45。Avnet UltraZed-EV SOM 设计指南 Rev 1.3 指明 SOM 板载千兆 PHY 为 Marvell 88E1512，RGMII 连接到 PS MIO Bank 502，电平为 1.8 V。载板 RJ45 通过 SOM 连接器承接该 RGMII PHY。它不连接当前 PL 中的 RMII 端点，因此不能直接使用现有 RMII RTL 驱动板载 RJ45。PL 可使用载板扩展口，RMII PHY 和时钟需接 PL Pmod 或 FMC 的已核实引脚。SFP+ 可承载高速串行链路，但需要另行实现 PCS/PMA 与物理层方案，当前端点尚未包含该接口。[UltraZed-EV 设计指南，Ethernet PHY 与接口](https://d7rh5s3nxmpy4.cloudfront.net/CMP7377/files/UltraZed-EV-CC-Designers-Guide-rev-1.3.pdf#page=13) · [载板用户指南，PS RJ45](https://www.avnet.com/opasdata/d120001/medias/docus/190/UZ-EV-CC-UG-ver1.pdf#page=14)
 
-用户确认套件为 `AES-ZU7EV-1-SK-G Rev 1.0`。Avnet 板卡定义对应 `xczu7ev-fbvb900-1-i`，当前接收工程以此器件创建并通过综合。照片中的 SOM 标签未能清晰读出具体 `AES-ZU7EV-1-SOM-*` 料号，暂不区分商用温度版和工业温度版。AES50 数据通路在 PL 中实现，不依赖 ARM/PS。需核对同版载板原理图和 SOM 标签后再锁定 XDC。[板卡定义](https://github.com/Avnet/bdf/blob/master/ultrazed_7ev_cc/1.6/board.xml)
+用户确认套件为 `AES-ZU7EV-1-SK-G Rev 1.0`。Avnet 对应 SOM 使用 `XCZU7EV-1FBVB900`，`-G` 商用版本按 `xczu7ev-fbvb900-1-e` 建立当前板级工程。此前采用的 `-1-i` 是温度等级假设，现已更正。AES50 数据通路在 PL 中实现，不依赖 ARM/PS。JTAG 已识别 `xczu7`、IDCODE `00010100011100110000000010010011` 和 `arm_dap`。[Avnet UltraZed-EV](https://www.avnet.com/americas/products/development-boards/avnet-board-families/ultrazed/ultrazed-ev/)
+
+已用 UltraZed-EV SOM 300 MHz 时钟输出和载板 JA Pmod 生成 `ultrazed_pmod_smoke` 自检。目标器件 `xczu7ev-fbvb900-1-e`，Vivado 2025.2 综合、实现、bitstream 生成通过，bitstream DRC 零错误；JTAG 临时下载成功，只配置易失 PL。等待示波器核对 JA pin 1 约 1.12 Hz、0-3.3 V 输出。约束与复现脚本见 `vivado/ultrazed_smoke.xdc` 和 `vivado/create_ultrazed_smoke.tcl`、`vivado/program_ultrazed_smoke.tcl`。
+
+2.54 mm 杜邦线可用于 JA Pmod 台架测量，5、11 脚接地，6、12 脚为 3.3 V。另建 `ultrazed-ila` 工程，JTAG 下载后已成功枚举 `hw_ila_1` 并采集 1024 个样本，输出文件为 `build/artifacts/ultrazed-ila/ila_capture.csv`。载板 CP2105 的 Dual UART 属于 Zynq PS MIO，不能直接观察 PL 内部波形。通过串口输出需要 PS/ARM 软件，PL 波形优先使用 JTAG ILA。
 
 [Avnet 出厂测试 XDC](https://github.com/Avnet/hdl/blob/master/Boards/UZ7EV_EVCC/uz7ev_evcc_factest.xdc) 的 PL Pmod 回环测试使用 16 个 LVCMOS33 信号，F16/F15、E17/D17 标为 HD_SE_06/07_GC 候选输入。使用前核实连接器针序、Bank 供电和时钟布线能力。
 

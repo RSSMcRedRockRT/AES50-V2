@@ -59,3 +59,11 @@
 2. 以阶段三已审查通过为基线。Claude 复跑 `make sim-top`，正常和故障场景分别在每个方向对照 `sw.system` 比对 4139 和 8239 点。26 项 Python 测试和 19 份向量校验通过。R6-a 的 lint 警告是非阻塞待办，R6-b 的两端 ppm 偏差留到上板测。暂定 VCU108 为发送板（主端，`xcvu095-ffva2104-2-e`），Avnet UltraZed-EV 为接收板（从端，`xczu7ev-fbvb900-1-i`）。两端均双向收发。用户提供的套件标识为 `AES-ZU7EV-1-SK-G Rev 1.0`。接收工程采用 Avnet 板卡定义的器件，核心板与底板各自的版本待核实。优先评估双端外置 RMII PHY，见 006。
 3. GPT 在 `AI_cooperation/` 写任务、验收标准和审查意见，Codex 执行后在对应文件末尾追加结果。短消息用 `orca agent send <id> --text "要点和文件路径"`。用户决定板卡、采购、范围和验收口径，并记入 `decisions.md`。
 4. 接手后用 Orca 发一条简短确认给执行端 `orca_session_id:6c63e3ee-dfd5-4220-afe9-1ea55b28b6b7`，附上自己的会话 ID。
+
+## 2026-12-16 板级实现接续
+
+用户已否决 FMC breakout 路线，并授权自主推进到线下接线。当前发送板为 VCU108 `xcvu095-ffva2104-2-e`，接收板为 UltraZed-EV `xczu7ev-fbvb900-1-e`。VCU108 使用板载 M88E1111 SGMII/RJ45，UltraZed PL Pmod 接一块 LAN8720。共用一块 PCM1808 的 MCK，独立交叉同步线和共地。两板 BCK/LRCK 输出各接本地 Codec，禁止跨板短接。当前台架供演示，单网线同步差分收发和接收时钟恢复仍属后续目标。
+
+最新入口为 [板级准备](../docs/board-readiness.md)、[接线表](../docs/board-pinout.md) 和 [上板步骤](../docs/board-bringup.md)。两工程位于 `build/vivado/发送板/发送板.xpr`、`build/vivado/接收板/接收板.xpr`。构建脚本 `vivado/create_board_project.tcl`，易失下载脚本 `vivado/program_board.tcl`，比特流与实现报告保存在 `build/artifacts/{vcu108,ultrazed}-aes50/`。默认 MCK 12.288 MHz，24.576 MHz 需按参数重建。
+
+本轮新增实际 AMD PCS 串行仿真与 PHY 模式伙伴，100/full 协商、双向长帧和复位重新协商已覆盖。回归另含双板正常/故障 PCM、SGMII 桥接 PCM、±200 ppm 桥接长帧、两种 MCK 和停钟复位。接收 FIFO 增加读域输出寄存器，复位请求寄存且共用域内释放，报告与日志以板级准备的最新结果为准。本轮硬件扫描返回 `No JTAG cable found`，需要用户重新接两板电源和 JTAG 才能继续实板下载。模块供电、PCM1808 模式与 LAN8720 REFCLK 设置仍待实物核对。

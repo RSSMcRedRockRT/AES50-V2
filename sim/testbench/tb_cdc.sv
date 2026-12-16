@@ -19,9 +19,12 @@ module tb_cdc;
 
     aes50_collect collect (.clk(ac), .rst(reset), .sample_ce, .pcm(input_pcm),
         .valid(collect_valid), .block_data(collected));
-    aes50_block_fifo tx (.reset, .write_clk(ac), .write_valid(collect_valid), .write_data(collected),
+    aes50_block_fifo tx (.reset, .write_domain_reset(1'b0), .read_domain_reset(1'b0),
+        .write_clk(ac), .write_valid(collect_valid), .write_data(collected),
         .write_ready(tx_ready), .read_clk(rc), .read_ready(1'b1), .read_valid(tx_valid), .read_data(tx_output));
-    aes50_block_fifo #(.WIDTH(299)) rx (.reset, .write_clk(rc), .write_valid(rx_valid), .write_data(rx_input),
+    aes50_block_fifo #(.WIDTH(299), .REGISTER_OUTPUT(1)) rx (
+        .reset, .write_domain_reset(1'b0), .read_domain_reset(1'b0),
+        .write_clk(rc), .write_valid(rx_valid), .write_data(rx_input),
         .write_ready(rx_ready), .read_clk(ac), .read_ready(playback_ready), .read_valid(rx_read_valid), .read_data(rx_output));
     aes50_playback playback (.clk(ac), .rst(reset), .sample_ce, .valid(rx_read_valid), .ready(playback_ready),
         .block_slot(rx_output[298:289]), .block_data(rx_output[288:0]), .pcm(pcm_out), .missing);
@@ -83,7 +86,7 @@ module tb_cdc;
                         written = $realtime;
                         wait (rx_read_valid && rx_output[298:289] == 10'(n));
                         used = $realtime-written;
-                        if (rx_output[288:0] !== rx_dst[n][288:0] || used > 2*AUDIO_PERIOD+0.001)
+                        if (rx_output[288:0] !== rx_dst[n][288:0] || used > 3*AUDIO_PERIOD+0.001)
                             $fatal(1, "RX CDC destination");
                         if (used > maximum_margin_used) maximum_margin_used = used;
                     end
@@ -91,7 +94,7 @@ module tb_cdc;
             join
             if (src_count != 2 || dst_count != 2 || rx_count != 2) $fatal(1, "CDC event count");
         end
-        if (60.0 + 20.0 + 60.0 + 3*AUDIO_PERIOD > 9540.0) $fatal(1, "CDC budget");
+        if (60.0 + 20.0 + 60.0 + 4*AUDIO_PERIOD > 9540.0) $fatal(1, "CDC budget");
         $display("PASS TX/RX CDC, PCM playout, missing block, RX visibility max %0.3f ns", maximum_margin_used);
         $finish;
     end

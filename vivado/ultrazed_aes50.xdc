@@ -1,0 +1,21 @@
+# UltraZed-EV SOM / EV carrier Rev.1, Avnet factory XDC.
+# JA pins 1,2,3,4,7,8,9,10.
+set_property -dict {PACKAGE_PIN B15 IOSTANDARD LVCMOS33} [get_ports dac_bclk]
+set_property -dict {PACKAGE_PIN A15 IOSTANDARD LVCMOS33} [get_ports dac_lrck]
+set_property -dict {PACKAGE_PIN A17 IOSTANDARD LVCMOS33} [get_ports dac_sd]
+set_property -dict {PACKAGE_PIN A16 IOSTANDARD LVCMOS33} [get_ports sync_out]
+set_property -dict {PACKAGE_PIN J16 IOSTANDARD LVCMOS33} [get_ports sync_in]
+set_property -dict {PACKAGE_PIN H16 IOSTANDARD LVCMOS33} [get_ports mdc]
+set_property -dict {PACKAGE_PIN K15 IOSTANDARD LVCMOS33} [get_ports mdio]
+# JB clock-capable HDGC inputs and RMII data, pins 1,2,3,4,7,8,9,10.
+set_property -dict {PACKAGE_PIN G16 IOSTANDARD LVCMOS33} [get_ports rmii_refclk]
+set_property -dict {PACKAGE_PIN G15 IOSTANDARD LVCMOS33} [get_ports {rmii_rxd[0]}]
+set_property -dict {PACKAGE_PIN E15 IOSTANDARD LVCMOS33} [get_ports {rmii_rxd[1]}]
+set_property -dict {PACKAGE_PIN D15 IOSTANDARD LVCMOS33} [get_ports rmii_crs_dv]
+set_property -dict {PACKAGE_PIN F16 IOSTANDARD LVCMOS33} [get_ports {rmii_txd[0]}]
+set_property -dict {PACKAGE_PIN F15 IOSTANDARD LVCMOS33} [get_ports {rmii_txd[1]}]
+set_property -dict {PACKAGE_PIN D17 IOSTANDARD LVCMOS33} [get_ports rmii_tx_en]
+set_property -dict {PACKAGE_PIN E17 IOSTANDARD LVCMOS33} [get_ports mclk_in]
+set_property SLEW FAST [get_ports {rmii_tx_en rmii_txd[*]}]
+set_property SLEW SLOW [get_ports {dac_bclk dac_lrck dac_sd sync_out mdc}]
+set_property PULLUP TRUE [get_ports mdio]

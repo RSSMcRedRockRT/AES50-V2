@@ -33,7 +33,12 @@ module aes50_endpoint #(
     wire slave_start = !MASTER && sample_ce && until_start == 1;
     wire start_now = locked && armed && (master_start || slave_start);
 
-    assign sync_reset = reset || !locked;
+    // A registered request avoids combinational logic on remote reset pins.
+    // The external reset remains asynchronous if the audio clock stops.
+    always_ff @(posedge audio_clk or posedge reset) begin
+        if (reset) sync_reset <= 1;
+        else sync_reset <= !locked;
+    end
     assign run_sample = sample_ce && (started || start_now);
     assign pcm_out = locked ? played : 48'd0;
     assign audio_rst = reset || !locked;
@@ -83,7 +88,9 @@ module aes50_endpoint #(
     aes50_collect collect (.clk(audio_clk), .rst(audio_rst), .sample_ce(run_sample),
         .pcm(source_pcm), .valid(collect_valid), .block_data(collected));
     assign tx_overflow = collect_valid && !tx_write_ready;
-    aes50_block_fifo tx_fifo (.reset(sync_reset), .write_clk(audio_clk), .write_valid(collect_valid),
+    aes50_block_fifo #(.SHARED_DOMAIN_RESETS(1)) tx_fifo (
+        .reset(sync_reset), .write_domain_reset(sync_reset), .read_domain_reset(rmii_rst),
+        .write_clk(audio_clk), .write_valid(collect_valid),
         .write_data(collected), .write_ready(tx_write_ready), .read_clk(rmii_clk), .read_ready(tx_read_ready),
         .read_valid(tx_read_valid), .read_data(tx_block));
     aes50_frame_tx frame_tx (.clk(rmii_clk), .rst(rmii_rst), .block_valid(tx_read_valid), .block_ready(tx_read_ready),
@@ -130,7 +137,9 @@ module aes50_endpoint #(
     aes50_frame_rx frame_rx (.clk(rmii_clk), .rst(rmii_rst), .valid(rx_valid), .error(rx_error),
         .dibit(rx_dibit), .accepted, .rejected, .block_data(rx_block), .parity_rows);
     assign rx_overflow = accepted && !rx_write_ready;
-    aes50_block_fifo #(.WIDTH(299)) rx_fifo (.reset(sync_reset), .write_clk(rmii_clk), .write_valid(accepted),
+    aes50_block_fifo #(.WIDTH(299), .REGISTER_OUTPUT(1), .SHARED_DOMAIN_RESETS(1)) rx_fifo (
+        .reset(sync_reset), .write_domain_reset(rmii_rst), .read_domain_reset(sync_reset),
+        .write_clk(rmii_clk), .write_valid(accepted),
         .write_data({frame_slot, rx_block}), .write_ready(rx_write_ready), .read_clk(audio_clk),
         .read_ready(rx_read_ready), .read_valid(rx_read_valid), .read_data(rx_slot_block));
     aes50_playback playback (.clk(audio_clk), .rst(audio_rst), .sample_ce(run_sample),
