@@ -6,6 +6,7 @@ module aes50_endpoint #(
     input logic audio_clk, rmii_clk, reset,
     input logic sync_in,
     output logic sync_out, locked, sample_ce,
+    output wire pcm_tx_tick,
     input logic [47:0] pcm_in,
     output logic [47:0] pcm_out,
     input logic codec_adc_ws, codec_adc_sd,
@@ -40,6 +41,7 @@ module aes50_endpoint #(
         else sync_reset <= !locked;
     end
     assign run_sample = sample_ce && (started || start_now);
+    assign pcm_tx_tick = run_sample;
     assign pcm_out = locked ? played : 48'd0;
     assign audio_rst = reset || !locked;
     aes50_sync_rx #(.LOCK_TICKS(LOCK_TICKS)) sync_rx (.clk(audio_clk), .rst(reset), .sync_in,

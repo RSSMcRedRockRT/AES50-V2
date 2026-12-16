@@ -92,3 +92,7 @@ GHDL ?= ghdl
 compare-v2:
 	@test -n "$(V2_SRC)" || { echo "usage: make compare-v2 V2_SRC=/path/to/checkout [GHDL=/path/to/ghdl]" >&2; exit 2; }
 	python3 -B -m sw.compare_v2 --ghdl "$(GHDL)" -- "$(V2_SRC)"
+
+.PHONY: sim-music
+sim-music:
+	python3 -B -m sim.music_regression

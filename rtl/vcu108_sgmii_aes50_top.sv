@@ -1,5 +1,6 @@
 module vcu108_sgmii_aes50_top #(
-    parameter bit MCK_24M576 = 0
+    parameter bit MCK_24M576 = 0,
+    parameter integer SONG_SAMPLES = 0
 ) (
     input wire clk625_phy_p, clk625_phy_n, mclk_in, sync_in, adc_sd,
     input wire sgmii_rx_p, sgmii_rx_n,
@@ -92,7 +93,8 @@ module vcu108_sgmii_aes50_top #(
         .rmii_crs_dv, .rmii_rx_er, .rmii_rxd, .bridge_overflow
     );
 
-    aes50_bench_core #(.MASTER(1), .USE_ADC(1), .USE_PHY_MDIO(0)) core (
+    aes50_bench_core #(.MASTER(1), .USE_ADC(1), .USE_PHY_MDIO(0),
+                       .SONG_SAMPLES(SONG_SAMPLES)) core (
         .audio_clk, .audio_clock_locked(audio_locked),
         .rmii_clk, .rmii_clock_locked(rmii_clock_locked),
         .sync_in, .adc_sd, .external_phy_link(link_100_full),

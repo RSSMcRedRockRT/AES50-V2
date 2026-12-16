@@ -11,6 +11,7 @@
 | [vivado/](vivado/) | 指定 FPGA 器件后生成工程 |
 | [上板验证](docs/board-bringup.md) | 硬件选择、调试点与逐阶段判据 |
 | [音频验收](docs/audio-acceptance.md) | 正弦波测量、MP3 听测与记录模板 |
+| [歌曲演示](docs/music-demo.md) | 歌曲文件转换、片上播放构建、双板下载与整首歌曲试听 |
 
 ## Linux 仿真
 

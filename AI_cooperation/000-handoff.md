@@ -67,3 +67,11 @@
 最新入口为 [板级准备](../docs/board-readiness.md)、[接线表](../docs/board-pinout.md) 和 [上板步骤](../docs/board-bringup.md)。两工程位于 `build/vivado/发送板/发送板.xpr`、`build/vivado/接收板/接收板.xpr`。构建脚本 `vivado/create_board_project.tcl`，易失下载脚本 `vivado/program_board.tcl`，比特流与实现报告保存在 `build/artifacts/{vcu108,ultrazed}-aes50/`。默认 MCK 12.288 MHz，24.576 MHz 需按参数重建。
 
 本轮新增实际 AMD PCS 串行仿真与 PHY 模式伙伴，100/full 协商、双向长帧和复位重新协商已覆盖。回归另含双板正常/故障 PCM、SGMII 桥接 PCM、±200 ppm 桥接长帧、两种 MCK 和停钟复位。接收 FIFO 增加读域输出寄存器，复位请求寄存且共用域内释放，报告与日志以板级准备的最新结果为准。本轮硬件扫描返回 `No JTAG cable found`，需要用户重新接两板电源和 JTAG 才能继续实板下载。模块供电、PCM1808 模式与 LAN8720 REFCLK 设置仍待实物核对。
+
+## 2026-12-16 歌曲加载与试听接续
+
+用户将验收扩展为歌曲传输与听感。新增 `sw/music.py` 将 MP3/WAV/FLAC 解码为 48 kHz 双声道 24 位 PCM，截取最长 10 秒，默认头尾各 10 ms 淡变。`pcm_song_player.sv` 采用同步 BRAM ROM，经端点 `pcm_tx_tick` 仅在实际组帧采样时前进，链路重建从零开始。VCU108 顶层参数 `SONG_SAMPLES=0` 使用 ADC，正数启用片上播放。完整歌曲连续试听使用电脑模拟输出→PCM1808→VCU108→网线→UltraZed→PCM5102A→有源音箱。
+
+`create_board_project.tcl` 第五参数为歌曲生成目录。歌曲版导出 `build/artifacts/vcu108-music/`，使用 `program_board.tcl -tclargs tx-music` 下载，接收板沿用当前比特流。10 秒合成和弦版综合、实现、bitgen 通过，WNS/WHS/WPWS +0.166/+0.031/+0.080 ns，BRAM 690/1728。保留 PCS CDC-1/13 与非 GCIO MCK PLCK-58，详情见报告。当前音源为人工生成夹具，验收歌曲等待用户提供，听感和双板完整歌曲链路待实测。
+
+`make sim-music` 覆盖播放器字序/循环/结束/复位/单字 ROM，正常运行 967 对样本经 bench core、双向桥和接收端 I2S 解码后与输入 PCM 逐位一致，恢复后再校验 487 对。独立 Python 转换测试和原有模型测试共 30 项通过。原有端点正常/故障/桥接回归、19 份参考向量、组件和 ±200 ppm 桥接检查通过。12.288 MHz 板级时钟仿真通过。歌曲模式操作入口为 `docs/music-demo.md`。

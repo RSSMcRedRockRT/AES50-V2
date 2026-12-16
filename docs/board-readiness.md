@@ -27,6 +27,8 @@ VCU108 使用板载 M88E1111 SGMII PHY 和 RJ45。UltraZed 的 PL Pmod 外接一
 
 ## 构建和下载
 
+歌曲文件加载、片上循环播放及整首歌曲试听见[歌曲演示](music-demo.md)。歌曲版发送板导出目录为 `build/artifacts/vcu108-music/`，使用 `program_board.tcl -tclargs tx-music` 下载。该版沿用接收板比特流和共用 MCK、交叉同步接线。
+
 Vivado 工程分别位于 `build/vivado/发送板/发送板.xpr` 和 `build/vivado/接收板/接收板.xpr`。默认 MCK 为 12.288 MHz。综合和实现使用[构建脚本](../vivado/create_board_project.tcl)，生成的 `.bit` 和 Vivado 报告位于 `build/artifacts/vcu108-aes50/` 与 `build/artifacts/ultrazed-aes50/`。执行本次下载脚本只加载 FPGA 易失配置，不擦写 QSPI、eMMC 或其他 Flash。
 
 ```sh

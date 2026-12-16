@@ -1,13 +1,15 @@
 # Load the role-specific bitstream into one matching FPGA over JTAG.
 # This script uses no configuration-memory programming commands.
-if {$argc != 1 || [lindex $argv 0] ni {tx rx}} {
-    error {Usage: vivado -mode batch -source vivado/program_board.tcl -tclargs tx|rx}
+if {$argc != 1 || [lindex $argv 0] ni {tx rx tx-music}} {
+    error {Usage: vivado -mode batch -source vivado/program_board.tcl -tclargs tx|rx|tx-music}
 }
 set role [lindex $argv 0]
 set root [file normalize [file join [file dirname [info script]] ..]]
-if {$role eq "tx"} {
+if {$role in {tx tx-music}} {
     set expected_part xcvu095
-    set bitstream [file join $root build artifacts vcu108-aes50 vcu108_sgmii_aes50_top.bit]
+    set artifact_name vcu108-aes50
+    if {$role eq "tx-music"} {set artifact_name vcu108-music}
+    set bitstream [file join $root build artifacts $artifact_name vcu108_sgmii_aes50_top.bit]
 } else {
     set expected_part xczu7ev
     set bitstream [file join $root build artifacts ultrazed-aes50 ultrazed_aes50_top.bit]

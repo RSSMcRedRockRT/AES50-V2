@@ -1,6 +1,6 @@
 # AES50 软件参考模型
 
-从仓库根目录运行。需要 Python 3.12 或更新版本，只用标准库。
+从仓库根目录运行。需要 Python 3.12 或更新版本。软件参考模型使用标准库，歌曲转换与歌曲转换测试另需 ffmpeg。
 
 ~~~bash
 python3 -B -m unittest discover -s sw/tests -v
@@ -55,3 +55,6 @@ make compare-v2 V2_SRC=/tmp/aes50-v2-reference
 可用 GHDL=/path/to/ghdl 指定可执行文件。上游测试的编译目录、日志和导出波形都在 /tmp 下的当次临时目录中。
 
 PCM 调度通过完整候选帧验证传输和播放截止，I²S 与逐拍 RMII 接口可独立比对。换用独立设备抓包与同步波形后，还需验证 ASSM 实际捕获、PHY 接收和纠错行为。具体条件见 [验证规格](../docs/SPEC/verification.md)。
+## 歌曲准备
+
+`python3 -B -m sw.music '歌曲.mp3' --start 30 --seconds 10 --output build/music` 使用 ffmpeg 转换歌曲，生成片上 ROM 初始化文件、24 位参考 WAV 和转换记录。命令需在仓库根目录运行，完整构建、接线和试听步骤见[歌曲演示](../docs/music-demo.md)。

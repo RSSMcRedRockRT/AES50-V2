@@ -1,7 +1,7 @@
-if {$argc < 2 || $argc > 4} {
-    error {Usage: vivado -mode batch -source vivado/create_board_project.tcl -tclargs tx|rx FPGA_PART ?build? ?12.288|24.576?}
+if {$argc < 2 || $argc > 5} {
+    error {Usage: vivado -mode batch -source vivado/create_board_project.tcl -tclargs tx|rx FPGA_PART ?build? ?12.288|24.576? ?song_directory?}
 }
-lassign $argv role part action mck_mhz
+lassign $argv role part action mck_mhz song_directory
 if {$mck_mhz eq ""} {set mck_mhz 12.288}
 if {$mck_mhz ni {12.288 24.576}} {error {Supported MCK frequencies are 12.288 and 24.576 MHz}}
 switch -- $role {
@@ -14,6 +14,21 @@ if {[llength [get_parts -quiet $part]] != 1} {
 }
 
 set root [file normalize [file join [file dirname [info script]] ..]]
+set song_samples 0
+if {$song_directory ne ""} {
+    if {$role ne "tx"} {error {Stored music is supported on the VCU108 transmitter}}
+    set song_directory [file normalize $song_directory]
+    set song_file [file join $song_directory song.hex]
+    set handle [open $song_file r]
+    while {[gets $handle line] >= 0} {
+        foreach word [regexp -all -inline {\S+} $line] {
+            if {![regexp {^[0-9a-fA-F]{12}$} $word]} {error {Invalid 48-bit stereo song word}}
+            incr song_samples
+        }
+    }
+    close $handle
+    if {$song_samples < 1 || $song_samples > 480000} {error {Song must contain 1..480000 samples}}
+}
 set destination [file join $root build vivado $name]
 if {$part ne $expected_part} {error "Board $board requires $expected_part"}
 set project_file [file join $destination $name.xpr]
@@ -29,7 +44,7 @@ if {[file isfile $project_file]} {
 }
 set_property target_language Verilog [current_project]
 set_property simulator_language Mixed [current_project]
-foreach module {aes50_sync aes50_i2s aes50_frame rmii_tx rmii_rx aes50_cdc aes50_endpoint pcm_test_tone lan8720_mdio aes50_bench_core} {
+foreach module {aes50_sync aes50_i2s aes50_frame rmii_tx rmii_rx aes50_cdc aes50_endpoint pcm_test_tone pcm_song_player lan8720_mdio aes50_bench_core} {
     add_files -fileset sources_1 -norecurse [file join $root rtl $module.sv]
 }
 if {$board eq "vcu108"} {
@@ -47,7 +62,13 @@ if {$board eq "vcu108"} {
     set top ${board}_aes50_top
 }
 set_property top $top [get_filesets sources_1]
-set_property generic "MCK_24M576=[expr {$mck_mhz eq {24.576}}]" [get_filesets sources_1]
+set generics "MCK_24M576=[expr {$mck_mhz eq {24.576}}]"
+if {$role eq "tx"} {append generics " SONG_SAMPLES=$song_samples"}
+if {$song_samples > 0} {
+    add_files -fileset sources_1 -norecurse $song_file
+    set_property file_type {Memory Initialization Files} [get_files $song_file]
+}
+set_property generic $generics [get_filesets sources_1]
 set_property STEPS.SYNTH_DESIGN.ARGS.FLATTEN_HIERARCHY none [get_runs synth_1]
 
 add_files -fileset sim_1 -norecurse [file join $root sim testbench tb_top.sv]
@@ -110,7 +131,9 @@ update_compile_order -fileset sources_1
 update_compile_order -fileset sim_1
 puts "Configured [get_property NAME [current_project]]: $part top=$top MCK=$mck_mhz MHz"
 if {$action eq "build"} {
-    set reports [file join $root build artifacts ${board}-aes50]
+    set artifact_name ${board}-aes50
+    if {$song_samples > 0} {set artifact_name ${board}-music}
+    set reports [file join $root build artifacts $artifact_name]
     file mkdir $reports
     # A failed rebuild must not leave a previous release available for download.
     file delete -force [file join $reports ${top}.bit]
@@ -122,6 +145,7 @@ if {$action eq "build"} {
     }
     open_run impl_1
     report_timing_summary -delay_type min_max -report_unconstrained -file [file join $reports timing_summary.rpt]
+    report_utilization -file [file join $reports utilization.rpt]
     report_clocks -file [file join $reports clocks.rpt]
     report_cdc -details -file [file join $reports cdc.rpt]
     report_drc -file [file join $reports drc.rpt]
@@ -152,6 +176,12 @@ if {$action eq "build"} {
     }
     set run_dir [get_property DIRECTORY [get_runs impl_1]]
     file copy -force [file join $run_dir ${top}.bit] $reports
+    if {$song_samples > 0} {
+        foreach filename {song.hex song.json reference.wav sample_count.txt} {
+            set source [file join $song_directory $filename]
+            if {[file isfile $source]} {file copy -force $source $reports}
+        }
+    }
     puts "ARTIFACTS=$reports"
 }
 close_project
