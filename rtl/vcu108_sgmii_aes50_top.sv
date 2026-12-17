@@ -5,7 +5,7 @@ module vcu108_sgmii_aes50_top #(
     input wire clk625_phy_p, clk625_phy_n, mclk_in, sync_in, adc_sd,
     input wire sgmii_rx_p, sgmii_rx_n,
     output wire sgmii_tx_p, sgmii_tx_n,
-    output wire sync_out, dac_bclk, dac_lrck, dac_sd,
+    output wire sync_out, dac_bclk, dac_lrck, dac_sd, phy_reset_n,
     output wire [3:0] status
 );
     timeunit 1ns;
@@ -34,6 +34,10 @@ module vcu108_sgmii_aes50_top #(
     wire [1:0] rmii_txd, rmii_rxd;
     wire rmii_crs_dv, rmii_rx_er;
     wire bridge_overflow;
+
+    // The board has a power-on reset for the M88E1111. Keep its active-low
+    // RESET_B deasserted after FPGA configuration.
+    assign phy_reset_n = 1'b1;
 
     IBUF mclk_input_buffer (.I(mclk_in), .O(mclk_buffered));
     BUFG mclk_global_buffer (.I(mclk_buffered), .O(mclk_buffered_global));
@@ -103,5 +107,6 @@ module vcu108_sgmii_aes50_top #(
         .rmii_tx_en, .rmii_txd, .mdc(), .mdio(), .status()
     );
 
-    assign status = {bridge_overflow, link_100_full, sgmii_status[0], audio_locked};
+    // Temporary bring-up indicators: clock lock, PCS link, PCS sync, PHY link.
+    assign status = {sgmii_status[7], sgmii_status[1], sgmii_status[0], sgmii_clocking_locked};
 endmodule
