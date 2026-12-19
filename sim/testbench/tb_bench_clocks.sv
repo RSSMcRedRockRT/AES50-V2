@@ -80,7 +80,7 @@ module tb_bench_clocks;
         $finish;
     end
     initial begin
-        #1000000;
+        #15ms; // Includes the receiver's 10.49 ms MMCM startup reset.
         $fatal(1, "board clock timeout");
     end
 endmodule

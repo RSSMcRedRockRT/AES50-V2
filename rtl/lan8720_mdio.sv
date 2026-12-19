@@ -13,7 +13,7 @@ module lan8720_mdio #(
     timeprecision 1ps;
 
     // Clause 22, 500 kHz MDC at the 50 MHz RMII reference.
-    // Sample near the end of MDC high, after the PHY's 300 ns maximum delay.
+    // Sample before MDC rises. The PHY launches the next bit after that edge.
     localparam integer DW = $clog2(MDC_HALF_TICKS + 1);
     localparam integer PW = $clog2(POLL_TICKS + 1);
     localparam logic [8:0] ID1 = 9'b000000001;
@@ -30,7 +30,7 @@ module lan8720_mdio #(
     logic [PW-1:0] pause_ticks = 0;
     logic [6:0] bit_number = 0;
     logic active = 0, turnaround_ok = 0;
-    wire [15:0] write_data = command == ADVERTISE ? 16'h0101 : 16'h1200;
+    wire [15:0] write_data = command == ADVERTISE ? 16'h0101 : 16'h1300;
     logic mdio_out_bit;
     logic [15:0] read_data = 0;
     logic [4:0] register_address;
@@ -95,7 +95,7 @@ module lan8720_mdio #(
             end
         end else if (divider != DW'(MDC_HALF_TICKS - 1)) begin
             divider <= divider + 1'b1;
-            if (mdc && divider == DW'(MDC_HALF_TICKS - 2)) begin
+            if (!mdc && divider == DW'(MDC_HALF_TICKS - 2)) begin
                 if (reading && bit_number == 47) turnaround_ok <= !mdio;
                 if (reading && bit_number >= 48) read_data <= {read_data[14:0], mdio};
             end
@@ -142,7 +142,9 @@ module lan8720_mdio #(
                             end
                         end
                         CHECK_CONFIG: begin
-                            if ((read_data & 16'hff00) == 16'h1000) begin
+                            // BMCR duplex selection is ignored during auto-negotiation.
+                            // CHECK_MODE verifies the negotiated duplex and speed.
+                            if ((read_data & 16'hfe00) == 16'h1000) begin
                                 found <= 1;
                                 command <= CHECK_ADVERTISEMENT;
                             end else begin

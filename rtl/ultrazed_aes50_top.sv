@@ -15,6 +15,15 @@ module ultrazed_aes50_top #(
     (* MARK_DEBUG = "TRUE" *) wire [3:0] status;
     BUFG mclk_input_buffer (.I(mclk_in), .O(mclk_buffered));
     BUFG rmii_input_buffer (.I(rmii_refclk), .O(rmii_clk));
+    // Allow the external MCK to settle for 2^19 RMII cycles before MMCM startup.
+    (* ASYNC_REG = "TRUE" *) logic [1:0] lock_sync = 0;
+    logic [19:0] startup = 0;
+    always_ff @(posedge rmii_clk) begin
+        lock_sync <= {lock_sync[0], audio_locked};
+        // A persistent loss of lock wraps the counter and retries MMCM reset.
+        if (startup[19] && lock_sync[1]) startup <= 20'h80000;
+        else startup <= startup + 1'b1;
+    end
     // UltraScale+ VCO minimum is 800 MHz. Use 983.040 MHz and divide by 20.
     MMCME4_BASE #(
         .CLKIN1_PERIOD(MCK_24M576 ? 40.690104 : 81.380208),
@@ -22,7 +31,7 @@ module ultrazed_aes50_top #(
         .DIVCLK_DIVIDE(1), .CLKOUT0_DIVIDE_F(20.0)
     ) audio_mmcm (
         .CLKIN1(mclk_buffered), .CLKFBIN(feedback_buffered), .CLKFBOUT(feedback),
-        .CLKOUT0(audio_raw), .LOCKED(audio_locked), .PWRDWN(1'b0), .RST(1'b0)
+        .CLKOUT0(audio_raw), .LOCKED(audio_locked), .PWRDWN(1'b0), .RST(!startup[19])
     );
     BUFG audio_feedback_buffer (.I(feedback), .O(feedback_buffered));
     BUFG audio_clock_buffer (.I(audio_raw), .O(audio_clk));

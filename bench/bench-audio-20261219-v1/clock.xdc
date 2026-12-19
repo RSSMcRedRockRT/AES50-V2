@@ -1,0 +1,7 @@
+set_property PACKAGE_PIN AC8 [get_ports user_sys_clk_p]
+set_property PACKAGE_PIN AC7 [get_ports user_sys_clk_n]
+set_property IOSTANDARD LVDS [get_ports {user_sys_clk_p user_sys_clk_n}]
+create_clock -name user_sys_clk -period 3.333 [get_ports user_sys_clk_p]
+create_clock -name mck -period 81.380 [get_ports mclk_in]
+create_clock -name rmii_ref -period 20 [get_ports rmii_refclk]
+set_false_path -to [get_cells -hier -filter {NAME =~ meta_reg* || NAME =~ ref_seen_reg*0*}]

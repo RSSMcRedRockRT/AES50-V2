@@ -38,13 +38,14 @@ module tb_lan8720_mdio;
             endcase
         end
         if (header[13:10] == 4'b0110 && header[9:5] == 1 && present) begin
-            if (bit_index == 47) begin
+            // Launch TA zero after the first turnaround edge, then D15..D0.
+            if (bit_index == 46) begin
                 phy_driving <= #300 1;
                 phy_bit <= #300 0;
             end
-            if (bit_index >= 48) begin
+            if (bit_index >= 47 && bit_index < 63) begin
                 phy_driving <= #300 1;
-                phy_bit <= #300 phy_reply[63-bit_index];
+                phy_bit <= #300 phy_reply[62-bit_index];
             end
         end
         if (header[13:10] == 4'b0101 && header[9:5] == 1 && present && bit_index >= 48) begin
@@ -56,7 +57,7 @@ module tb_lan8720_mdio;
                         anar = write_data;
                     end
                     0: begin
-                        if (write_data != 16'h1200 || anar != 16'h0101) $fatal(1, "unexpected BMCR");
+                        if (write_data != 16'h1300 || anar != 16'h0101) $fatal(1, "unexpected BMCR");
                         bmcr = write_data & 16'hfdff; // Restart bit self clears.
                     end
                     default: $fatal(1, "unexpected PHY register");

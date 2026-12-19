@@ -14,7 +14,7 @@ set_max_delay -datapath_only 20.0 -from $audio_clock -to $rmii_clock
 set_max_delay -datapath_only 20.0 -from $rmii_clock -to $audio_clock
 
 # MDC toggles on clock enables. MDIO changes after MDC falls and the
-# controller reads 20 ns before MDC falls. Verify board paths against
+# controller reads 20 ns before MDC rises. Verify board paths against
 # the minimum half-period (1 us) minus the PHY's 300 ns read latency.
 create_generated_clock -name mdc_out -source [get_pins core/rmii_clk] -divide_by 100 [get_ports mdc]
 set mdio_capture [get_cells -hier -filter {NAME =~ core/lan8720_management.phy_management/read_data_reg* || NAME =~ core/lan8720_management.phy_management/turnaround_ok_reg*}]

@@ -66,7 +66,7 @@ try {
 
     set done_property {}
     set properties [list_property $device]
-    foreach property {REGISTER.IR.BIT5_DONE PROGRAM.IS_DONE} {
+    foreach property {REGISTER.IR.BIT5_DONE REGISTER.IR.BIT05_DONE PROGRAM.IS_DONE} {
         if {[lsearch -exact $properties $property] >= 0} {
             set done_property $property
             break

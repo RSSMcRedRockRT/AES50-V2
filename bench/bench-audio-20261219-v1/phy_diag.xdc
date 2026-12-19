@@ -1,0 +1,6 @@
+set_property -dict {PACKAGE_PIN G31 IOSTANDARD DIFF_SSTL12} [get_ports sysclk_p]
+set_property -dict {PACKAGE_PIN F31 IOSTANDARD DIFF_SSTL12} [get_ports sysclk_n]
+create_clock -name sysclk -period 3.333 [get_ports sysclk_p]
+set_property -dict {PACKAGE_PIN AU21 IOSTANDARD LVCMOS18} [get_ports phy_reset_n]
+set_property -dict {PACKAGE_PIN AV21 IOSTANDARD LVCMOS18} [get_ports mdc]
+set_property -dict {PACKAGE_PIN AV24 IOSTANDARD LVCMOS18 PULLUP TRUE} [get_ports mdio]
