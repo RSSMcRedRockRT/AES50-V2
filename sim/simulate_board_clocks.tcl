@@ -1,5 +1,5 @@
 if {$argc > 1} {
-    error {Usage: vivado -mode batch -source vivado/simulate_board_clocks.tcl -tclargs ?12.288|24.576?}
+    error {Usage: vivado -mode batch -source sim/simulate_board_clocks.tcl -tclargs ?12.288|24.576?}
 }
 set mck_mhz [lindex $argv 0]
 if {$mck_mhz eq {}} {set mck_mhz 12.288}

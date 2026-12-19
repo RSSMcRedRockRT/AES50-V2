@@ -52,7 +52,7 @@ if {$ddr} {
 }
 set_property target_language Verilog [current_project]
 set_property simulator_language Mixed [current_project]
-foreach module {aes50_sync aes50_i2s aes50_frame rmii_tx rmii_rx aes50_cdc aes50_endpoint pcm_test_tone pcm_song_player lan8720_mdio aes50_bench_core} {
+foreach module {aes50_sync aes50_i2s aes50_frame rmii_tx rmii_rx aes50_cdc aes50_endpoint pcm_song_player lan8720_mdio aes50_bench_core} {
     add_files -fileset sources_1 -norecurse [file join $root rtl $module.sv]
 }
 if {$board eq "vcu108"} {

@@ -56,7 +56,7 @@ def main() -> None:
         check_samples = 2 * len(samples) + 7
         prefix = ''
     modules = ['aes50_sync', 'aes50_i2s', 'aes50_frame', 'rmii_tx', 'rmii_rx',
-               'aes50_cdc', 'aes50_endpoint', 'pcm_test_tone', 'pcm_song_player',
+               'aes50_cdc', 'aes50_endpoint', 'pcm_song_player',
                'lan8720_mdio', 'aes50_bench_core', 'rmii_gmii_bridge']
     run(['verilator', '--binary', '--timing', '-j', '2', '-Wno-fatal',
          '--top-module', 'tb_music_link', '--Mdir', str(simulation / f'{prefix}music-link'),

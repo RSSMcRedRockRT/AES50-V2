@@ -1,5 +1,7 @@
 # 开发板原理图与模块资料
 
+按[逐线接线表](../board-pinout.md)连接实物，按[XDC 对照表](../xdc-pinout.md)查封装脚及电气标准。下方保留原版板卡资料与模块照片。
+
 ## FPGA 开发板
 
 | 开发板 | 原理图与引脚资料 |
@@ -34,7 +36,7 @@ JA2 的信号网标有 GC。用于 50 MHz RMII 或音频参考时，具体时钟
 | 模块 | 图中可读信息 | 接线前核实 |
 | --- | --- | --- |
 | [PCM1808_IIS ADC](modules/pcm1808-iis.jpg) | 图中可见 USB-C、3.5 mm 输入座和标为 MCK、DATA、BCK、LRCK、VDD33、GND 的六针焊盘。DATA 为 ADC 串行输出。 | 核对晶振标记、MCK 是否由模块驱动、BCK/LRCK 的方向和 MD0/MD1 模式。核对 VDD33 是输入还是稳压输出，再决定供电方式。参见 [TI PCM1808 数据手册](https://www.ti.com/lit/ds/symlink/pcm1808.pdf)。 |
-| [PCM5102A DAC 与卖家原理图](modules/pcm5102a-vendor-schematic.jpg) | 图片标示 SCK、BCK、DIN、LCK、GND、VIN。LCK 对应 I²S 的 LRCK。卖家示意图芯片标为 PCM5102，收货后以实物顶标和跳线为准。 | 核对 VIN 允许的电压，以及 FMT、XSMT 和 SCK 跳线。计划从 FPGA 输入 BCK、LRCK、DIN。按芯片手册核实 SCK 接地的三线模式。参见 [TI PCM5102A 数据手册](https://www.ti.com/lit/ds/symlink/pcm5102a.pdf#page=25)。 |
+| [PCM5102A DAC 与卖家原理图](modules/pcm5102a-vendor-schematic.jpg) | 图片标示 SCK、BCK、DIN、LCK、GND、VIN。LCK 对应 I²S 的 LRCK。卖家示意图芯片标为 PCM5102，收货后以实物顶标和跳线为准。 | 核对 VIN 允许的电压，以及 FMT、XSMT 和 SCK 跳线。台架从 UltraZed 输入 BCK、LRCK、DIN。按芯片手册核实 SCK 接地的三线模式。参见 [TI PCM5102A 数据手册](https://www.ti.com/lit/ds/symlink/pcm5102a.pdf#page=25)。 |
 | [优信电子 LAN8720 V1142](modules/lan8720-v1142.jpg) | 排针丝印可辨认 TX1、TX0、TX-EN、RX0、RX1、CRS、MDC、MDIO、nINT/REFCLK、GND、VCC、NC。 | 核对 VCC 与 I/O 电平、50 MHz 时钟来源和方向、复位配置。nINT/REFCLK 的实际功能取决于模块设计和上电配置。RX_ER 没有单独丝印，按实物核实是否引出。参见 [Microchip LAN8720A 数据资料](https://www.microchip.com/en-us/product/LAN8720A)。 |
 
 PCM1808 和 LAN8720 的商品图用于识别模块与排针。匹配这两个小板版本的完整原理图仍待取得。

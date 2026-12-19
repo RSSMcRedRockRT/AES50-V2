@@ -12,7 +12,7 @@
 | AUX | 列 26、28 分别对应连续空闲流的偶、奇位，同一帧内贯穿各行。初始相位为 0，空闲模式为 0、九个 1、0 循环。 |
 | 校验 | 列 15、23、27、29、30 的值是该列唯一为 0 的索引位对应的此前各列的 XNOR。列 31 为此前全行各列的 XNOR。FCS 错误拒收。FCS 和帧头有效时，行校验错误仅作为诊断，帧可正常交付。接收纠错及其处理顺序待验证。 |
 
-上游 v2 测试用例描述了一种 v1 IP 短帧。零起始第 10 行缺列 31，SFD 后共 1430 字节，其中 1426 字节进入 FCS 计算，另有 4 字节 FCS。根据 D2，首轮双板演示只收发全长帧，C2 的 v1 短帧留作后续兼容项。上游测试使用自产向量。 [D2](../../AI_cooperation/decisions.md) · [v2 短帧测试](https://github.com/YetAnotherElectronicsChannel/AES50v2/blob/69e6cedfb2ee42e9acc48cd9a88fe3fa1bad5303/tb/tb_rx_v1short.vhd)
+上游 v2 测试用例描述了一种 v1 IP 短帧。零起始第 10 行缺列 31，SFD 后共 1430 字节，其中 1426 字节进入 FCS 计算，另有 4 字节 FCS。当前台架以全长帧为验收目标，v1 短帧另行验证。上游测试使用自产向量。 [v2 短帧测试](https://github.com/YetAnotherElectronicsChannel/AES50v2/blob/69e6cedfb2ee42e9acc48cd9a88fe3fa1bad5303/tb/tb_rx_v1short.vhd)
 
 上游 issue #10 记录 v1 和 v2 的发送端填充纠错数据，接收端未实现 FEC 纠错及其计数。本模型报告行校验诊断，接收纠错仍需按标准及独立故障向量核对。[上游 FEC 问题](https://github.com/YetAnotherElectronicsChannel/AES50v2/issues/10)
 

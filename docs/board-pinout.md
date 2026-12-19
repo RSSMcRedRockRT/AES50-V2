@@ -1,8 +1,35 @@
-# VCU108 与 UltraZed-EV 接线表
+# 两块 FPGA 与三块模块的物理接线
 
-本接线用于分线台架。VCU108 板载 RJ45/M88E1111 走 SGMII，UltraZed PL Pmod 接一块 LAN8720 模块走 RMII。两端 RJ45 用 Cat5e 连接，音频同步和回送仍用独立杜邦线。完整 FPGA 引脚依据见 [板卡原理图与模块照片](schematics/README.md)。
+断电布线。先找连接器上的 1 脚，再按针号查表。`JA1` 表示 UltraZed 载板 PL Pmod JA 的第 1 脚，`J52-1` 表示 VCU108 J52 的第 1 脚。两种连接器的电源位置不同。模块按丝印逐根接，照片朝向可能与实物相反。[原理图和模块照片](schematics/README.md)
 
-## 网络接口
+## 先确定每块板的作用
+
+| 部件 | 连接对象 | 用途 |
+| --- | --- | --- |
+| VCU108 | 电脑 JTAG、PCM1808、UltraZed、LAN8720 RJ45 | 存歌、发音频、发同步 |
+| UltraZed-EV SOM 与载板 | 电脑 JTAG、PCM1808、VCU108、LAN8720 排针、PCM5102A | 收包、回送同步、输出 I²S |
+| PCM1808 模块 | MCK 一分二 | 提供公共时钟，整曲数据来自 DDR4 |
+| LAN8720 V1142 | 网线、UltraZed JA/JB | 以太网物理层转换 |
+| PCM5102A | UltraZed JA、模拟音频设备 | 数字音频转换为模拟输出 |
+
+## 逐线接线表
+
+| 起点 | 终点 | 作用 |
+| --- | --- | --- |
+| PCM1808 MCK 分支 A | VCU108 J52-8 | 12.288 MHz 输入 |
+| 同一 MCK 分支 B | UltraZed JB9 | 与发送板同源 |
+| PCM1808 GND | VCU108 J52-9 | 时钟参考地 |
+| VCU108 J52-10 | UltraZed JA11 | 实板使用的跨板共地 |
+| VCU108 J52-2 | UltraZed JA7 | 正向同步 |
+| UltraZed JA4 | VCU108 J52-4 | 同步回送 |
+| VCU108 板载 RJ45 | LAN8720 RJ45 | Cat5e 直连，接收侧使用外接模块网口 |
+| UltraZed JA1 | PCM5102A BCK | 串行位时钟 |
+| UltraZed JA2 | PCM5102A LCK / LRCK | 左右声道时钟 |
+| UltraZed JA3 | PCM5102A DIN | 音频数据 |
+| UltraZed JA5 | PCM5102A GND | 音频参考地 |
+| PCM5102A 模拟输出 | 音频输入或耳放 | 试听 |
+
+下表采用模块视角。上述 JA5、JA11 已使用时，LAN8720 地线可接 JB5 或 JB11。
 
 | LAN8720 V1142 信号 | UltraZed Pmod | FPGA 封装脚 | 方向 |
 | --- | --- | --- | --- |
@@ -17,30 +44,20 @@
 | MDIO | JA9 | K15 | 双向，开漏/上拉按模块核实 |
 | GND | JA/JB 5 或 11 | GND | 信号共地 |
 
-MCK 接 UltraZed **JB9 / E17**。JB9 与 JB10 已分别核对 Avnet 原厂 pinout。Pmod 6、12 脚为 3.3 V，暂不拿它给模块供电。模块的排针没有独立 RX_ER 信号，因此接收错误输入在当前顶层固定为无错误。LAN8720 照片显示 nINT/REFCLK 复用针，需实物确认该针已配置为 50 MHz 输出。
 
-## 音频与同步
+JB1 必须接配置成 50 MHz 输出的 `nINT/REFCLK`，JB9 接音频 MCK。`NC` 留空。模块无独立 RX_ER 引脚。PCM5102A 三线 I²S 模式按模块跳线确认 SCK 接地、FMT 为 I²S、XSMT 解除静音。MCK 两个分支均接 FPGA 输入。
 
-VCU108 J52 信号根据 VCU108 Rev 1.0 原理图和 Master XDC。针 9、10 为 GND，针 11、12 为 3.3 V。UltraZed Pmod 的 5、11 为 GND，6、12 为 3.3 V。VCU108 J52 与 UltraZed 的针号排列不同，逐针按原理图、连接器 1 脚标识和下表连接。VCU108 J52 的 FPGA 侧为 1.8 V，连接器侧经板载 U41 TXS0108E 转换为 3.3 V。[VCU108 原理图第 69 页](schematics/0381631_HW-U1-VCU108_REV1_0_SCHEMATIC_20150629_124440_cu.pdf#page=69)
+## 电源与预留端子
 
-| 信号 | VCU108 J52 | UltraZed | 说明 |
+两板使用各自电源。沿用原台架各模块已确认的供电方式，模块信号地加入上表公共地。现有照片无法确定每一批小板的稳压与跳线。新模块先核对 PCM1808 的 USB-C 和 VDD33 方向、PCM5102A 的 VIN 允许范围、LAN8720 的 VCC 与 I/O 电压。避免同时从 USB 和排针反向供电。
+
+| 接口 | 地 | 3.3 V 电源脚 | 信号侧 |
 | --- | --- | --- | --- |
-| PCM1808 MCK | 8 | JB9 | 模块 MCK 输出，标称 12.288 MHz。短线并接两板 |
-| BCK | 1 | JA1 | VCU ADC 输入时钟和两侧 DAC 输出时钟 |
-| LRCK/LCK | 3 | JA2 | ADC/DAC 帧时钟 |
-| PCM1808 DATA | 7 | — | VCU108 ADC 串行输出 |
-| VCU DAC DIN | 5 | — | VCU108 PCM5102A 输入 |
-| UltraZed DAC DIN | — | JA3 | PCM5102A 输入 |
-| 同步发送 | 2 | JA7 | VCU108 到 UltraZed |
-| 同步回送 | 4 | JA4 | UltraZed 到 VCU108 |
-| 公共地 | 9/10 | JA/JB 5/11 | 两板和信号模块共地 |
+| VCU108 J52 | 9、10 | 11、12 | FPGA 侧 1.8 V，经 U41 转为接头侧 3.3 V |
+| UltraZed JA、JB | 每组 5、11 | 每组 6、12 | PL Pmod 3.3 V |
 
-两块 FPGA 各自生成本地 BCK 和 LRCK。VCU108 J52-1、J52-3 连接发送侧 PCM1808 和本地 PCM5102A。UltraZed JA1、JA2 连接接收侧 PCM5102A。表中这两行列出各板用途，两个 FPGA 的 BCK 输出之间、LRCK 输出之间禁止相连。跨板连接为共用 MCK、两根交叉同步信号和公共地。
+整曲模式可空出 J52-1、3、5、7。扩展采集时，J52-1 → PCM1808 BCK，J52-3 → LRCK，PCM1808 DATA → J52-7，需 ADC 处于从模式和相应音源逻辑。扩展发送侧 DAC 时用 J52-1、3、5 分别接 BCK、LCK、DIN。两个 FPGA 都会驱动本地 BCK、LRCK，禁止将两板同名输出相连。
 
-VCU108 输入时钟 `mclk_in` 对应 BC16，非 GCIO，XDC 使用了 `CLOCK_DEDICATED_ROUTE FALSE`。需上板测 MCK 和音频时钟锁定。PCM5102A 图示针序为 SCK、BCK、DIN、LCK、GND、VIN，PCM1808 图示可见 MCK、DATA、BCK、LRCK、VDD33、GND。模块各自供电和逻辑电压尚未由完整原理图确认，先核对 PCB 正反面和芯片/稳压器标记，再按模块允许范围供电。不要把 FPGA Pmod 的 3.3 V 直接接到未知 VIN/VDD33。
+## 换板后怎样复原连接
 
-## 工程与当前边界
-
-发送板的 SGMII-to-copper PCS/PMA 通过 VCU108 板载 PHY 和 RJ45 工作。工程不使用 VCU108 FMC 或第二块 LAN8720。UltraZed 板载 PHY 接 PS MIO，不属于 PL 设计。
-
-比特流默认 PCM1808 MCK 为 12.288 MHz，命令行可另建 24.576 MHz 变体。当前三类商品模块尚未由实物照片确认排针方向、供电方案及 LAN8720 REFCLK 跳线。对应商品照片及待核对项见 [模块资料](schematics/README.md)。
+先按方向找新板的信号端，再查该端连接器针号。例：正向同步由发送板 `sync_out` 驱动接收板 `sync_in`，当前实际路径是 BC13 → J52-2 → JA7 → J16。回送则为 A16 → JA4 → J52-4 → BF7。每条线按此方法检查电平和驱动方。[全部封装脚与移植步骤](xdc-pinout.md) · [接线后启动](howtouse.md)

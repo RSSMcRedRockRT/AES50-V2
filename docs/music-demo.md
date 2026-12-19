@@ -1,37 +1,6 @@
-# 歌曲传输与试听
+# 片上 ROM 片段实验与回归
 
-## VCU108 DDR4 整曲循环
-
-使用共享 12.288 MHz 时钟、已配置的 UltraZed 接收板和 VCU108 USB JTAG。板卡预设为 C1 的 MT40A256M16LY-062E。下列命令在仓库根目录执行。首次构建或修改硬件设计后执行一次。
-
-```sh
-/opt/Xilinx/2025.2/Vivado/bin/vivado -mode batch -source vivado/create_board_project.tcl -tclargs tx xcvu095-ffva2104-2-e build 12.288 --ddr
-```
-
-换歌时将路径替换为新文件，转换成功后加载。每帧为左右各一个小端有符号 32 位字，播放器取高 24 位。1 GiB 地址空间可容纳约 46 分钟。DDR4 断电后需重新运行最后一条加载命令，接收板若也断电，请先按照 bench/bench-audio-20261219-v1/README.md 恢复接收端。
-
-```sh
-mkdir -p build/full
-ffmpeg -v error -y -i 'music/Feint - My Sunset.mp3' -ar 48000 -ac 2 -f s32le build/full/song.pcm
-/opt/Xilinx/2025.2/Vivado/bin/vivado -mode batch -source vivado/load_song.tcl -tclargs build/full/song.pcm
-```
-
-上传过程中静音。加载脚本逐块回读比较，完成后写入实际采样帧数，播放器在曲末自动回绕。状态字最高四位依次为校准完成、读取失败、缓冲耗尽、播放启动。正常播放时最高十六进制位为 9，低 27 位为帧序号。
-
-## 演示路径
-
-歌曲文件先由电脑解码为 48 kHz、双声道、24 位 PCM，再编入 VCU108 的片上 Block RAM。发送板在链路同步完成后从第一个采样开始循环播放，经板载 SGMII 网口和 Cat5e 送到 UltraZed，接收板通过 I2S 把歌曲送入 PCM5102A，最后由有源音箱或功放播放。断线重新同步后，从歌曲片段开头重播。
-
-片上模式当前支持最长 10 秒的歌曲片段。整首歌曲可用电脑的模拟音频输出接 PCM1808，发送板使用 ADC 版比特流持续采集传输。更换片上歌曲需要重新构建发送板比特流。接收板使用已有的 `ultrazed-aes50` 比特流。
-
-本轮选择片上存储以便沿用 USB JTAG 下载和现有信号接线。该模式需要 PCM1808 模块的晶振 MCK 输出继续给两板提供共同音频时钟，FPGA 端产生本地 BCK/LRCK。接线依据见[板级接线表](board-pinout.md)。
-
-## 额外需要的实物
-
-- 有源音箱或带线路输入的功放，以及适配 PCM5102A 3.5 mm 输出的音频线。实验室已有的设备可以使用。
-- 使用电脑播放整首歌曲时，需电脑的耳机或线路输出，以及连接 PCM1808 模块输入的音频线。电脑只有 USB 音频输出时，可使用 USB 声卡。
-
-PCM5102A 的输出接有源音箱的 AUX/LINE IN。芯片数据表给出的负载范围从 1 kΩ 起，按模块线输出用途接入。开始试听时将音箱音量调低，再逐步调到合适电平。[TI PCM5102A 数据表](https://www.ti.com/lit/ds/symlink/pcm5102a.pdf)
+整曲播放、换歌和恢复请使用[操作手册](howtouse.md)。以下命令用于复现早期片段版本。
 
 ## 准备歌曲
 
@@ -76,20 +45,6 @@ MP3、FLAC、WAV 等输入由 ffmpeg 解码并重采样。默认对片段头尾�
 
 脚本打印 `PROGRAM_DONE` 后，等两板协商和音频同步完成，接收端音箱应循环播放片段。歌曲随比特流存入 FPGA 易失配置，断电后需要重新下载。
 
-## 整首歌曲连续试听
-
-按下面命令构建 ADC 输入模式并下载发送板。
-
-```sh
-/opt/Xilinx/2025.2/Vivado/bin/vivado -mode batch -nolog -nojournal \
-  -source vivado/create_board_project.tcl \
-  -tclargs tx xcvu095-ffva2104-2-e build 12.288
-/opt/Xilinx/2025.2/Vivado/bin/vivado -mode batch -nolog -nojournal \
-  -source vivado/program_board.tcl -tclargs tx
-```
-
-电脑的耳机或线路输出接 PCM1808 音频输入，在电脑播放整首歌曲。PCM1808 的 DATA、BCK、LRCK 和 MCK 按接线表连接发送板。音量从低开始调整，检查 PCM1808 输入和 PCM5102A 输出的削波情况。接收端听测步骤见[音频验收](audio-acceptance.md)。
-
 ## 回归与实测记录
 
 ```sh
@@ -112,8 +67,8 @@ python3 -B -m unittest discover -s sw/tests -v
 python3 -B -m sw.music 'music/Feint - My Sunset.mp3' --start 0 --seconds 10 --output build/music
 ```
 
-完整歌曲片段的 ROM 读取以加速消费时钟核对两轮及边界，共 960007 对立体声采样。真实音频时钟下的端到端检查覆盖开头 4096 对采样，I2S 捕获与参考逐位一致，断线恢复后再核对 4096 对。完整 10 秒的参考试听文件为 `build/artifacts/vcu108-music/reference.wav`，对应歌曲和比特流的 SHA256 保存在构建目录和 `build/artifacts/validation/bitstream-sha256.json`。模拟音频试听和双板完整歌曲实测待模块连接后进行。
+完整歌曲片段的 ROM 读取以加速消费时钟核对两轮及边界，共 960007 对立体声采样。真实音频时钟下的端到端检查覆盖开头 4096 对采样，I2S 捕获与参考逐位一致，断线恢复后再核对 4096 对。完整 10 秒的参考试听文件为 `build/artifacts/vcu108-music/reference.wav`，对应歌曲和比特流的 SHA256 保存在构建目录和 `build/artifacts/validation/bitstream-sha256.json`。整曲实测见[设计规格书](SPEC/README.md)。
 
 本轮歌曲版布局布线满足用户设定时序约束，WNS +0.166 ns、WHS +0.031 ns、WPWS +0.080 ns。10 秒歌曲版本占用 690/1728 个 Block RAM Tile，约 39.93%。音频内容变化会影响 ROM 优化和布局，替换歌曲后需要重新检查构建报告。
 
-DRC 保留非 GCIO MCK 输入的 PLCK-58 警告。CDC 报告保留 AMD PCS 内部 CDC-1、CDC-13 各一项严重项，报告位置和审查背景见[板级准备](board-readiness.md)。基础夹具的 I2S 仿真抓取 967 对立体声 PCM 与输入逐位一致，断线恢复后另外核对 487 对样本。数字仿真结果和实际歌曲试听分别记录。
+DRC 保留非 GCIO MCK 输入的 PLCK-58 警告。CDC 报告保留 AMD PCS 内部 CDC-1、CDC-13 各一项严重项，报告位置和审查背景见[板级准备](board-pinout.md)。基础夹具的 I2S 仿真抓取 967 对立体声 PCM 与输入逐位一致，断线恢复后另外核对 487 对样本。数字仿真结果和实际歌曲试听分别记录。

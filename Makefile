@@ -1,28 +1,24 @@
-.PHONY: sim-verilator sim-vcs sim-iverilog sim-demo vectors check-vectors compare-v2
+.PHONY: sim-verilator sim-vcs sim-iverilog vectors check-vectors compare-v2
 .PHONY: sim-sync sim-i2s sim-frame sim-rmii sim-cdc sim-top sim-mdio sim-sgmii-bridge sim-sgmii-clocks sim-top-sgmii
 .PHONY: sim-sgmii-serial
 VIVADO_BIN ?= /opt/Xilinx/2025.2/Vivado/bin
 
-TOP := tb_pcm_loopback
+TOP := tb_i2s
+I2S_RTL := rtl/aes50_i2s.sv sim/testbench/tb_i2s.sv
 sim-verilator:
 	mkdir -p build/sim
-	verilator --binary --timing --top-module $(TOP) --Mdir build/sim/verilator -f sim/rtl.f
+	verilator --binary --timing --top-module $(TOP) --Mdir build/sim/verilator $(I2S_RTL)
 	build/sim/verilator/V$(TOP)
 
 sim-vcs:
 	mkdir -p build/sim
-	vcs -full64 -sverilog -f sim/rtl.f -top $(TOP) -Mdir=build/sim/vcs-csrc -o build/sim/simv -l build/sim/vcs-compile.log
-	cd build/sim && ./simv -l vcs-run.log
+	vcs -full64 -sverilog $(I2S_RTL) -top $(TOP) -Mdir=build/sim/vcs-csrc -o build/sim/simv -l build/sim/vcs-compile.log
+	build/sim/simv -l build/sim/vcs-run.log
 
 sim-iverilog:
 	mkdir -p build/sim
-	iverilog -g2012 -Wall -s $(TOP) -o build/sim/pcm.vvp -f sim/rtl.f
-	vvp build/sim/pcm.vvp
-
-sim-demo:
-	mkdir -p build/sim
-	iverilog -g2012 -Wall -s tb_demo_blocks -o build/sim/demo.vvp rtl/pcm_test_tone.sv rtl/rmii_tx.sv sim/testbench/tb_demo_blocks.sv
-	vvp build/sim/demo.vvp
+	iverilog -g2012 -Wall -s $(TOP) -o build/sim/default.vvp $(I2S_RTL)
+	vvp build/sim/default.vvp
 
 vectors:
 	python3 -B -m sw.vectors
@@ -34,7 +30,7 @@ sim-sync:
 
 sim-i2s:
 	mkdir -p build/sim
-	iverilog -g2012 -s tb_i2s -o build/sim/i2s.vvp rtl/aes50_i2s.sv sim/testbench/tb_i2s.sv
+	iverilog -g2012 -s tb_i2s -o build/sim/i2s.vvp $(I2S_RTL)
 	vvp build/sim/i2s.vvp
 
 sim-frame:
@@ -43,6 +39,8 @@ sim-frame:
 	vvp build/sim/frame.vvp
 
 sim-rmii: sim-frame
+	iverilog -g2012 -s tb_rmii_tx -o build/sim/rmii_tx.vvp rtl/rmii_tx.sv sim/testbench/tb_rmii_tx.sv
+	vvp build/sim/rmii_tx.vvp
 	iverilog -g2012 -s tb_rmii -o build/sim/rmii.vvp rtl/rmii_rx.sv sim/testbench/tb_rmii.sv
 	vvp build/sim/rmii.vvp
 
@@ -70,7 +68,7 @@ sim-sgmii-clocks:
 	cd build/sim/sgmii-clock-run && $(VIVADO_BIN)/xvlog -sv ../../../rtl/vcu108_sgmii_clocking.sv ../../../sim/testbench/tb_sgmii_clocking.sv && $(VIVADO_BIN)/xvlog $(VIVADO_BIN)/../data/verilog/src/glbl.v && $(VIVADO_BIN)/xelab -L unisims_ver work.tb_sgmii_clocking work.glbl -snapshot tb_sgmii_clocking_snapshot && $(VIVADO_BIN)/xsim tb_sgmii_clocking_snapshot -runall
 
 sim-sgmii-serial:
-	$(VIVADO_BIN)/vivado -mode batch -nolog -nojournal -source vivado/simulate_sgmii_serial.tcl
+	$(VIVADO_BIN)/vivado -mode batch -nolog -nojournal -source sim/simulate_sgmii_serial.tcl
 
 TOP_RTL := rtl/aes50_sync.sv rtl/aes50_i2s.sv rtl/aes50_frame.sv rtl/rmii_tx.sv rtl/rmii_rx.sv rtl/aes50_cdc.sv rtl/aes50_endpoint.sv
 sim-top:

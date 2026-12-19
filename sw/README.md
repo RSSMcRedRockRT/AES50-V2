@@ -1,4 +1,21 @@
-# AES50 软件参考模型
+# AES50 软件模拟
+
+## 当前 DDR4 与 FIFO 实板模式
+
+在仓库根目录执行，输入与 [上板加载](../docs/howtouse.md) 共用同一份 PCM。
+
+```bash
+python3 -B -m sw.bench build/full/song.pcm build/full/received.wav
+python3 -B -m sw.bench build/full/song.pcm build/full/drop.wav --samples 48000 --drop-block 10
+```
+
+默认输出一整轮 48 kHz 双声道 24 位 WAV。`--samples` 按采样对计，超过曲长自动回绕。每六对一块，曲末连续填入下一轮。`--drop-block` 模拟丢包，`--reject-block` 模拟拒收，块号从 0 开始。空队列输出静音，连续缺块只在从播放进入静音时记一次。下个有效块到达即恢复。输出采用冻结接收端的有符号算术右移四位。
+
+[实板模型](bench.py) 从 DDR 校准成功、链路锁定开始，时间原点为首块预定可见时刻。播放器预取 64 对，达到 32 对启动。可用 `Player.refill(count)` 控制内存供数，`tick()` 消耗一对，`status` 读取位置和欠载位。接收端 `receive()` 和 `tick()` 可独立调用以模拟突发到达，`reset()` 清除排队及播放中的块。计数使用软件累计值。
+
+整曲快跑假定 DDR 正常服务、组帧传输成功，直接传递采样块。AXI 事务、电气时序、PHY 协商和 CDC 延迟不在此模式内。逐位协议和严格时隙回归使用下方入口。
+
+## 协议参考模型与 RTL 回归
 
 从仓库根目录运行。需要 Python 3.12 或更新版本。软件参考模型使用标准库，歌曲转换与歌曲转换测试另需 ffmpeg。
 
@@ -21,7 +38,6 @@ python3 -B -m sw.system a.wav b-out.wav --reverse-input b.wav --reverse-output a
 
 WAV 为 48 kHz、立体声、16 或 24 bit PCM。两路分别通过组帧、RMII dibit、接收重组和解帧。数据传播延迟可用 --data-delay 指定，同步线传播延迟可用 --sync-delay-ticks 指定。
 
-模型逐同步边沿和逐 dibit 计算。Claude 的本机复测中，48 kHz、24 bit 的 0.1 s 立体声 WAV 连同约 4096 个启动采样点共用约 4.6 s，折合每秒处理约 1900 个采样时刻。按这个吞吐量估算，3 分钟音频需要约 75 分钟。
 
 | 字段 | 含义 |
 | --- | --- |
@@ -42,7 +58,7 @@ WAV 为 48 kHz、立体声、16 或 24 bit PCM。两路分别通过组帧、RMII
 - **i2s_encode / i2s_decode** 用 64 个 BCLK 上升沿的 WS、SD 记录表示立体声 PCM，入口按 WS 下降沿对齐。
 - **mac_wire_bytes / decode_mac_wire** 处理不含 VLAN 的普通 MAC 帧包络。输入者提供 60–1514 字节的已填充帧体。**rmii_tx_cycles / rmii_frame_bytes** 生成 50 MHz TX 引脚有效与数据值，并还原一段已对齐的有效 dibit。周期 0 从前导码开始，帧间使用最短 48 个空闲周期。生成器的轨迹用于帧内和最小间隔检查，启动握手和真实 PHY 接收时序另行定义。
 
-## 后续扩展
+## 外部协议对照
 
 使用仓库外的 AES50v2 固定提交和 GHDL 复现差分验证。脚本运行三项上游测试，并比较两帧完整 RMII 字节和一个完整 ASSM 周期的输出。时钟以短脉冲对齐，另核验 v2 默认复位偏移。
 
@@ -54,7 +70,7 @@ make compare-v2 V2_SRC=/tmp/aes50-v2-reference
 
 可用 GHDL=/path/to/ghdl 指定可执行文件。上游测试的编译目录、日志和导出波形都在 /tmp 下的当次临时目录中。
 
-PCM 调度通过完整候选帧验证传输和播放截止，I²S 与逐拍 RMII 接口可独立比对。换用独立设备抓包与同步波形后，还需验证 ASSM 实际捕获、PHY 接收和纠错行为。具体条件见 [验证规格](../docs/SPEC/verification.md)。
+PCM 调度通过完整候选帧验证传输和播放截止，I²S 与逐拍 RMII 接口可独立比对。换用独立设备抓包与同步波形后，还需验证 ASSM 实际捕获、PHY 接收和纠错行为。具体条件见 [验证规格](../docs/SPEC/README.md)。
 ## 歌曲准备
 
 `python3 -B -m sw.music '歌曲.mp3' --start 30 --seconds 10 --output build/music` 使用 ffmpeg 转换歌曲，生成片上 ROM 初始化文件、24 位参考 WAV 和转换记录。命令需在仓库根目录运行，完整构建、接线和试听步骤见[歌曲演示](../docs/music-demo.md)。

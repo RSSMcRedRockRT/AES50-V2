@@ -1,19 +1,15 @@
-module tb_demo_blocks;
+module tb_rmii_tx;
     timeunit 1ns;
     timeprecision 1ps;
 
-    localparam real PI = 3.141592653589793;
     logic clk = 0, rst = 1;
     logic in_valid = 0, in_ready, in_last = 0;
     logic [7:0] in_data = 0;
     logic tx_en, underflow;
     logic [1:0] txd;
-    logic sample_tick = 0, sample_valid;
-    logic signed [23:0] sample;
-    bit tone_done, rmii_done;
+    bit rmii_done;
 
     rmii_tx rmii (.*);
-    pcm_test_tone tone (.*);
     always #10 clk = ~clk;
 
     task automatic send_byte(input logic [7:0] data, input logic last);
@@ -36,25 +32,9 @@ module tb_demo_blocks;
     initial begin
         repeat (3) @(negedge clk);
         rst = 0;
-        wait (tone_done && rmii_done);
-        $display("PASS: PCM tone and RMII framing, CRC, gap, underflow recovery");
+        wait (rmii_done);
+        $display("PASS: RMII framing, CRC, gap, underflow recovery");
         $finish;
-    end
-
-    initial begin
-        wait (!rst);
-        for (int i = 0; i < 96; i++) begin
-            @(negedge clk);
-            sample_tick = 1;
-            @(negedge clk);
-            if (sample_valid !== 1'b1 ||
-                sample !== 24'($rtoi($floor(4194304.0 * $sin(2.0 * PI * i / 48.0) + 0.5))))
-                $fatal(1, "Wrong PCM tone sample %d: %d", i, sample);
-            sample_tick = 0;
-            @(negedge clk);
-            if (sample_valid !== 1'b0) $fatal(1, "Tone advanced without sample_tick");
-        end
-        tone_done = 1;
     end
 
     initial begin

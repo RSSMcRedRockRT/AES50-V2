@@ -71,12 +71,6 @@ module aes50_bench_core #(
     (* MARK_DEBUG = "TRUE" *) wire locked, sample_ce;
     (* MARK_DEBUG = "TRUE" *) wire tx_overflow, rx_overflow, rejected, missing;
     (* MARK_DEBUG = "TRUE" *) wire [47:0] played_pcm;
-    wire signed [23:0] test_sample;
-    pcm_test_tone tone (
-        .clk(audio_clk), .rst(reset), .sample_tick(sample_ce),
-        .sample_valid(), .sample(test_sample)
-    );
-
     wire pcm_tx_tick;
     wire [47:0] source_pcm;
 `ifdef AES50_DDR_SONG
@@ -88,8 +82,8 @@ module aes50_bench_core #(
             .clk(audio_clk), .reset(reset || !locked), .sample_tick(pcm_tx_tick),
             .pcm(source_pcm), .finished()
         );
-    end else begin : generated_tone
-        assign source_pcm = {test_sample, test_sample};
+    end else begin : idle_audio
+        assign source_pcm = 48'd0;
     end
 
 `endif
