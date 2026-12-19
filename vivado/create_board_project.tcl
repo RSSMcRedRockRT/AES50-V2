@@ -1,5 +1,5 @@
 if {$argc < 2 || $argc > 5} {
-    error {Usage: vivado -mode batch -source vivado/create_board_project.tcl -tclargs tx|rx FPGA_PART ?build? ?12.288|24.576? ?song_directory?}
+    error {Usage: vivado -mode batch -source vivado/create_board_project.tcl -tclargs tx|rx FPGA_PART ?build? ?12.288|24.576? ?song_directory|--ddr?}
 }
 lassign $argv role part action mck_mhz song_directory
 if {$mck_mhz eq ""} {set mck_mhz 12.288}
@@ -14,6 +14,11 @@ if {[llength [get_parts -quiet $part]] != 1} {
 }
 
 set root [file normalize [file join [file dirname [info script]] ..]]
+set ddr [expr {$role eq "tx" && $song_directory eq "--ddr"}]
+if {$ddr} {
+    set name vcu108_ddr
+    set song_directory ""
+}
 set song_samples 0
 if {$song_directory ne ""} {
     if {$role ne "tx"} {error {Stored music is supported on the VCU108 transmitter}}
@@ -32,7 +37,10 @@ if {$song_directory ne ""} {
 set destination [file join $root build vivado $name]
 if {$part ne $expected_part} {error "Board $board requires $expected_part"}
 set project_file [file join $destination $name.xpr]
-if {[file isfile $project_file]} {
+if {$ddr} {
+    # A generated block design cannot be recreated over a previous .bd file.
+    create_project -force $name $destination -part $part
+} elseif {[file isfile $project_file]} {
     open_project $project_file
     if {[get_property PART [current_project]] ne $part} {error {Existing project part differs}}
     foreach fileset {sources_1 constrs_1 sim_1} {
@@ -60,6 +68,13 @@ if {$board eq "vcu108"} {
 } else {
     add_files -fileset sources_1 -norecurse [file join $root rtl ${board}_aes50_top.sv]
     set top ${board}_aes50_top
+}
+if {$ddr} {
+    set_property verilog_define AES50_DDR_SONG [get_filesets sources_1]
+    add_files -norecurse [file join $root rtl ddr_song_player.sv]
+    add_files -fileset constrs_1 -norecurse [file join $root vivado song_memory.xdc]
+    source [file join $root vivado song_memory.tcl]
+    generate_target all $bd
 }
 set_property top $top [get_filesets sources_1]
 set generics "MCK_24M576=[expr {$mck_mhz eq {24.576}}]"
@@ -132,6 +147,7 @@ update_compile_order -fileset sim_1
 puts "Configured [get_property NAME [current_project]]: $part top=$top MCK=$mck_mhz MHz"
 if {$action eq "build"} {
     set artifact_name ${board}-aes50
+    if {$ddr} {set artifact_name vcu108-ddr}
     if {$song_samples > 0} {set artifact_name ${board}-music}
     set reports [file join $root build artifacts $artifact_name]
     file mkdir $reports
@@ -142,6 +158,12 @@ if {$action eq "build"} {
     wait_on_run impl_1
     if {[get_property PROGRESS [get_runs impl_1]] ne {100%}} {
         error "Implementation failed: [get_property STATUS [get_runs impl_1]]"
+    }
+    if {$ddr} {
+        set impl_log [open [file join [get_property DIRECTORY [get_runs impl_1]] runme.log] r]
+        set initialization_failed [regexp {Memdata 28-122|data2mem failed} [read $impl_log]]
+        close $impl_log
+        if {$initialization_failed} {error {DDR calibration BRAM initialization failed}}
     }
     open_run impl_1
     report_timing_summary -delay_type min_max -report_unconstrained -file [file join $reports timing_summary.rpt]
@@ -182,6 +204,7 @@ if {$action eq "build"} {
             if {[file isfile $source]} {file copy -force $source $reports}
         }
     }
+    if {$ddr} {write_debug_probes -force [file join $reports song.ltx]}
     puts "ARTIFACTS=$reports"
 }
 close_project

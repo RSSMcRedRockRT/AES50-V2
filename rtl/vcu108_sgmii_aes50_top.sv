@@ -2,6 +2,15 @@ module vcu108_sgmii_aes50_top #(
     parameter bit MCK_24M576 = 0,
     parameter integer SONG_SAMPLES = 0
 ) (
+`ifdef AES50_DDR_SONG
+    input wire sys_clk_p, sys_clk_n,
+    output wire dram_act_n, dram_bg, dram_ck_c, dram_ck_t, dram_cke,
+    output wire dram_cs_n, dram_odt, dram_reset_n,
+    output wire [16:0] dram_adr,
+    output wire [1:0] dram_ba,
+    inout wire [7:0] dram_dm_n, dram_dqs_c, dram_dqs_t,
+    inout wire [63:0] dram_dq,
+`endif
     input wire clk625_phy_p, clk625_phy_n, mclk_in, sync_in, adc_sd,
     input wire sgmii_rx_p, sgmii_rx_n,
     output wire sgmii_tx_p, sgmii_tx_n,
@@ -97,8 +106,24 @@ module vcu108_sgmii_aes50_top #(
         .rmii_crs_dv, .rmii_rx_er, .rmii_rxd, .bridge_overflow
     );
 
-    aes50_bench_core #(.MASTER(1), .USE_ADC(1), .USE_PHY_MDIO(0),
+`ifdef AES50_DDR_SONG
+    wire sysclk, ready_n, calibrated, ddr_tick;
+    wire [31:0] length, position, pcm_araddr, pcm_rdata;
+    wire [1:0] pcm_rresp;
+    wire pcm_arvalid, pcm_arready, pcm_rvalid, pcm_rready;
+    wire [47:0] ddr_pcm;
+    IBUFDS sys_buffer (.I(sys_clk_p), .IB(sys_clk_n), .O(sysclk));
+    song_memory_wrapper u_song_ddr (.audio(audio_clk), .pcm_arprot(3'b000), .*);
+    ddr_song_player player (.clk(audio_clk), .sample_tick(ddr_tick), .pcm(ddr_pcm), .*);
+    localparam bit USE_ADC = 0;
+`else
+    localparam bit USE_ADC = 1;
+`endif
+    aes50_bench_core #(.MASTER(1), .USE_ADC(USE_ADC), .USE_PHY_MDIO(0),
                        .SONG_SAMPLES(SONG_SAMPLES)) core (
+`ifdef AES50_DDR_SONG
+        .ddr_pcm, .ddr_tick,
+`endif
         .audio_clk, .audio_clock_locked(audio_locked),
         .rmii_clk, .rmii_clock_locked(rmii_clock_locked),
         .sync_in, .adc_sd, .external_phy_link(link_100_full),

@@ -1,5 +1,23 @@
 # 歌曲传输与试听
 
+## VCU108 DDR4 整曲循环
+
+使用共享 12.288 MHz 时钟、已配置的 UltraZed 接收板和 VCU108 USB JTAG。板卡预设为 C1 的 MT40A256M16LY-062E。下列命令在仓库根目录执行。首次构建或修改硬件设计后执行一次。
+
+```sh
+/opt/Xilinx/2025.2/Vivado/bin/vivado -mode batch -source vivado/create_board_project.tcl -tclargs tx xcvu095-ffva2104-2-e build 12.288 --ddr
+```
+
+换歌时将路径替换为新文件，转换成功后加载。每帧为左右各一个小端有符号 32 位字，播放器取高 24 位。1 GiB 地址空间可容纳约 46 分钟。DDR4 断电后需重新运行最后一条加载命令，接收板若也断电，请先按照 bench/bench-audio-20261219-v1/README.md 恢复接收端。
+
+```sh
+mkdir -p build/full
+ffmpeg -v error -y -i 'music/Feint - My Sunset.mp3' -ar 48000 -ac 2 -f s32le build/full/song.pcm
+/opt/Xilinx/2025.2/Vivado/bin/vivado -mode batch -source vivado/load_song.tcl -tclargs build/full/song.pcm
+```
+
+上传过程中静音。加载脚本逐块回读比较，完成后写入实际采样帧数，播放器在曲末自动回绕。状态字最高四位依次为校准完成、读取失败、缓冲耗尽、播放启动。正常播放时最高十六进制位为 9，低 27 位为帧序号。
+
 ## 演示路径
 
 歌曲文件先由电脑解码为 48 kHz、双声道、24 位 PCM，再编入 VCU108 的片上 Block RAM。发送板在链路同步完成后从第一个采样开始循环播放，经板载 SGMII 网口和 Cat5e 送到 UltraZed，接收板通过 I2S 把歌曲送入 PCM5102A，最后由有源音箱或功放播放。断线重新同步后，从歌曲片段开头重播。

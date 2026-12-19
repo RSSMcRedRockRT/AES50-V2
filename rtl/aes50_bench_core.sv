@@ -5,6 +5,10 @@ module aes50_bench_core #(
     parameter integer SONG_SAMPLES = 0,
     parameter SONG_FILE = "song.hex"
 ) (
+`ifdef AES50_DDR_SONG
+    input wire [47:0] ddr_pcm,
+    output wire ddr_tick,
+`endif
     input wire audio_clk, audio_clock_locked, rmii_clk, rmii_clock_locked,
     input wire sync_in, adc_sd, rmii_crs_dv, rmii_rx_er, external_phy_link,
     input wire [1:0] rmii_rxd,
@@ -75,6 +79,10 @@ module aes50_bench_core #(
 
     wire pcm_tx_tick;
     wire [47:0] source_pcm;
+`ifdef AES50_DDR_SONG
+    assign ddr_tick = pcm_tx_tick;
+    assign source_pcm = ddr_pcm;
+`else
     if (SONG_SAMPLES > 0) begin : stored_music
         pcm_song_player #(.SAMPLES(SONG_SAMPLES), .MEM_FILE(SONG_FILE)) player (
             .clk(audio_clk), .reset(reset || !locked), .sample_tick(pcm_tx_tick),
@@ -84,6 +92,7 @@ module aes50_bench_core #(
         assign source_pcm = {test_sample, test_sample};
     end
 
+`endif
     aes50_endpoint #(.MASTER(MASTER), .PCM_TEST_PORT(SONG_SAMPLES > 0 || !USE_ADC), .LOCK_TICKS(491520)) endpoint (
         .audio_clk, .rmii_clk, .reset, .sync_in, .sync_out, .locked, .sample_ce,
         .pcm_in(source_pcm), .pcm_out(played_pcm), .pcm_tx_tick,
