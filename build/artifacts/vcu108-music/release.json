@@ -1,0 +1,23 @@
+{
+  "board": "vcu108-music",
+  "path": "build/artifacts/vcu108-music/vcu108_sgmii_aes50_top.bit",
+  "bytes": 35843507,
+  "sha256": "61dad9f60db3136d8bdff3efd6d6f1d93f77a8cfcf4e07efacb4c6f6f8497548",
+  "song": {
+    "source": "/home/RSS/Projects/AES50/music/Feint - My Sunset.mp3",
+    "source_sha256": "211b2e5988703f0f2f493b52b740b093bbbb6a1f4b8446fccd6dd74091c92f97",
+    "start_seconds": 0.0,
+    "requested_seconds": 10.0,
+    "samples": 480000,
+    "sample_rate": 48000,
+    "bits": 24,
+    "channels": 2,
+    "duration_seconds": 10.0,
+    "fade_ms": 10,
+    "loop": true,
+    "memory_sha256": "ee036b930b30b275e3c8d5d7425475d15c393921b91db6b6e231a08e82cc6066",
+    "peak_pcm": 7844668
+  },
+  "MCK_MHz": 12.288,
+  "status": "implementation timing passed, physical playback pending"
+}

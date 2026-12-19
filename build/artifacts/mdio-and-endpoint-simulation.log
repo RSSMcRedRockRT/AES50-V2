@@ -1,0 +1,14 @@
+mkdir -p build/sim
+iverilog -g2012 -s tb_lan8720_mdio -o build/sim/mdio.vvp rtl/lan8720_mdio.sv sim/testbench/tb_lan8720_mdio.sv
+vvp build/sim/mdio.vvp
+PASS MDIO scan, 300 ns reads, 100/full readback, link loss, reconfiguration, rediscovery
+sim/testbench/tb_lan8720_mdio.sv:80: $finish called at 7208190000 (1ps)
+mkdir -p build/sim
+iverilog -g2012 -s tb_top -o build/sim/top.vvp rtl/aes50_sync.sv rtl/aes50_i2s.sv rtl/aes50_frame.sv rtl/rmii_tx.sv rtl/rmii_rx.sv rtl/aes50_cdc.sv rtl/aes50_endpoint.sv sim/testbench/tb_top.sv
+vvp build/sim/top.vvp
+PASS dual-board case 0, 4139 stereo samples per direction
+sim/testbench/tb_top.sv:129: $finish called at 86209747961338 (1fs)
+iverilog -g2012 -s tb_top -Ptb_top.FAULT=1 -o build/sim/top-fault.vvp rtl/aes50_sync.sv rtl/aes50_i2s.sv rtl/aes50_frame.sv rtl/rmii_tx.sv rtl/rmii_rx.sv rtl/aes50_cdc.sv rtl/aes50_endpoint.sv sim/testbench/tb_top.sv
+vvp build/sim/top-fault.vvp
+PASS dual-board case 1, 8239 stereo samples per direction
+sim/testbench/tb_top.sv:129: $finish called at 171626414278138 (1fs)

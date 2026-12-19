@@ -1,0 +1,725 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+--------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version      : Vivado v.2025.2 (lin64) Build 6299465 Fri Nov 14 12:34:56 MST 2025
+| Date              : Fri Dec 18 03:55:23 2026
+| Host              : archlinux running 64-bit Arch Linux
+| Command           : report_bus_skew -file /home/RSS/Projects/AES50/build/artifacts/ultrazed-aes50/bus_skew.rpt
+| Design            : ultrazed_aes50_top
+| Device            : xczu7ev-fbvb900
+| Speed File        : -1  PRODUCTION 1.30 05-15-2022
+| Design State      : Routed
+| Temperature Grade : E
+--------------------------------------------------------------------------------------------------------------------------------------------------
+
+Bus Skew Report
+
+Table of Contents
+-----------------
+1. Bus Skew Report Summary
+2. Bus Skew Report Per Constraint
+
+1. Bus Skew Report Summary
+--------------------------
+
+Id  Position  From                            To                              Corner  Requirement(ns)  Actual(ns)  Slack(ns)
+--  --------  ------------------------------  ------------------------------  ------  ---------------  ----------  ---------
+1   20        [get_cells -hier -filter {NAME =~ core/endpoint/tx_fifo/write_gray_reg*}]
+                                              [get_cells -hier -filter {NAME =~ core/endpoint/tx_fifo/write_meta_reg*}]
+                                                                              Slow             20.000       0.411     19.589
+2   22        [get_cells -hier -filter {NAME =~ core/endpoint/tx_fifo/read_gray_reg*}]
+                                              [get_cells -hier -filter {NAME =~ core/endpoint/tx_fifo/read_meta_reg*}]
+                                                                              Slow             20.000       0.324     19.676
+3   24        [get_cells -hier -filter {NAME =~ core/endpoint/rx_fifo/write_gray_reg*}]
+                                              [get_cells -hier -filter {NAME =~ core/endpoint/rx_fifo/write_meta_reg*}]
+                                                                              Slow             20.000       0.294     19.706
+4   26        [get_cells -hier -filter {NAME =~ core/endpoint/rx_fifo/read_gray_reg*}]
+                                              [get_cells -hier -filter {NAME =~ core/endpoint/rx_fifo/read_meta_reg*}]
+                                                                              Slow             20.000       0.250     19.750
+5   28        [get_cells -hier -filter {NAME =~ core/endpoint/window_gray_reg*}]
+                                              [get_cells -hier -filter {NAME =~ core/endpoint/window_meta_reg*}]
+                                                                              Slow             20.000       0.624     19.376
+
+
+2. Bus Skew Report Per Constraint
+---------------------------------
+
+Id: 1
+set_bus_skew -from [get_cells -hier -filter {NAME =~ core/endpoint/tx_fifo/write_gray_reg*}] -to [get_cells -hier -filter {NAME =~ core/endpoint/tx_fifo/write_meta_reg*}] 20.000
+Requirement: 20.000ns
+Endpoints: 2
+
+From Clock            To Clock              Endpoint Pin                    Reference Pin                   Corner  Actual(ns)  Slack(ns)
+--------------------  --------------------  ------------------------------  ------------------------------  ------  ----------  ---------
+audio_raw             rmii_ref              core/endpoint/tx_fifo/write_meta_reg[1]/D
+                                                                            core/endpoint/tx_fifo/write_meta_reg[0]/D
+                                                                                                            Slow         0.411     19.589
+
+
+Slack (MET) :             19.589ns  (requirement - actual skew)
+  Endpoint Source:        core/endpoint/tx_fifo/write_gray_reg[1]/C
+                            (rising edge-triggered cell FDCE clocked by audio_raw)
+  Endpoint Destination:   core/endpoint/tx_fifo/write_meta_reg[1]/D
+                            (rising edge-triggered cell FDCE clocked by rmii_ref)
+  Reference Source:       core/endpoint/tx_fifo/write_gray_reg[0]/C
+                            (rising edge-triggered cell FDCE clocked by audio_raw)
+  Reference Destination:  core/endpoint/tx_fifo/write_meta_reg[0]/D
+                            (rising edge-triggered cell FDCE clocked by rmii_ref)
+  Path Type:              Bus Skew (Max at Slow Process Corner)
+  Requirement:            20.000ns
+  Endpoint Relative Delay:   -0.335ns
+  Reference Relative Delay:  -1.650ns
+  Relative CRPR:              0.904ns
+  Actual Bus Skew:            0.411ns  (Endpoint Relative Delay - Reference Relative Delay - Relative CRPR)
+
+Endpoint path:
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock audio_raw rise edge)
+                                                      0.000     0.000 r  
+    E17                                               0.000     0.000 r  mclk_in (IN)
+                         net (fo=0)                   0.000     0.000    mclk_in_IBUF_inst/I
+    E17                  INBUF (Prop_INBUF_HDIOB_M_PAD_O)
+                                                      1.296     1.296 r  mclk_in_IBUF_inst/INBUF_INST/O
+                         net (fo=1, routed)           0.000     1.296    mclk_in_IBUF_inst/OUT
+    E17                  IBUFCTRL (Prop_IBUFCTRL_HDIOB_M_I_O)
+                                                      0.000     1.296 r  mclk_in_IBUF_inst/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.211     1.507    mclk_in_IBUF
+    BUFGCE_HDIO_X1Y3     BUFGCE (Prop_BUFCE_BUFGCE_HDIO_I_O)
+                                                      0.028     1.535 r  mclk_input_buffer/O
+                         net (fo=1, routed)           0.566     2.101    mclk_buffered
+    MMCM_X0Y5            MMCME4_ADV (Prop_MMCM_CLKIN1_CLKOUT0)
+                                                     -2.284    -0.183 r  audio_mmcm/CLKOUT0
+                         net (fo=1, routed)           0.257     0.074    audio_raw
+    BUFGCE_X0Y125        BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.028     0.102 r  audio_clock_buffer/O
+    X0Y4 (CLOCK_ROOT)    net (fo=1224, routed)        2.020     2.122    core/endpoint/tx_fifo/write_clk
+    SLICE_X15Y302        FDCE                                         r  core/endpoint/tx_fifo/write_gray_reg[1]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X15Y302        FDCE (Prop_HFF_SLICEM_C_Q)
+                                                      0.096     2.218 r  core/endpoint/tx_fifo/write_gray_reg[1]/Q
+                         net (fo=5, routed)           0.328     2.545    core/endpoint/tx_fifo/write_gray[1]
+    SLICE_X15Y302        FDCE                                         r  core/endpoint/tx_fifo/write_meta_reg[1]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock rmii_ref rise edge)
+                                                      0.000     0.000 r  
+    G16                                               0.000     0.000 r  rmii_refclk (IN)
+                         net (fo=0)                   0.000     0.000    rmii_refclk_IBUF_inst/I
+    G16                  INBUF (Prop_INBUF_HDIOB_M_PAD_O)
+                                                      0.878     0.878 r  rmii_refclk_IBUF_inst/INBUF_INST/O
+                         net (fo=1, routed)           0.000     0.878    rmii_refclk_IBUF_inst/OUT
+    G16                  IBUFCTRL (Prop_IBUFCTRL_HDIOB_M_I_O)
+                                                      0.000     0.878 r  rmii_refclk_IBUF_inst/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.175     1.053    rmii_refclk_IBUF
+    BUFGCE_HDIO_X1Y2     BUFGCE (Prop_BUFCE_BUFGCE_HDIO_I_O)
+                                                      0.024     1.077 r  rmii_input_buffer/O
+    X0Y4 (CLOCK_ROOT)    net (fo=1757, routed)        1.776     2.853    core/endpoint/tx_fifo/read_clk
+    SLICE_X15Y302        FDCE                                         r  core/endpoint/tx_fifo/write_meta_reg[1]/C
+                         clock pessimism              0.000     2.853    
+    SLICE_X15Y302        FDCE (Setup_CFF2_SLICEM_C_D)
+                                                      0.027     2.880    core/endpoint/tx_fifo/write_meta_reg[1]
+  -------------------------------------------------------------------
+                         data arrival                           2.545    
+                         clock arrival                          2.880    
+  -------------------------------------------------------------------
+                         relative delay                        -0.335    
+
+Reference path:
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock audio_raw rise edge)
+                                                      0.000     0.000 r  
+    E17                                               0.000     0.000 r  mclk_in (IN)
+                         net (fo=0)                   0.000     0.000    mclk_in_IBUF_inst/I
+    E17                  INBUF (Prop_INBUF_HDIOB_M_PAD_O)
+                                                      0.843     0.843 r  mclk_in_IBUF_inst/INBUF_INST/O
+                         net (fo=1, routed)           0.000     0.843    mclk_in_IBUF_inst/OUT
+    E17                  IBUFCTRL (Prop_IBUFCTRL_HDIOB_M_I_O)
+                                                      0.000     0.843 r  mclk_in_IBUF_inst/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.175     1.018    mclk_in_IBUF
+    BUFGCE_HDIO_X1Y3     BUFGCE (Prop_BUFCE_BUFGCE_HDIO_I_O)
+                                                      0.024     1.042 r  mclk_input_buffer/O
+                         net (fo=1, routed)           0.503     1.545    mclk_buffered
+    MMCM_X0Y5            MMCME4_ADV (Prop_MMCM_CLKIN1_CLKOUT0)
+                                                     -1.745    -0.200 r  audio_mmcm/CLKOUT0
+                         net (fo=1, routed)           0.228     0.028    audio_raw
+    BUFGCE_X0Y125        BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.024     0.052 r  audio_clock_buffer/O
+    X0Y4 (CLOCK_ROOT)    net (fo=1224, routed)        1.775     1.827    core/endpoint/tx_fifo/write_clk
+    SLICE_X14Y302        FDCE                                         r  core/endpoint/tx_fifo/write_gray_reg[0]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X14Y302        FDCE (Prop_DFF_SLICEL_C_Q)
+                                                      0.070     1.897 r  core/endpoint/tx_fifo/write_gray_reg[0]/Q
+                         net (fo=3, routed)           0.089     1.986    core/endpoint/tx_fifo/write_gray[0]
+    SLICE_X15Y302        FDCE                                         r  core/endpoint/tx_fifo/write_meta_reg[0]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock rmii_ref rise edge)
+                                                      0.000     0.000 r  
+    G16                                               0.000     0.000 r  rmii_refclk (IN)
+                         net (fo=0)                   0.000     0.000    rmii_refclk_IBUF_inst/I
+    G16                  INBUF (Prop_INBUF_HDIOB_M_PAD_O)
+                                                      1.332     1.332 r  rmii_refclk_IBUF_inst/INBUF_INST/O
+                         net (fo=1, routed)           0.000     1.332    rmii_refclk_IBUF_inst/OUT
+    G16                  IBUFCTRL (Prop_IBUFCTRL_HDIOB_M_I_O)
+                                                      0.000     1.332 r  rmii_refclk_IBUF_inst/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.211     1.543    rmii_refclk_IBUF
+    BUFGCE_HDIO_X1Y2     BUFGCE (Prop_BUFCE_BUFGCE_HDIO_I_O)
+                                                      0.028     1.571 r  rmii_input_buffer/O
+    X0Y4 (CLOCK_ROOT)    net (fo=1757, routed)        2.011     3.582    core/endpoint/tx_fifo/read_clk
+    SLICE_X15Y302        FDCE                                         r  core/endpoint/tx_fifo/write_meta_reg[0]/C
+                         clock pessimism              0.000     3.582    
+    SLICE_X15Y302        FDCE (Hold_DFF2_SLICEM_C_D)
+                                                      0.054     3.636    core/endpoint/tx_fifo/write_meta_reg[0]
+  -------------------------------------------------------------------
+                         data arrival                           1.986    
+                         clock arrival                          3.636    
+  -------------------------------------------------------------------
+                         relative delay                        -1.650    
+
+
+
+Id: 2
+set_bus_skew -from [get_cells -hier -filter {NAME =~ core/endpoint/tx_fifo/read_gray_reg*}] -to [get_cells -hier -filter {NAME =~ core/endpoint/tx_fifo/read_meta_reg*}] 20.000
+Requirement: 20.000ns
+Endpoints: 2
+
+From Clock            To Clock              Endpoint Pin                    Reference Pin                   Corner  Actual(ns)  Slack(ns)
+--------------------  --------------------  ------------------------------  ------------------------------  ------  ----------  ---------
+rmii_ref              audio_raw             core/endpoint/tx_fifo/read_meta_reg[1]/D
+                                                                            core/endpoint/tx_fifo/read_meta_reg[0]/D
+                                                                                                            Slow         0.324     19.676
+
+
+Slack (MET) :             19.676ns  (requirement - actual skew)
+  Endpoint Source:        core/endpoint/tx_fifo/read_gray_reg[1]/C
+                            (rising edge-triggered cell FDCE clocked by rmii_ref)
+  Endpoint Destination:   core/endpoint/tx_fifo/read_meta_reg[1]/D
+                            (rising edge-triggered cell FDCE clocked by audio_raw)
+  Reference Source:       core/endpoint/tx_fifo/read_gray_reg[0]/C
+                            (rising edge-triggered cell FDCE clocked by rmii_ref)
+  Reference Destination:  core/endpoint/tx_fifo/read_meta_reg[0]/D
+                            (rising edge-triggered cell FDCE clocked by audio_raw)
+  Path Type:              Bus Skew (Max at Slow Process Corner)
+  Requirement:            20.000ns
+  Endpoint Relative Delay:    2.067ns
+  Reference Relative Delay:   0.842ns
+  Relative CRPR:              0.902ns
+  Actual Bus Skew:            0.324ns  (Endpoint Relative Delay - Reference Relative Delay - Relative CRPR)
+
+Endpoint path:
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock rmii_ref rise edge)
+                                                      0.000     0.000 r  
+    G16                                               0.000     0.000 r  rmii_refclk (IN)
+                         net (fo=0)                   0.000     0.000    rmii_refclk_IBUF_inst/I
+    G16                  INBUF (Prop_INBUF_HDIOB_M_PAD_O)
+                                                      1.332     1.332 r  rmii_refclk_IBUF_inst/INBUF_INST/O
+                         net (fo=1, routed)           0.000     1.332    rmii_refclk_IBUF_inst/OUT
+    G16                  IBUFCTRL (Prop_IBUFCTRL_HDIOB_M_I_O)
+                                                      0.000     1.332 r  rmii_refclk_IBUF_inst/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.211     1.543    rmii_refclk_IBUF
+    BUFGCE_HDIO_X1Y2     BUFGCE (Prop_BUFCE_BUFGCE_HDIO_I_O)
+                                                      0.028     1.571 r  rmii_input_buffer/O
+    X0Y4 (CLOCK_ROOT)    net (fo=1757, routed)        2.027     3.598    core/endpoint/tx_fifo/read_clk
+    SLICE_X14Y302        FDCE                                         r  core/endpoint/tx_fifo/read_gray_reg[1]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X14Y302        FDCE (Prop_HFF_SLICEL_C_Q)
+                                                      0.096     3.694 r  core/endpoint/tx_fifo/read_gray_reg[1]/Q
+                         net (fo=5, routed)           0.227     3.921    core/endpoint/tx_fifo/read_gray[1]
+    SLICE_X14Y302        FDCE                                         r  core/endpoint/tx_fifo/read_meta_reg[1]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock audio_raw rise edge)
+                                                      0.000     0.000 r  
+    E17                                               0.000     0.000 r  mclk_in (IN)
+                         net (fo=0)                   0.000     0.000    mclk_in_IBUF_inst/I
+    E17                  INBUF (Prop_INBUF_HDIOB_M_PAD_O)
+                                                      0.843     0.843 r  mclk_in_IBUF_inst/INBUF_INST/O
+                         net (fo=1, routed)           0.000     0.843    mclk_in_IBUF_inst/OUT
+    E17                  IBUFCTRL (Prop_IBUFCTRL_HDIOB_M_I_O)
+                                                      0.000     0.843 r  mclk_in_IBUF_inst/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.175     1.018    mclk_in_IBUF
+    BUFGCE_HDIO_X1Y3     BUFGCE (Prop_BUFCE_BUFGCE_HDIO_I_O)
+                                                      0.024     1.042 r  mclk_input_buffer/O
+                         net (fo=1, routed)           0.503     1.545    mclk_buffered
+    MMCM_X0Y5            MMCME4_ADV (Prop_MMCM_CLKIN1_CLKOUT0)
+                                                     -1.745    -0.200 r  audio_mmcm/CLKOUT0
+                         net (fo=1, routed)           0.228     0.028    audio_raw
+    BUFGCE_X0Y125        BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.024     0.052 r  audio_clock_buffer/O
+    X0Y4 (CLOCK_ROOT)    net (fo=1224, routed)        1.775     1.827    core/endpoint/tx_fifo/write_clk
+    SLICE_X14Y302        FDCE                                         r  core/endpoint/tx_fifo/read_meta_reg[1]/C
+                         clock pessimism              0.000     1.827    
+    SLICE_X14Y302        FDCE (Setup_CFF2_SLICEL_C_D)
+                                                      0.027     1.854    core/endpoint/tx_fifo/read_meta_reg[1]
+  -------------------------------------------------------------------
+                         data arrival                           3.921    
+                         clock arrival                          1.854    
+  -------------------------------------------------------------------
+                         relative delay                         2.067    
+
+Reference path:
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock rmii_ref rise edge)
+                                                      0.000     0.000 r  
+    G16                                               0.000     0.000 r  rmii_refclk (IN)
+                         net (fo=0)                   0.000     0.000    rmii_refclk_IBUF_inst/I
+    G16                  INBUF (Prop_INBUF_HDIOB_M_PAD_O)
+                                                      0.878     0.878 r  rmii_refclk_IBUF_inst/INBUF_INST/O
+                         net (fo=1, routed)           0.000     0.878    rmii_refclk_IBUF_inst/OUT
+    G16                  IBUFCTRL (Prop_IBUFCTRL_HDIOB_M_I_O)
+                                                      0.000     0.878 r  rmii_refclk_IBUF_inst/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.175     1.053    rmii_refclk_IBUF
+    BUFGCE_HDIO_X1Y2     BUFGCE (Prop_BUFCE_BUFGCE_HDIO_I_O)
+                                                      0.024     1.077 r  rmii_input_buffer/O
+    X0Y4 (CLOCK_ROOT)    net (fo=1757, routed)        1.776     2.853    core/endpoint/tx_fifo/read_clk
+    SLICE_X15Y302        FDCE                                         r  core/endpoint/tx_fifo/read_gray_reg[0]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X15Y302        FDCE (Prop_DFF_SLICEM_C_Q)
+                                                      0.070     2.923 r  core/endpoint/tx_fifo/read_gray_reg[0]/Q
+                         net (fo=3, routed)           0.082     3.006    core/endpoint/tx_fifo/read_gray[0]
+    SLICE_X14Y302        FDCE                                         r  core/endpoint/tx_fifo/read_meta_reg[0]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock audio_raw rise edge)
+                                                      0.000     0.000 r  
+    E17                                               0.000     0.000 r  mclk_in (IN)
+                         net (fo=0)                   0.000     0.000    mclk_in_IBUF_inst/I
+    E17                  INBUF (Prop_INBUF_HDIOB_M_PAD_O)
+                                                      1.296     1.296 r  mclk_in_IBUF_inst/INBUF_INST/O
+                         net (fo=1, routed)           0.000     1.296    mclk_in_IBUF_inst/OUT
+    E17                  IBUFCTRL (Prop_IBUFCTRL_HDIOB_M_I_O)
+                                                      0.000     1.296 r  mclk_in_IBUF_inst/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.211     1.507    mclk_in_IBUF
+    BUFGCE_HDIO_X1Y3     BUFGCE (Prop_BUFCE_BUFGCE_HDIO_I_O)
+                                                      0.028     1.535 r  mclk_input_buffer/O
+                         net (fo=1, routed)           0.566     2.101    mclk_buffered
+    MMCM_X0Y5            MMCME4_ADV (Prop_MMCM_CLKIN1_CLKOUT0)
+                                                     -2.284    -0.183 r  audio_mmcm/CLKOUT0
+                         net (fo=1, routed)           0.257     0.074    audio_raw
+    BUFGCE_X0Y125        BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.028     0.102 r  audio_clock_buffer/O
+    X0Y4 (CLOCK_ROOT)    net (fo=1224, routed)        2.007     2.109    core/endpoint/tx_fifo/write_clk
+    SLICE_X14Y302        FDCE                                         r  core/endpoint/tx_fifo/read_meta_reg[0]/C
+                         clock pessimism              0.000     2.109    
+    SLICE_X14Y302        FDCE (Hold_DFF2_SLICEL_C_D)
+                                                      0.055     2.164    core/endpoint/tx_fifo/read_meta_reg[0]
+  -------------------------------------------------------------------
+                         data arrival                           3.006    
+                         clock arrival                          2.164    
+  -------------------------------------------------------------------
+                         relative delay                         0.842    
+
+
+
+Id: 3
+set_bus_skew -from [get_cells -hier -filter {NAME =~ core/endpoint/rx_fifo/write_gray_reg*}] -to [get_cells -hier -filter {NAME =~ core/endpoint/rx_fifo/write_meta_reg*}] 20.000
+Requirement: 20.000ns
+Endpoints: 2
+
+From Clock            To Clock              Endpoint Pin                    Reference Pin                   Corner  Actual(ns)  Slack(ns)
+--------------------  --------------------  ------------------------------  ------------------------------  ------  ----------  ---------
+rmii_ref              audio_raw             core/endpoint/rx_fifo/write_meta_reg[0]/D
+                                                                            core/endpoint/rx_fifo/write_meta_reg[1]/D
+                                                                                                            Slow         0.294     19.706
+
+
+Slack (MET) :             19.706ns  (requirement - actual skew)
+  Endpoint Source:        core/endpoint/rx_fifo/write_gray_reg[0]/C
+                            (rising edge-triggered cell FDCE clocked by rmii_ref)
+  Endpoint Destination:   core/endpoint/rx_fifo/write_meta_reg[0]/D
+                            (rising edge-triggered cell FDCE clocked by audio_raw)
+  Reference Source:       core/endpoint/rx_fifo/write_gray_reg[1]/C
+                            (rising edge-triggered cell FDCE clocked by rmii_ref)
+  Reference Destination:  core/endpoint/rx_fifo/write_meta_reg[1]/D
+                            (rising edge-triggered cell FDCE clocked by audio_raw)
+  Path Type:              Bus Skew (Max at Slow Process Corner)
+  Requirement:            20.000ns
+  Endpoint Relative Delay:    2.137ns
+  Reference Relative Delay:   0.850ns
+  Relative CRPR:              0.994ns
+  Actual Bus Skew:            0.294ns  (Endpoint Relative Delay - Reference Relative Delay - Relative CRPR)
+
+Endpoint path:
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock rmii_ref rise edge)
+                                                      0.000     0.000 r  
+    G16                                               0.000     0.000 r  rmii_refclk (IN)
+                         net (fo=0)                   0.000     0.000    rmii_refclk_IBUF_inst/I
+    G16                  INBUF (Prop_INBUF_HDIOB_M_PAD_O)
+                                                      1.332     1.332 r  rmii_refclk_IBUF_inst/INBUF_INST/O
+                         net (fo=1, routed)           0.000     1.332    rmii_refclk_IBUF_inst/OUT
+    G16                  IBUFCTRL (Prop_IBUFCTRL_HDIOB_M_I_O)
+                                                      0.000     1.332 r  rmii_refclk_IBUF_inst/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.211     1.543    rmii_refclk_IBUF
+    BUFGCE_HDIO_X1Y2     BUFGCE (Prop_BUFCE_BUFGCE_HDIO_I_O)
+                                                      0.028     1.571 r  rmii_input_buffer/O
+    X0Y4 (CLOCK_ROOT)    net (fo=1757, routed)        2.011     3.581    core/endpoint/rx_fifo/write_clk
+    SLICE_X17Y323        FDCE                                         r  core/endpoint/rx_fifo/write_gray_reg[0]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X17Y323        FDCE (Prop_CFF2_SLICEM_C_Q)
+                                                      0.094     3.675 r  core/endpoint/rx_fifo/write_gray_reg[0]/Q
+                         net (fo=3, routed)           0.305     3.980    core/endpoint/rx_fifo/write_gray[0]
+    SLICE_X16Y323        FDCE                                         r  core/endpoint/rx_fifo/write_meta_reg[0]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock audio_raw rise edge)
+                                                      0.000     0.000 r  
+    E17                                               0.000     0.000 r  mclk_in (IN)
+                         net (fo=0)                   0.000     0.000    mclk_in_IBUF_inst/I
+    E17                  INBUF (Prop_INBUF_HDIOB_M_PAD_O)
+                                                      0.843     0.843 r  mclk_in_IBUF_inst/INBUF_INST/O
+                         net (fo=1, routed)           0.000     0.843    mclk_in_IBUF_inst/OUT
+    E17                  IBUFCTRL (Prop_IBUFCTRL_HDIOB_M_I_O)
+                                                      0.000     0.843 r  mclk_in_IBUF_inst/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.175     1.018    mclk_in_IBUF
+    BUFGCE_HDIO_X1Y3     BUFGCE (Prop_BUFCE_BUFGCE_HDIO_I_O)
+                                                      0.024     1.042 r  mclk_input_buffer/O
+                         net (fo=1, routed)           0.503     1.545    mclk_buffered
+    MMCM_X0Y5            MMCME4_ADV (Prop_MMCM_CLKIN1_CLKOUT0)
+                                                     -1.745    -0.200 r  audio_mmcm/CLKOUT0
+                         net (fo=1, routed)           0.228     0.028    audio_raw
+    BUFGCE_X0Y125        BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.024     0.052 r  audio_clock_buffer/O
+    X0Y4 (CLOCK_ROOT)    net (fo=1224, routed)        1.764     1.816    core/endpoint/rx_fifo/read_clk
+    SLICE_X16Y323        FDCE                                         r  core/endpoint/rx_fifo/write_meta_reg[0]/C
+                         clock pessimism              0.000     1.816    
+    SLICE_X16Y323        FDCE (Setup_DFF2_SLICEL_C_D)
+                                                      0.027     1.843    core/endpoint/rx_fifo/write_meta_reg[0]
+  -------------------------------------------------------------------
+                         data arrival                           3.980    
+                         clock arrival                          1.843    
+  -------------------------------------------------------------------
+                         relative delay                         2.137    
+
+Reference path:
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock rmii_ref rise edge)
+                                                      0.000     0.000 r  
+    G16                                               0.000     0.000 r  rmii_refclk (IN)
+                         net (fo=0)                   0.000     0.000    rmii_refclk_IBUF_inst/I
+    G16                  INBUF (Prop_INBUF_HDIOB_M_PAD_O)
+                                                      0.878     0.878 r  rmii_refclk_IBUF_inst/INBUF_INST/O
+                         net (fo=1, routed)           0.000     0.878    rmii_refclk_IBUF_inst/OUT
+    G16                  IBUFCTRL (Prop_IBUFCTRL_HDIOB_M_I_O)
+                                                      0.000     0.878 r  rmii_refclk_IBUF_inst/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.175     1.053    rmii_refclk_IBUF
+    BUFGCE_HDIO_X1Y2     BUFGCE (Prop_BUFCE_BUFGCE_HDIO_I_O)
+                                                      0.024     1.077 r  rmii_input_buffer/O
+    X0Y4 (CLOCK_ROOT)    net (fo=1757, routed)        1.769     2.846    core/endpoint/rx_fifo/write_clk
+    SLICE_X17Y323        FDCE                                         r  core/endpoint/rx_fifo/write_gray_reg[1]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X17Y323        FDCE (Prop_DFF_SLICEM_C_Q)
+                                                      0.070     2.916 r  core/endpoint/rx_fifo/write_gray_reg[1]/Q
+                         net (fo=5, routed)           0.085     3.002    core/endpoint/rx_fifo/write_gray[1]
+    SLICE_X16Y323        FDCE                                         r  core/endpoint/rx_fifo/write_meta_reg[1]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock audio_raw rise edge)
+                                                      0.000     0.000 r  
+    E17                                               0.000     0.000 r  mclk_in (IN)
+                         net (fo=0)                   0.000     0.000    mclk_in_IBUF_inst/I
+    E17                  INBUF (Prop_INBUF_HDIOB_M_PAD_O)
+                                                      1.296     1.296 r  mclk_in_IBUF_inst/INBUF_INST/O
+                         net (fo=1, routed)           0.000     1.296    mclk_in_IBUF_inst/OUT
+    E17                  IBUFCTRL (Prop_IBUFCTRL_HDIOB_M_I_O)
+                                                      0.000     1.296 r  mclk_in_IBUF_inst/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.211     1.507    mclk_in_IBUF
+    BUFGCE_HDIO_X1Y3     BUFGCE (Prop_BUFCE_BUFGCE_HDIO_I_O)
+                                                      0.028     1.535 r  mclk_input_buffer/O
+                         net (fo=1, routed)           0.566     2.101    mclk_buffered
+    MMCM_X0Y5            MMCME4_ADV (Prop_MMCM_CLKIN1_CLKOUT0)
+                                                     -2.284    -0.183 r  audio_mmcm/CLKOUT0
+                         net (fo=1, routed)           0.257     0.074    audio_raw
+    BUFGCE_X0Y125        BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.028     0.102 r  audio_clock_buffer/O
+    X0Y4 (CLOCK_ROOT)    net (fo=1224, routed)        1.995     2.097    core/endpoint/rx_fifo/read_clk
+    SLICE_X16Y323        FDCE                                         r  core/endpoint/rx_fifo/write_meta_reg[1]/C
+                         clock pessimism              0.000     2.097    
+    SLICE_X16Y323        FDCE (Hold_CFF2_SLICEL_C_D)
+                                                      0.055     2.152    core/endpoint/rx_fifo/write_meta_reg[1]
+  -------------------------------------------------------------------
+                         data arrival                           3.002    
+                         clock arrival                          2.152    
+  -------------------------------------------------------------------
+                         relative delay                         0.850    
+
+
+
+Id: 4
+set_bus_skew -from [get_cells -hier -filter {NAME =~ core/endpoint/rx_fifo/read_gray_reg*}] -to [get_cells -hier -filter {NAME =~ core/endpoint/rx_fifo/read_meta_reg*}] 20.000
+Requirement: 20.000ns
+Endpoints: 2
+
+From Clock            To Clock              Endpoint Pin                    Reference Pin                   Corner  Actual(ns)  Slack(ns)
+--------------------  --------------------  ------------------------------  ------------------------------  ------  ----------  ---------
+audio_raw             rmii_ref              core/endpoint/rx_fifo/read_meta_reg[1]/D
+                                                                            core/endpoint/rx_fifo/read_meta_reg[0]/D
+                                                                                                            Slow         0.250     19.750
+
+
+Slack (MET) :             19.750ns  (requirement - actual skew)
+  Endpoint Source:        core/endpoint/rx_fifo/read_gray_reg[1]/C
+                            (rising edge-triggered cell FDCE clocked by audio_raw)
+  Endpoint Destination:   core/endpoint/rx_fifo/read_meta_reg[1]/D
+                            (rising edge-triggered cell FDCE clocked by rmii_ref)
+  Reference Source:       core/endpoint/rx_fifo/read_gray_reg[0]/C
+                            (rising edge-triggered cell FDCE clocked by audio_raw)
+  Reference Destination:  core/endpoint/rx_fifo/read_meta_reg[0]/D
+                            (rising edge-triggered cell FDCE clocked by rmii_ref)
+  Path Type:              Bus Skew (Max at Slow Process Corner)
+  Requirement:            20.000ns
+  Endpoint Relative Delay:   -0.415ns
+  Reference Relative Delay:  -1.630ns
+  Relative CRPR:              0.965ns
+  Actual Bus Skew:            0.250ns  (Endpoint Relative Delay - Reference Relative Delay - Relative CRPR)
+
+Endpoint path:
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock audio_raw rise edge)
+                                                      0.000     0.000 r  
+    E17                                               0.000     0.000 r  mclk_in (IN)
+                         net (fo=0)                   0.000     0.000    mclk_in_IBUF_inst/I
+    E17                  INBUF (Prop_INBUF_HDIOB_M_PAD_O)
+                                                      1.296     1.296 r  mclk_in_IBUF_inst/INBUF_INST/O
+                         net (fo=1, routed)           0.000     1.296    mclk_in_IBUF_inst/OUT
+    E17                  IBUFCTRL (Prop_IBUFCTRL_HDIOB_M_I_O)
+                                                      0.000     1.296 r  mclk_in_IBUF_inst/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.211     1.507    mclk_in_IBUF
+    BUFGCE_HDIO_X1Y3     BUFGCE (Prop_BUFCE_BUFGCE_HDIO_I_O)
+                                                      0.028     1.535 r  mclk_input_buffer/O
+                         net (fo=1, routed)           0.566     2.101    mclk_buffered
+    MMCM_X0Y5            MMCME4_ADV (Prop_MMCM_CLKIN1_CLKOUT0)
+                                                     -2.284    -0.183 r  audio_mmcm/CLKOUT0
+                         net (fo=1, routed)           0.257     0.074    audio_raw
+    BUFGCE_X0Y125        BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.028     0.102 r  audio_clock_buffer/O
+    X0Y4 (CLOCK_ROOT)    net (fo=1224, routed)        2.004     2.106    core/endpoint/rx_fifo/read_clk
+    SLICE_X16Y324        FDCE                                         r  core/endpoint/rx_fifo/read_gray_reg[1]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X16Y324        FDCE (Prop_DFF_SLICEL_C_Q)
+                                                      0.096     2.202 r  core/endpoint/rx_fifo/read_gray_reg[1]/Q
+                         net (fo=4, routed)           0.249     2.450    core/endpoint/rx_fifo/read_gray[1]
+    SLICE_X16Y323        FDCE                                         r  core/endpoint/rx_fifo/read_meta_reg[1]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock rmii_ref rise edge)
+                                                      0.000     0.000 r  
+    G16                                               0.000     0.000 r  rmii_refclk (IN)
+                         net (fo=0)                   0.000     0.000    rmii_refclk_IBUF_inst/I
+    G16                  INBUF (Prop_INBUF_HDIOB_M_PAD_O)
+                                                      0.878     0.878 r  rmii_refclk_IBUF_inst/INBUF_INST/O
+                         net (fo=1, routed)           0.000     0.878    rmii_refclk_IBUF_inst/OUT
+    G16                  IBUFCTRL (Prop_IBUFCTRL_HDIOB_M_I_O)
+                                                      0.000     0.878 r  rmii_refclk_IBUF_inst/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.175     1.053    rmii_refclk_IBUF
+    BUFGCE_HDIO_X1Y2     BUFGCE (Prop_BUFCE_BUFGCE_HDIO_I_O)
+                                                      0.024     1.077 r  rmii_input_buffer/O
+    X0Y4 (CLOCK_ROOT)    net (fo=1757, routed)        1.761     2.838    core/endpoint/rx_fifo/write_clk
+    SLICE_X16Y323        FDCE                                         r  core/endpoint/rx_fifo/read_meta_reg[1]/C
+                         clock pessimism              0.000     2.838    
+    SLICE_X16Y323        FDCE (Setup_GFF2_SLICEL_C_D)
+                                                      0.027     2.865    core/endpoint/rx_fifo/read_meta_reg[1]
+  -------------------------------------------------------------------
+                         data arrival                           2.450    
+                         clock arrival                          2.865    
+  -------------------------------------------------------------------
+                         relative delay                        -0.415    
+
+Reference path:
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock audio_raw rise edge)
+                                                      0.000     0.000 r  
+    E17                                               0.000     0.000 r  mclk_in (IN)
+                         net (fo=0)                   0.000     0.000    mclk_in_IBUF_inst/I
+    E17                  INBUF (Prop_INBUF_HDIOB_M_PAD_O)
+                                                      0.843     0.843 r  mclk_in_IBUF_inst/INBUF_INST/O
+                         net (fo=1, routed)           0.000     0.843    mclk_in_IBUF_inst/OUT
+    E17                  IBUFCTRL (Prop_IBUFCTRL_HDIOB_M_I_O)
+                                                      0.000     0.843 r  mclk_in_IBUF_inst/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.175     1.018    mclk_in_IBUF
+    BUFGCE_HDIO_X1Y3     BUFGCE (Prop_BUFCE_BUFGCE_HDIO_I_O)
+                                                      0.024     1.042 r  mclk_input_buffer/O
+                         net (fo=1, routed)           0.503     1.545    mclk_buffered
+    MMCM_X0Y5            MMCME4_ADV (Prop_MMCM_CLKIN1_CLKOUT0)
+                                                     -1.745    -0.200 r  audio_mmcm/CLKOUT0
+                         net (fo=1, routed)           0.228     0.028    audio_raw
+    BUFGCE_X0Y125        BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.024     0.052 r  audio_clock_buffer/O
+    X0Y4 (CLOCK_ROOT)    net (fo=1224, routed)        1.764     1.816    core/endpoint/rx_fifo/read_clk
+    SLICE_X16Y323        FDCE                                         r  core/endpoint/rx_fifo/read_gray_reg[0]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X16Y323        FDCE (Prop_DFF_SLICEL_C_Q)
+                                                      0.070     1.886 r  core/endpoint/rx_fifo/read_gray_reg[0]/Q
+                         net (fo=2, routed)           0.105     1.991    core/endpoint/rx_fifo/read_gray[0]
+    SLICE_X16Y323        FDCE                                         r  core/endpoint/rx_fifo/read_meta_reg[0]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock rmii_ref rise edge)
+                                                      0.000     0.000 r  
+    G16                                               0.000     0.000 r  rmii_refclk (IN)
+                         net (fo=0)                   0.000     0.000    rmii_refclk_IBUF_inst/I
+    G16                  INBUF (Prop_INBUF_HDIOB_M_PAD_O)
+                                                      1.332     1.332 r  rmii_refclk_IBUF_inst/INBUF_INST/O
+                         net (fo=1, routed)           0.000     1.332    rmii_refclk_IBUF_inst/OUT
+    G16                  IBUFCTRL (Prop_IBUFCTRL_HDIOB_M_I_O)
+                                                      0.000     1.332 r  rmii_refclk_IBUF_inst/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.211     1.543    rmii_refclk_IBUF
+    BUFGCE_HDIO_X1Y2     BUFGCE (Prop_BUFCE_BUFGCE_HDIO_I_O)
+                                                      0.028     1.571 r  rmii_input_buffer/O
+    X0Y4 (CLOCK_ROOT)    net (fo=1757, routed)        1.995     3.566    core/endpoint/rx_fifo/write_clk
+    SLICE_X16Y323        FDCE                                         r  core/endpoint/rx_fifo/read_meta_reg[0]/C
+                         clock pessimism              0.000     3.566    
+    SLICE_X16Y323        FDCE (Hold_HFF2_SLICEL_C_D)
+                                                      0.055     3.621    core/endpoint/rx_fifo/read_meta_reg[0]
+  -------------------------------------------------------------------
+                         data arrival                           1.991    
+                         clock arrival                          3.621    
+  -------------------------------------------------------------------
+                         relative delay                        -1.630    
+
+
+
+Id: 5
+set_bus_skew -from [get_cells -hier -filter {NAME =~ core/endpoint/window_gray_reg*}] -to [get_cells -hier -filter {NAME =~ core/endpoint/window_meta_reg*}] 20.000
+Requirement: 20.000ns
+Endpoints: 10
+
+From Clock            To Clock              Endpoint Pin                    Reference Pin                   Corner  Actual(ns)  Slack(ns)
+--------------------  --------------------  ------------------------------  ------------------------------  ------  ----------  ---------
+audio_raw             rmii_ref              core/endpoint/window_meta_reg[3]/D
+                                                                            core/endpoint/window_meta_reg[7]/D
+                                                                                                            Slow         0.624     19.376
+
+
+Slack (MET) :             19.376ns  (requirement - actual skew)
+  Endpoint Source:        core/endpoint/window_gray_reg[3]/C
+                            (rising edge-triggered cell FDRE clocked by audio_raw)
+  Endpoint Destination:   core/endpoint/window_meta_reg[3]/D
+                            (rising edge-triggered cell FDRE clocked by rmii_ref)
+  Reference Source:       core/endpoint/window_gray_reg[7]/C
+                            (rising edge-triggered cell FDRE clocked by audio_raw)
+  Reference Destination:  core/endpoint/window_meta_reg[7]/D
+                            (rising edge-triggered cell FDRE clocked by rmii_ref)
+  Path Type:              Bus Skew (Max at Slow Process Corner)
+  Requirement:            20.000ns
+  Endpoint Relative Delay:   -0.233ns
+  Reference Relative Delay:  -1.674ns
+  Relative CRPR:              0.817ns
+  Actual Bus Skew:            0.624ns  (Endpoint Relative Delay - Reference Relative Delay - Relative CRPR)
+
+Endpoint path:
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock audio_raw rise edge)
+                                                      0.000     0.000 r  
+    E17                                               0.000     0.000 r  mclk_in (IN)
+                         net (fo=0)                   0.000     0.000    mclk_in_IBUF_inst/I
+    E17                  INBUF (Prop_INBUF_HDIOB_M_PAD_O)
+                                                      1.296     1.296 r  mclk_in_IBUF_inst/INBUF_INST/O
+                         net (fo=1, routed)           0.000     1.296    mclk_in_IBUF_inst/OUT
+    E17                  IBUFCTRL (Prop_IBUFCTRL_HDIOB_M_I_O)
+                                                      0.000     1.296 r  mclk_in_IBUF_inst/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.211     1.507    mclk_in_IBUF
+    BUFGCE_HDIO_X1Y3     BUFGCE (Prop_BUFCE_BUFGCE_HDIO_I_O)
+                                                      0.028     1.535 r  mclk_input_buffer/O
+                         net (fo=1, routed)           0.566     2.101    mclk_buffered
+    MMCM_X0Y5            MMCME4_ADV (Prop_MMCM_CLKIN1_CLKOUT0)
+                                                     -2.284    -0.183 r  audio_mmcm/CLKOUT0
+                         net (fo=1, routed)           0.257     0.074    audio_raw
+    BUFGCE_X0Y125        BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.028     0.102 r  audio_clock_buffer/O
+    X0Y4 (CLOCK_ROOT)    net (fo=1224, routed)        2.028     2.130    core/endpoint/audio_clk
+    SLICE_X14Y316        FDRE                                         r  core/endpoint/window_gray_reg[3]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X14Y316        FDRE (Prop_EFF_SLICEL_C_Q)
+                                                      0.096     2.226 r  core/endpoint/window_gray_reg[3]/Q
+                         net (fo=1, routed)           0.408     2.634    core/endpoint/window_gray_reg_n_0_[3]
+    SLICE_X14Y316        FDRE                                         r  core/endpoint/window_meta_reg[3]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock rmii_ref rise edge)
+                                                      0.000     0.000 r  
+    G16                                               0.000     0.000 r  rmii_refclk (IN)
+                         net (fo=0)                   0.000     0.000    rmii_refclk_IBUF_inst/I
+    G16                  INBUF (Prop_INBUF_HDIOB_M_PAD_O)
+                                                      0.878     0.878 r  rmii_refclk_IBUF_inst/INBUF_INST/O
+                         net (fo=1, routed)           0.000     0.878    rmii_refclk_IBUF_inst/OUT
+    G16                  IBUFCTRL (Prop_IBUFCTRL_HDIOB_M_I_O)
+                                                      0.000     0.878 r  rmii_refclk_IBUF_inst/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.175     1.053    rmii_refclk_IBUF
+    BUFGCE_HDIO_X1Y2     BUFGCE (Prop_BUFCE_BUFGCE_HDIO_I_O)
+                                                      0.024     1.077 r  rmii_input_buffer/O
+    X0Y4 (CLOCK_ROOT)    net (fo=1757, routed)        1.762     2.839    core/endpoint/rmii_clk
+    SLICE_X14Y316        FDRE                                         r  core/endpoint/window_meta_reg[3]/C
+                         clock pessimism              0.000     2.839    
+    SLICE_X14Y316        FDRE (Setup_CFF2_SLICEL_C_D)
+                                                      0.027     2.866    core/endpoint/window_meta_reg[3]
+  -------------------------------------------------------------------
+                         data arrival                           2.634    
+                         clock arrival                          2.866    
+  -------------------------------------------------------------------
+                         relative delay                        -0.233    
+
+Reference path:
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock audio_raw rise edge)
+                                                      0.000     0.000 r  
+    E17                                               0.000     0.000 r  mclk_in (IN)
+                         net (fo=0)                   0.000     0.000    mclk_in_IBUF_inst/I
+    E17                  INBUF (Prop_INBUF_HDIOB_M_PAD_O)
+                                                      0.843     0.843 r  mclk_in_IBUF_inst/INBUF_INST/O
+                         net (fo=1, routed)           0.000     0.843    mclk_in_IBUF_inst/OUT
+    E17                  IBUFCTRL (Prop_IBUFCTRL_HDIOB_M_I_O)
+                                                      0.000     0.843 r  mclk_in_IBUF_inst/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.175     1.018    mclk_in_IBUF
+    BUFGCE_HDIO_X1Y3     BUFGCE (Prop_BUFCE_BUFGCE_HDIO_I_O)
+                                                      0.024     1.042 r  mclk_input_buffer/O
+                         net (fo=1, routed)           0.503     1.545    mclk_buffered
+    MMCM_X0Y5            MMCME4_ADV (Prop_MMCM_CLKIN1_CLKOUT0)
+                                                     -1.745    -0.200 r  audio_mmcm/CLKOUT0
+                         net (fo=1, routed)           0.228     0.028    audio_raw
+    BUFGCE_X0Y125        BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.024     0.052 r  audio_clock_buffer/O
+    X0Y4 (CLOCK_ROOT)    net (fo=1224, routed)        1.778     1.830    core/endpoint/audio_clk
+    SLICE_X16Y315        FDRE                                         r  core/endpoint/window_gray_reg[7]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X16Y315        FDRE (Prop_DFF_SLICEL_C_Q)
+                                                      0.070     1.900 r  core/endpoint/window_gray_reg[7]/Q
+                         net (fo=1, routed)           0.072     1.972    core/endpoint/window_gray_reg_n_0_[7]
+    SLICE_X16Y314        FDRE                                         r  core/endpoint/window_meta_reg[7]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock rmii_ref rise edge)
+                                                      0.000     0.000 r  
+    G16                                               0.000     0.000 r  rmii_refclk (IN)
+                         net (fo=0)                   0.000     0.000    rmii_refclk_IBUF_inst/I
+    G16                  INBUF (Prop_INBUF_HDIOB_M_PAD_O)
+                                                      1.332     1.332 r  rmii_refclk_IBUF_inst/INBUF_INST/O
+                         net (fo=1, routed)           0.000     1.332    rmii_refclk_IBUF_inst/OUT
+    G16                  IBUFCTRL (Prop_IBUFCTRL_HDIOB_M_I_O)
+                                                      0.000     1.332 r  rmii_refclk_IBUF_inst/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.211     1.543    rmii_refclk_IBUF
+    BUFGCE_HDIO_X1Y2     BUFGCE (Prop_BUFCE_BUFGCE_HDIO_I_O)
+                                                      0.028     1.571 r  rmii_input_buffer/O
+    X0Y4 (CLOCK_ROOT)    net (fo=1757, routed)        2.020     3.591    core/endpoint/rmii_clk
+    SLICE_X16Y314        FDRE                                         r  core/endpoint/window_meta_reg[7]/C
+                         clock pessimism              0.000     3.591    
+    SLICE_X16Y314        FDRE (Hold_DFF2_SLICEL_C_D)
+                                                      0.055     3.646    core/endpoint/window_meta_reg[7]
+  -------------------------------------------------------------------
+                         data arrival                           1.972    
+                         clock arrival                          3.646    
+  -------------------------------------------------------------------
+                         relative delay                        -1.674    
+
+
+

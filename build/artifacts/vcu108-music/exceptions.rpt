@@ -1,0 +1,52 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+--------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version      : Vivado v.2025.2 (lin64) Build 6299465 Fri Nov 14 12:34:56 MST 2025
+| Date              : Fri Dec 18 02:53:44 2026
+| Host              : archlinux running 64-bit Arch Linux
+| Command           : report_exceptions -coverage -file /home/RSS/Projects/AES50/build/artifacts/vcu108-music/exceptions.rpt
+| Design            : vcu108_sgmii_aes50_top
+| Device            : xcvu095-ffva2104
+| Speed File        : -2  PRODUCTION 1.26 12-04-2018
+| Design State      : Routed
+| Temperature Grade : E
+--------------------------------------------------------------------------------------------------------------------------------------------------
+
+Exceptions Report
+
+Position  Type                     Setup       Hold   From      Through  To        Endpoints  From (%)  Through (%)  To (%)
+--------  -----------------------  ----------  -----  --------  -------  --------  ---------  --------  -----------  ------
+3         False Path               false       false                     6 pins    5                                 83.33
+4         False Path               false       false                     6 pins    5                                 0.00
+5         False Path               false       false                     1 pins    1                                 100.00
+6         False Path               false       false                     1 pins    1                                 100.00
+7         False Path               false       false  16 pins            9 pins    9          68.75                  100.00
+8         False Path               false       false  16 pins            4 pins    4          75.00                  100.00
+9         False Path               false       false  16 pins            20 pins   1          12.50                  5.00
+10        False Path               false       false                     1 pins    1                                 100.00
+11        False Path               false       false                     1 pins    1                                 100.00
+12        False Path               false       false                     1 pins    1                                 100.00
+13        False Path               false       false                     12 pins   10                                83.33
+14        False Path               false       false                     6 pins    5                                 83.33
+15        False Path               false       false                     6 pins    5                                 83.33
+16        False Path               false       false                     6 pins    5                                 83.33
+17        False Path               false       false                     6 pins    5                                 83.33
+18        False Path               false       false                     18 pins   15                                83.33
+19        False Path               false       false  1 pins             1 pins    1          100.00                 100.00
+20        False Path               false       false  1 pins             1 pins    1          100.00                 100.00
+21        False Path               false       false                     4 ports   4                                 75.00
+28        False Path               false       false  1 ports            1 pins    1          100.00                 100.00
+29        False Path               false       false                     1 ports   1                                 100.00
+30        False Path               false       false                     179 pins  167                               89.94
+31        Max Delay Datapath Only  max_dpo=20  -      1 clocks           1 clocks  305        100.00                 100.00
+32        Max Delay Datapath Only  max_dpo=20  -      1 clocks           1 clocks  306        100.00                 100.00
+33        Max Delay Datapath Only  max_dpo=8   -      5 cells            5 cells   5          100.00                 33.33
+35        Max Delay Datapath Only  max_dpo=8   -      4 cells            5 cells   4          100.00                 26.67
+37        Max Delay Datapath Only  max_dpo=8   -      5 cells            5 cells   5          100.00                 33.33
+39        Max Delay Datapath Only  max_dpo=8   -      4 cells            5 cells   4          100.00                 26.67
+41        Max Delay Datapath Only  max_dpo=20  -      2 cells            2 cells   2          100.00                 33.33
+43        Max Delay Datapath Only  max_dpo=20  -      2 cells            2 cells   2          100.00                 33.33
+45        Max Delay Datapath Only  max_dpo=20  -      2 cells            2 cells   2          100.00                 33.33
+47        Max Delay Datapath Only  max_dpo=20  -      2 cells            2 cells   2          100.00                 33.33
+49        Max Delay Datapath Only  max_dpo=20  -      10 cells           10 cells  10         100.00                 33.33
+
+Warning: the percentages reported indicate the number of pins covered by the exception relative to the number of pins specified implicitly or explicitly.

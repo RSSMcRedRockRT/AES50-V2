@@ -1,0 +1,46 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.2 (lin64) Build 6299465 Fri Nov 14 12:34:56 MST 2025
+| Date         : Fri Dec 18 03:55:24 2026
+| Host         : archlinux running 64-bit Arch Linux
+| Command      : report_methodology -file /home/RSS/Projects/AES50/build/artifacts/ultrazed-aes50/methodology.rpt
+| Design       : ultrazed_aes50_top
+| Device       : xczu7ev-fbvb900-1-e
+| Speed File   : -1
+| Design State : Fully Routed
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Report Methodology
+
+Table of Contents
+-----------------
+1. REPORT SUMMARY
+2. REPORT DETAILS
+
+1. REPORT SUMMARY
+-----------------
+            Netlist: netlist
+          Floorplan: impl_1
+      Design limits: <entire design considered>
+             Max checks: <unlimited>
+             Checks found: 2
++---------+----------+------------------------------------------------------+--------+
+| Rule    | Severity | Description                                          | Checks |
++---------+----------+------------------------------------------------------+--------+
+| CLKC-26 | Advisory | MMCME4 with BUF_IN drives sequential IO with CLKOUT0 | 1      |
+| CLKC-56 | Advisory | MMCME4 with global clock driver has no LOC           | 1      |
++---------+----------+------------------------------------------------------+--------+
+
+2. REPORT DETAILS
+-----------------
+CLKC-26#1 Advisory
+MMCME4 with BUF_IN drives sequential IO with CLKOUT0  
+The MMCME4 cell audio_mmcm has COMPENSATION value BUF_IN, but CLKOUT0 output drives sequential cells directly connected to ports. In order to achieve insertion delay and phase-alignment for the sequential cells directly connected to ports, a COMPENSATION of ZHOLD must be used. (The problem cell is sync_in_IBUF_inst/IBUFCTRL_INST (in sync_in_IBUF_inst macro).)
+Related violations: <none>
+
+CLKC-56#1 Advisory
+MMCME4 with global clock driver has no LOC  
+The MMCME4_ADV cell audio_mmcm CLKIN1 or CLKIN2 pin is driven by global Clock buffer(s) mclk_input_buffer and does not have a LOC constraint. It is recommended to LOC the MMCM and use the CLOCK_DEDICATED_ROUTE constraint on the net(s) driven by the global Clock buffer(s).
+Related violations: <none>
+
+

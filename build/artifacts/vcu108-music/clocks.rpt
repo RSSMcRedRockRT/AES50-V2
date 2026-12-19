@@ -1,0 +1,123 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+--------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version      : Vivado v.2025.2 (lin64) Build 6299465 Fri Nov 14 12:34:56 MST 2025
+| Date              : Fri Dec 18 02:53:40 2026
+| Host              : archlinux running 64-bit Arch Linux
+| Command           : report_clocks -file /home/RSS/Projects/AES50/build/artifacts/vcu108-music/clocks.rpt
+| Design            : vcu108_sgmii_aes50_top
+| Device            : xcvu095-ffva2104
+| Speed File        : -2  PRODUCTION 1.26 12-04-2018
+| Design State      : Routed
+| Temperature Grade : E
+--------------------------------------------------------------------------------------------------------------------------------------------------
+
+Clock Report
+
+
+Attributes
+  P: Propagated
+  G: Generated
+  A: Auto-derived
+  R: Renamed
+  V: Virtual
+  I: Inverted
+  S: Pin phase-shifted with Latency mode
+
+Clock                       Period(ns)  Waveform(ns)     Attributes  Sources
+mck                         81.380      {0.000 40.690}   P           {mclk_in}
+phy_clk625                  1.600       {0.000 0.800}    P           {clk625_phy_p}
+codec_bit                   325.520     {0.000 162.760}  P,G         {core/endpoint/master_clock.sync_tx/phase_reg[3]/Q}
+audio_clk_raw               20.345      {0.000 10.172}   P,G,A       {audio_mmcm/CLKOUT0}
+audio_feedback              81.380      {0.000 40.690}   P,G,A       {audio_mmcm/CLKFBOUT}
+clk125_raw                  8.000       {0.000 4.000}    P,G,A       {sgmii_clocks/sgmii_mmcm/CLKOUT0}
+clk312                      3.200       {0.000 1.600}    P,G,A       {sgmii_clocks/clk312_buffer/O}
+clk625_raw                  1.600       {0.000 0.800}    P,G,A       {sgmii_clocks/sgmii_mmcm/CLKOUT2}
+clk625_raw_INTERNAL_DIVCLK  3.200       {0.000 1.600}    P,G,A       {sgmii_pcs/inst/lvds_transceiver_mw/serdes_1_to_10_ser8_i/iserdes_m/INTERNAL_DIVCLK sgmii_pcs/inst/lvds_transceiver_mw/serdes_1_to_10_ser8_i/iserdes_s/INTERNAL_DIVCLK}
+feedback_raw                3.200       {0.000 1.600}    P,G,A       {sgmii_clocks/sgmii_mmcm/CLKFBOUT}
+rmii_clk_raw                20.000      {0.000 10.000}   P,G,A       {rmii_mmcm/CLKOUT0}
+rmii_feedback               8.000       {0.000 4.000}    P,G,A       {rmii_mmcm/CLKFBOUT}
+
+
+====================================================
+Generated Clocks
+====================================================
+
+Generated Clock     : codec_bit
+Master Source       : audio_mmcm/CLKOUT0
+Master Clock        : audio_clk_raw
+Divide By           : 16
+Generated Sources   : {core/endpoint/master_clock.sync_tx/phase_reg[3]/Q}
+
+Generated Clock     : audio_clk_raw
+Master Source       : audio_mmcm/CLKIN1
+Master Clock        : mck
+Multiply By         : 4
+Generated Sources   : {audio_mmcm/CLKOUT0}
+
+Generated Clock     : audio_feedback
+Master Source       : audio_mmcm/CLKIN1
+Master Clock        : mck
+Multiply By         : 1
+Generated Sources   : {audio_mmcm/CLKFBOUT}
+
+Generated Clock     : clk125_raw
+Master Source       : sgmii_clocks/sgmii_mmcm/CLKIN1
+Master Clock        : phy_clk625
+Edges               : {1 2 3}
+Edge Shifts(ns)     : {0.000 3.200 6.400}
+Generated Sources   : {sgmii_clocks/sgmii_mmcm/CLKOUT0}
+
+Generated Clock     : clk312
+Master Source       : sgmii_clocks/clk312_buffer/I
+Master Clock        : clk625_raw
+Divide By           : 2
+Generated Sources   : {sgmii_clocks/clk312_buffer/O}
+
+Generated Clock     : clk625_raw
+Master Source       : sgmii_clocks/sgmii_mmcm/CLKIN1
+Master Clock        : phy_clk625
+Multiply By         : 1
+Generated Sources   : {sgmii_clocks/sgmii_mmcm/CLKOUT2}
+
+Generated Clock     : clk625_raw_INTERNAL_DIVCLK
+Master Source       : sgmii_clocks/clk625_buffer/O
+Master Clock        : clk625_raw
+Divide By           : 2
+Generated Sources   : {sgmii_pcs/inst/lvds_transceiver_mw/serdes_1_to_10_ser8_i/iserdes_m/INTERNAL_DIVCLK sgmii_pcs/inst/lvds_transceiver_mw/serdes_1_to_10_ser8_i/iserdes_s/INTERNAL_DIVCLK}
+
+Generated Clock     : feedback_raw
+Master Source       : sgmii_clocks/sgmii_mmcm/CLKIN1
+Master Clock        : phy_clk625
+Edges               : {1 2 3}
+Edge Shifts(ns)     : {0.000 0.800 1.600}
+Generated Sources   : {sgmii_clocks/sgmii_mmcm/CLKFBOUT}
+
+Generated Clock     : rmii_clk_raw
+Master Source       : rmii_mmcm/CLKIN1
+Master Clock        : clk125_raw
+Edges               : {1 2 3}
+Edge Shifts(ns)     : {0.000 6.000 12.000}
+Generated Sources   : {rmii_mmcm/CLKOUT0}
+
+Generated Clock     : rmii_feedback
+Master Source       : rmii_mmcm/CLKIN1
+Master Clock        : clk125_raw
+Multiply By         : 1
+Generated Sources   : {rmii_mmcm/CLKFBOUT}
+
+
+
+====================================================
+User Uncertainty
+====================================================
+
+From Clock  To Clock    Setup(ns)  Hold(ns)  Edges
+mck         mck         0.200      0.200     rf -> rf
+phy_clk625  phy_clk625  0.200      0.200     rf -> rf
+
+
+====================================================
+User Jitter
+====================================================
+
+

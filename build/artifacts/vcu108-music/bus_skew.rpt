@@ -1,0 +1,1419 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+--------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version      : Vivado v.2025.2 (lin64) Build 6299465 Fri Nov 14 12:34:56 MST 2025
+| Date              : Fri Dec 18 02:53:45 2026
+| Host              : archlinux running 64-bit Arch Linux
+| Command           : report_bus_skew -file /home/RSS/Projects/AES50/build/artifacts/vcu108-music/bus_skew.rpt
+| Design            : vcu108_sgmii_aes50_top
+| Device            : xcvu095-ffva2104
+| Speed File        : -2  PRODUCTION 1.26 12-04-2018
+| Design State      : Routed
+| Temperature Grade : E
+--------------------------------------------------------------------------------------------------------------------------------------------------
+
+Bus Skew Report
+
+Table of Contents
+-----------------
+1. Bus Skew Report Summary
+2. Bus Skew Report Per Constraint
+
+1. Bus Skew Report Summary
+--------------------------
+
+Id  Position  From                            To                              Corner  Requirement(ns)  Actual(ns)  Slack(ns)
+--  --------  ------------------------------  ------------------------------  ------  ---------------  ----------  ---------
+1   34        [get_cells -hier -filter {NAME =~ mac_bridge/tx_fifo/read_gray_reg*}]
+                                              [get_cells -hier -filter {NAME =~ mac_bridge/tx_fifo/read_gray_meta_reg*}]
+                                                                              Slow              8.000       0.472      7.528
+2   36        [get_cells -hier -filter {NAME =~ mac_bridge/tx_fifo/write_gray_reg*}]
+                                              [get_cells -hier -filter {NAME =~ mac_bridge/tx_fifo/write_gray_meta_reg*}]
+                                                                              Slow              8.000       0.733      7.267
+3   38        [get_cells -hier -filter {NAME =~ mac_bridge/rx_fifo/read_gray_reg*}]
+                                              [get_cells -hier -filter {NAME =~ mac_bridge/rx_fifo/read_gray_meta_reg*}]
+                                                                              Slow              8.000       0.452      7.548
+4   40        [get_cells -hier -filter {NAME =~ mac_bridge/rx_fifo/write_gray_reg*}]
+                                              [get_cells -hier -filter {NAME =~ mac_bridge/rx_fifo/write_gray_meta_reg*}]
+                                                                              Slow              8.000       0.427      7.573
+5   42        [get_cells -hier -filter {NAME =~ core/endpoint/tx_fifo/write_gray_reg*}]
+                                              [get_cells -hier -filter {NAME =~ core/endpoint/tx_fifo/write_meta_reg*}]
+                                                                              Slow             20.000       0.275     19.725
+6   44        [get_cells -hier -filter {NAME =~ core/endpoint/tx_fifo/read_gray_reg*}]
+                                              [get_cells -hier -filter {NAME =~ core/endpoint/tx_fifo/read_meta_reg*}]
+                                                                              Slow             20.000       0.451     19.549
+7   46        [get_cells -hier -filter {NAME =~ core/endpoint/rx_fifo/write_gray_reg*}]
+                                              [get_cells -hier -filter {NAME =~ core/endpoint/rx_fifo/write_meta_reg*}]
+                                                                              Slow             20.000       0.458     19.542
+8   48        [get_cells -hier -filter {NAME =~ core/endpoint/rx_fifo/read_gray_reg*}]
+                                              [get_cells -hier -filter {NAME =~ core/endpoint/rx_fifo/read_meta_reg*}]
+                                                                              Slow             20.000       0.368     19.632
+9   50        [get_cells -hier -filter {NAME =~ core/endpoint/window_gray_reg*}]
+                                              [get_cells -hier -filter {NAME =~ core/endpoint/window_meta_reg*}]
+                                                                              Slow             20.000       0.599     19.401
+
+
+2. Bus Skew Report Per Constraint
+---------------------------------
+
+Id: 1
+set_bus_skew -from [get_cells -hier -filter {NAME =~ mac_bridge/tx_fifo/read_gray_reg*}] -to [get_cells -hier -filter {NAME =~ mac_bridge/tx_fifo/read_gray_meta_reg*}] 8.000
+Requirement: 8.000ns
+Endpoints: 5
+
+From Clock            To Clock              Endpoint Pin                    Reference Pin                   Corner  Actual(ns)  Slack(ns)
+--------------------  --------------------  ------------------------------  ------------------------------  ------  ----------  ---------
+clk125_raw            rmii_clk_raw          mac_bridge/tx_fifo/read_gray_meta_reg[1]/D
+                                                                            mac_bridge/tx_fifo/read_gray_meta_reg[0]/D
+                                                                                                            Slow         0.472      7.528
+
+
+Slack (MET) :             7.528ns  (requirement - actual skew)
+  Endpoint Source:        mac_bridge/tx_fifo/read_gray_reg[1]/C
+                            (rising edge-triggered cell FDCE clocked by clk125_raw)
+  Endpoint Destination:   mac_bridge/tx_fifo/read_gray_meta_reg[1]/D
+                            (rising edge-triggered cell FDCE clocked by rmii_clk_raw)
+  Reference Source:       mac_bridge/tx_fifo/read_gray_reg[0]/C
+                            (rising edge-triggered cell FDCE clocked by clk125_raw)
+  Reference Destination:  mac_bridge/tx_fifo/read_gray_meta_reg[0]/D
+                            (rising edge-triggered cell FDCE clocked by rmii_clk_raw)
+  Path Type:              Bus Skew (Max at Slow Process Corner)
+  Requirement:            8.000ns
+  Endpoint Relative Delay:    1.008ns
+  Reference Relative Delay:   0.353ns
+  Relative CRPR:              0.183ns
+  Actual Bus Skew:            0.472ns  (Endpoint Relative Delay - Reference Relative Delay - Relative CRPR)
+
+Endpoint path:
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk125_raw rise edge)
+                                                      0.000     0.000 r  
+    AT22                                              0.000     0.000 r  clk625_phy_p (IN)
+                         net (fo=0)                   0.001     0.001    sgmii_clocks/refclk_buffer/I
+    HRIODIFFINBUF_X0Y12  DIFFINBUF (Prop_DIFFINBUF_HRIODIFFINBUF_DIFF_IN_P_O)
+                                                      0.533     0.534 r  sgmii_clocks/refclk_buffer/DIFFINBUF_INST/O
+                         net (fo=1, routed)           0.094     0.628    sgmii_clocks/refclk_buffer/OUT
+    AT22                 IBUFCTRL (Prop_IBUFCTRL_HRIO_I_O)
+                                                      0.043     0.671 r  sgmii_clocks/refclk_buffer/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.865     1.536    sgmii_clocks/refclk625
+    MMCME3_ADV_X1Y0      MMCME3_ADV (Prop_MMCME3_ADV_CLKIN1_CLKOUT0)
+                                                     -4.885    -3.349 r  sgmii_clocks/sgmii_mmcm/CLKOUT0
+                         net (fo=1, routed)           0.437    -2.912    sgmii_clocks/clk125_raw
+    BUFGCE_X1Y13         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.083    -2.829 r  sgmii_clocks/clk125_buffer/O
+    X2Y1 (CLOCK_ROOT)    net (fo=774, routed)         2.255    -0.574    mac_bridge/tx_fifo/read_clk
+    SLICE_X72Y134        FDCE                                         r  mac_bridge/tx_fifo/read_gray_reg[1]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X72Y134        FDCE (Prop_DFF_SLICEL_C_Q)
+                                                      0.114    -0.460 r  mac_bridge/tx_fifo/read_gray_reg[1]/Q
+                         net (fo=2, routed)           0.481     0.021    mac_bridge/tx_fifo/read_gray[1]
+    SLICE_X76Y134        FDCE                                         r  mac_bridge/tx_fifo/read_gray_meta_reg[1]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock rmii_clk_raw rise edge)
+                                                      0.000     0.000 r  
+    AT22                                              0.000     0.000 r  clk625_phy_p (IN)
+                         net (fo=0)                   0.001     0.001    sgmii_clocks/refclk_buffer/I
+    HRIODIFFINBUF_X0Y12  DIFFINBUF (Prop_DIFFINBUF_HRIODIFFINBUF_DIFF_IN_P_O)
+                                                      0.168     0.169 r  sgmii_clocks/refclk_buffer/DIFFINBUF_INST/O
+                         net (fo=1, routed)           0.059     0.228    sgmii_clocks/refclk_buffer/OUT
+    AT22                 IBUFCTRL (Prop_IBUFCTRL_HRIO_I_O)
+                                                      0.032     0.260 r  sgmii_clocks/refclk_buffer/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.778     1.038    sgmii_clocks/refclk625
+    MMCME3_ADV_X1Y0      MMCME3_ADV (Prop_MMCME3_ADV_CLKIN1_CLKOUT0)
+                                                     -4.528    -3.490 r  sgmii_clocks/sgmii_mmcm/CLKOUT0
+                         net (fo=1, routed)           0.372    -3.118    sgmii_clocks/clk125_raw
+    BUFGCE_X1Y13         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.075    -3.043 r  sgmii_clocks/clk125_buffer/O
+                         net (fo=774, routed)         1.950    -1.093    clk125
+    MMCME3_ADV_X1Y1      MMCME3_ADV (Prop_MMCME3_ADV_CLKIN1_CLKOUT0)
+                                                     -2.483    -3.576 r  rmii_mmcm/CLKOUT0
+                         net (fo=1, routed)           0.372    -3.204    rmii_clk_raw
+    BUFGCE_X1Y35         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.075    -3.129 r  rmii_clock_buffer/O
+    X2Y1 (CLOCK_ROOT)    net (fo=1888, routed)        1.813    -1.316    mac_bridge/tx_fifo/write_clk
+    SLICE_X76Y134        FDCE                                         r  mac_bridge/tx_fifo/read_gray_meta_reg[1]/C
+                         clock pessimism              0.266    -1.050    
+    SLICE_X76Y134        FDCE (Setup_DFF2_SLICEL_C_D)
+                                                      0.063    -0.987    mac_bridge/tx_fifo/read_gray_meta_reg[1]
+  -------------------------------------------------------------------
+                         data arrival                           0.021    
+                         clock arrival                         -0.987    
+  -------------------------------------------------------------------
+                         relative delay                         1.008    
+
+Reference path:
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk125_raw rise edge)
+                                                      0.000     0.000 r  
+    AT22                                              0.000     0.000 r  clk625_phy_p (IN)
+                         net (fo=0)                   0.001     0.001    sgmii_clocks/refclk_buffer/I
+    HRIODIFFINBUF_X0Y12  DIFFINBUF (Prop_DIFFINBUF_HRIODIFFINBUF_DIFF_IN_P_O)
+                                                      0.168     0.169 r  sgmii_clocks/refclk_buffer/DIFFINBUF_INST/O
+                         net (fo=1, routed)           0.059     0.228    sgmii_clocks/refclk_buffer/OUT
+    AT22                 IBUFCTRL (Prop_IBUFCTRL_HRIO_I_O)
+                                                      0.032     0.260 r  sgmii_clocks/refclk_buffer/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.778     1.038    sgmii_clocks/refclk625
+    MMCME3_ADV_X1Y0      MMCME3_ADV (Prop_MMCME3_ADV_CLKIN1_CLKOUT0)
+                                                     -4.528    -3.490 r  sgmii_clocks/sgmii_mmcm/CLKOUT0
+                         net (fo=1, routed)           0.372    -3.118    sgmii_clocks/clk125_raw
+    BUFGCE_X1Y13         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.075    -3.043 r  sgmii_clocks/clk125_buffer/O
+    X2Y1 (CLOCK_ROOT)    net (fo=774, routed)         2.010    -1.033    mac_bridge/tx_fifo/read_clk
+    SLICE_X77Y134        FDCE                                         r  mac_bridge/tx_fifo/read_gray_reg[0]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X77Y134        FDCE (Prop_HFF_SLICEL_C_Q)
+                                                      0.104    -0.929 r  mac_bridge/tx_fifo/read_gray_reg[0]/Q
+                         net (fo=2, routed)           0.318    -0.611    mac_bridge/tx_fifo/read_gray[0]
+    SLICE_X79Y134        FDCE                                         r  mac_bridge/tx_fifo/read_gray_meta_reg[0]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock rmii_clk_raw rise edge)
+                                                      0.000     0.000 r  
+    AT22                                              0.000     0.000 r  clk625_phy_p (IN)
+                         net (fo=0)                   0.001     0.001    sgmii_clocks/refclk_buffer/I
+    HRIODIFFINBUF_X0Y12  DIFFINBUF (Prop_DIFFINBUF_HRIODIFFINBUF_DIFF_IN_P_O)
+                                                      0.533     0.534 r  sgmii_clocks/refclk_buffer/DIFFINBUF_INST/O
+                         net (fo=1, routed)           0.094     0.628    sgmii_clocks/refclk_buffer/OUT
+    AT22                 IBUFCTRL (Prop_IBUFCTRL_HRIO_I_O)
+                                                      0.043     0.671 r  sgmii_clocks/refclk_buffer/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.865     1.536    sgmii_clocks/refclk625
+    MMCME3_ADV_X1Y0      MMCME3_ADV (Prop_MMCME3_ADV_CLKIN1_CLKOUT0)
+                                                     -4.885    -3.349 r  sgmii_clocks/sgmii_mmcm/CLKOUT0
+                         net (fo=1, routed)           0.437    -2.912    sgmii_clocks/clk125_raw
+    BUFGCE_X1Y13         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.083    -2.829 r  sgmii_clocks/clk125_buffer/O
+                         net (fo=774, routed)         2.150    -0.679    clk125
+    MMCME3_ADV_X1Y1      MMCME3_ADV (Prop_MMCME3_ADV_CLKIN1_CLKOUT0)
+                                                     -2.698    -3.377 r  rmii_mmcm/CLKOUT0
+                         net (fo=1, routed)           0.437    -2.940    rmii_clk_raw
+    BUFGCE_X1Y35         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.083    -2.857 r  rmii_clock_buffer/O
+    X2Y1 (CLOCK_ROOT)    net (fo=1888, routed)        2.049    -0.808    mac_bridge/tx_fifo/write_clk
+    SLICE_X79Y134        FDCE                                         r  mac_bridge/tx_fifo/read_gray_meta_reg[0]/C
+                         clock pessimism             -0.265    -1.074    
+    SLICE_X79Y134        FDCE (Hold_DFF2_SLICEL_C_D)
+                                                      0.109    -0.965    mac_bridge/tx_fifo/read_gray_meta_reg[0]
+  -------------------------------------------------------------------
+                         data arrival                          -0.611    
+                         clock arrival                         -0.965    
+  -------------------------------------------------------------------
+                         relative delay                         0.353    
+
+
+
+Id: 2
+set_bus_skew -from [get_cells -hier -filter {NAME =~ mac_bridge/tx_fifo/write_gray_reg*}] -to [get_cells -hier -filter {NAME =~ mac_bridge/tx_fifo/write_gray_meta_reg*}] 8.000
+Requirement: 8.000ns
+Endpoints: 4
+
+From Clock            To Clock              Endpoint Pin                    Reference Pin                   Corner  Actual(ns)  Slack(ns)
+--------------------  --------------------  ------------------------------  ------------------------------  ------  ----------  ---------
+rmii_clk_raw          clk125_raw            mac_bridge/tx_fifo/write_gray_meta_reg[2]/D
+                                                                            mac_bridge/tx_fifo/write_gray_meta_reg[1]/D
+                                                                                                            Slow         0.733      7.267
+
+
+Slack (MET) :             7.267ns  (requirement - actual skew)
+  Endpoint Source:        mac_bridge/tx_fifo/write_gray_reg[2]/C
+                            (rising edge-triggered cell FDCE clocked by rmii_clk_raw)
+  Endpoint Destination:   mac_bridge/tx_fifo/write_gray_meta_reg[2]/D
+                            (rising edge-triggered cell FDCE clocked by clk125_raw)
+  Reference Source:       mac_bridge/tx_fifo/write_gray_reg[1]/C
+                            (rising edge-triggered cell FDCE clocked by rmii_clk_raw)
+  Reference Destination:  mac_bridge/tx_fifo/write_gray_meta_reg[1]/D
+                            (rising edge-triggered cell FDCE clocked by clk125_raw)
+  Path Type:              Bus Skew (Max at Slow Process Corner)
+  Requirement:            8.000ns
+  Endpoint Relative Delay:    0.665ns
+  Reference Relative Delay:  -0.251ns
+  Relative CRPR:              0.183ns
+  Actual Bus Skew:            0.733ns  (Endpoint Relative Delay - Reference Relative Delay - Relative CRPR)
+
+Endpoint path:
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock rmii_clk_raw rise edge)
+                                                      0.000     0.000 r  
+    AT22                                              0.000     0.000 r  clk625_phy_p (IN)
+                         net (fo=0)                   0.001     0.001    sgmii_clocks/refclk_buffer/I
+    HRIODIFFINBUF_X0Y12  DIFFINBUF (Prop_DIFFINBUF_HRIODIFFINBUF_DIFF_IN_P_O)
+                                                      0.533     0.534 r  sgmii_clocks/refclk_buffer/DIFFINBUF_INST/O
+                         net (fo=1, routed)           0.094     0.628    sgmii_clocks/refclk_buffer/OUT
+    AT22                 IBUFCTRL (Prop_IBUFCTRL_HRIO_I_O)
+                                                      0.043     0.671 r  sgmii_clocks/refclk_buffer/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.865     1.536    sgmii_clocks/refclk625
+    MMCME3_ADV_X1Y0      MMCME3_ADV (Prop_MMCME3_ADV_CLKIN1_CLKOUT0)
+                                                     -4.885    -3.349 r  sgmii_clocks/sgmii_mmcm/CLKOUT0
+                         net (fo=1, routed)           0.437    -2.912    sgmii_clocks/clk125_raw
+    BUFGCE_X1Y13         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.083    -2.829 r  sgmii_clocks/clk125_buffer/O
+                         net (fo=774, routed)         2.150    -0.679    clk125
+    MMCME3_ADV_X1Y1      MMCME3_ADV (Prop_MMCME3_ADV_CLKIN1_CLKOUT0)
+                                                     -2.698    -3.377 r  rmii_mmcm/CLKOUT0
+                         net (fo=1, routed)           0.437    -2.940    rmii_clk_raw
+    BUFGCE_X1Y35         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.083    -2.857 r  rmii_clock_buffer/O
+    X2Y1 (CLOCK_ROOT)    net (fo=1888, routed)        2.028    -0.829    mac_bridge/tx_fifo/write_clk
+    SLICE_X75Y135        FDCE                                         r  mac_bridge/tx_fifo/write_gray_reg[2]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X75Y135        FDCE (Prop_HFF_SLICEL_C_Q)
+                                                      0.114    -0.715 r  mac_bridge/tx_fifo/write_gray_reg[2]/Q
+                         net (fo=1, routed)           0.679    -0.036    mac_bridge/tx_fifo/write_gray[2]
+    SLICE_X75Y135        FDCE                                         r  mac_bridge/tx_fifo/write_gray_meta_reg[2]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk125_raw rise edge)
+                                                      0.000     0.000 r  
+    AT22                                              0.000     0.000 r  clk625_phy_p (IN)
+                         net (fo=0)                   0.001     0.001    sgmii_clocks/refclk_buffer/I
+    HRIODIFFINBUF_X0Y12  DIFFINBUF (Prop_DIFFINBUF_HRIODIFFINBUF_DIFF_IN_P_O)
+                                                      0.168     0.169 r  sgmii_clocks/refclk_buffer/DIFFINBUF_INST/O
+                         net (fo=1, routed)           0.059     0.228    sgmii_clocks/refclk_buffer/OUT
+    AT22                 IBUFCTRL (Prop_IBUFCTRL_HRIO_I_O)
+                                                      0.032     0.260 r  sgmii_clocks/refclk_buffer/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.778     1.038    sgmii_clocks/refclk625
+    MMCME3_ADV_X1Y0      MMCME3_ADV (Prop_MMCME3_ADV_CLKIN1_CLKOUT0)
+                                                     -4.528    -3.490 r  sgmii_clocks/sgmii_mmcm/CLKOUT0
+                         net (fo=1, routed)           0.372    -3.118    sgmii_clocks/clk125_raw
+    BUFGCE_X1Y13         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.075    -3.043 r  sgmii_clocks/clk125_buffer/O
+    X2Y1 (CLOCK_ROOT)    net (fo=774, routed)         2.015    -1.028    mac_bridge/tx_fifo/read_clk
+    SLICE_X75Y135        FDCE                                         r  mac_bridge/tx_fifo/write_gray_meta_reg[2]/C
+                         clock pessimism              0.265    -0.763    
+    SLICE_X75Y135        FDCE (Setup_CFF2_SLICEL_C_D)
+                                                      0.062    -0.701    mac_bridge/tx_fifo/write_gray_meta_reg[2]
+  -------------------------------------------------------------------
+                         data arrival                          -0.036    
+                         clock arrival                         -0.701    
+  -------------------------------------------------------------------
+                         relative delay                         0.665    
+
+Reference path:
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock rmii_clk_raw rise edge)
+                                                      0.000     0.000 r  
+    AT22                                              0.000     0.000 r  clk625_phy_p (IN)
+                         net (fo=0)                   0.001     0.001    sgmii_clocks/refclk_buffer/I
+    HRIODIFFINBUF_X0Y12  DIFFINBUF (Prop_DIFFINBUF_HRIODIFFINBUF_DIFF_IN_P_O)
+                                                      0.168     0.169 r  sgmii_clocks/refclk_buffer/DIFFINBUF_INST/O
+                         net (fo=1, routed)           0.059     0.228    sgmii_clocks/refclk_buffer/OUT
+    AT22                 IBUFCTRL (Prop_IBUFCTRL_HRIO_I_O)
+                                                      0.032     0.260 r  sgmii_clocks/refclk_buffer/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.778     1.038    sgmii_clocks/refclk625
+    MMCME3_ADV_X1Y0      MMCME3_ADV (Prop_MMCME3_ADV_CLKIN1_CLKOUT0)
+                                                     -4.528    -3.490 r  sgmii_clocks/sgmii_mmcm/CLKOUT0
+                         net (fo=1, routed)           0.372    -3.118    sgmii_clocks/clk125_raw
+    BUFGCE_X1Y13         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.075    -3.043 r  sgmii_clocks/clk125_buffer/O
+                         net (fo=774, routed)         1.950    -1.093    clk125
+    MMCME3_ADV_X1Y1      MMCME3_ADV (Prop_MMCME3_ADV_CLKIN1_CLKOUT0)
+                                                     -2.483    -3.576 r  rmii_mmcm/CLKOUT0
+                         net (fo=1, routed)           0.372    -3.204    rmii_clk_raw
+    BUFGCE_X1Y35         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.075    -3.129 r  rmii_clock_buffer/O
+    X2Y1 (CLOCK_ROOT)    net (fo=1888, routed)        1.812    -1.317    mac_bridge/tx_fifo/write_clk
+    SLICE_X76Y133        FDCE                                         r  mac_bridge/tx_fifo/write_gray_reg[1]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X76Y133        FDCE (Prop_HFF_SLICEL_C_Q)
+                                                      0.104    -1.213 r  mac_bridge/tx_fifo/write_gray_reg[1]/Q
+                         net (fo=1, routed)           0.247    -0.966    mac_bridge/tx_fifo/write_gray[1]
+    SLICE_X76Y133        FDCE                                         r  mac_bridge/tx_fifo/write_gray_meta_reg[1]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk125_raw rise edge)
+                                                      0.000     0.000 r  
+    AT22                                              0.000     0.000 r  clk625_phy_p (IN)
+                         net (fo=0)                   0.001     0.001    sgmii_clocks/refclk_buffer/I
+    HRIODIFFINBUF_X0Y12  DIFFINBUF (Prop_DIFFINBUF_HRIODIFFINBUF_DIFF_IN_P_O)
+                                                      0.533     0.534 r  sgmii_clocks/refclk_buffer/DIFFINBUF_INST/O
+                         net (fo=1, routed)           0.094     0.628    sgmii_clocks/refclk_buffer/OUT
+    AT22                 IBUFCTRL (Prop_IBUFCTRL_HRIO_I_O)
+                                                      0.043     0.671 r  sgmii_clocks/refclk_buffer/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.865     1.536    sgmii_clocks/refclk625
+    MMCME3_ADV_X1Y0      MMCME3_ADV (Prop_MMCME3_ADV_CLKIN1_CLKOUT0)
+                                                     -4.885    -3.349 r  sgmii_clocks/sgmii_mmcm/CLKOUT0
+                         net (fo=1, routed)           0.437    -2.912    sgmii_clocks/clk125_raw
+    BUFGCE_X1Y13         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.083    -2.829 r  sgmii_clocks/clk125_buffer/O
+    X2Y1 (CLOCK_ROOT)    net (fo=774, routed)         2.271    -0.558    mac_bridge/tx_fifo/read_clk
+    SLICE_X76Y133        FDCE                                         r  mac_bridge/tx_fifo/write_gray_meta_reg[1]/C
+                         clock pessimism             -0.266    -0.825    
+    SLICE_X76Y133        FDCE (Hold_DFF2_SLICEL_C_D)
+                                                      0.109    -0.716    mac_bridge/tx_fifo/write_gray_meta_reg[1]
+  -------------------------------------------------------------------
+                         data arrival                          -0.966    
+                         clock arrival                         -0.716    
+  -------------------------------------------------------------------
+                         relative delay                        -0.251    
+
+
+
+Id: 3
+set_bus_skew -from [get_cells -hier -filter {NAME =~ mac_bridge/rx_fifo/read_gray_reg*}] -to [get_cells -hier -filter {NAME =~ mac_bridge/rx_fifo/read_gray_meta_reg*}] 8.000
+Requirement: 8.000ns
+Endpoints: 5
+
+From Clock            To Clock              Endpoint Pin                    Reference Pin                   Corner  Actual(ns)  Slack(ns)
+--------------------  --------------------  ------------------------------  ------------------------------  ------  ----------  ---------
+rmii_clk_raw          clk125_raw            mac_bridge/rx_fifo/read_gray_meta_reg[1]/D
+                                                                            mac_bridge/rx_fifo/read_gray_meta_reg[0]/D
+                                                                                                            Slow         0.452      7.548
+
+
+Slack (MET) :             7.548ns  (requirement - actual skew)
+  Endpoint Source:        mac_bridge/rx_fifo/read_gray_reg[1]/C
+                            (rising edge-triggered cell FDCE clocked by rmii_clk_raw)
+  Endpoint Destination:   mac_bridge/rx_fifo/read_gray_meta_reg[1]/D
+                            (rising edge-triggered cell FDCE clocked by clk125_raw)
+  Reference Source:       mac_bridge/rx_fifo/read_gray_reg[0]/C
+                            (rising edge-triggered cell FDCE clocked by rmii_clk_raw)
+  Reference Destination:  mac_bridge/rx_fifo/read_gray_meta_reg[0]/D
+                            (rising edge-triggered cell FDCE clocked by clk125_raw)
+  Path Type:              Bus Skew (Max at Slow Process Corner)
+  Requirement:            8.000ns
+  Endpoint Relative Delay:    0.520ns
+  Reference Relative Delay:  -0.180ns
+  Relative CRPR:              0.247ns
+  Actual Bus Skew:            0.452ns  (Endpoint Relative Delay - Reference Relative Delay - Relative CRPR)
+
+Endpoint path:
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock rmii_clk_raw rise edge)
+                                                      0.000     0.000 r  
+    AT22                                              0.000     0.000 r  clk625_phy_p (IN)
+                         net (fo=0)                   0.001     0.001    sgmii_clocks/refclk_buffer/I
+    HRIODIFFINBUF_X0Y12  DIFFINBUF (Prop_DIFFINBUF_HRIODIFFINBUF_DIFF_IN_P_O)
+                                                      0.533     0.534 r  sgmii_clocks/refclk_buffer/DIFFINBUF_INST/O
+                         net (fo=1, routed)           0.094     0.628    sgmii_clocks/refclk_buffer/OUT
+    AT22                 IBUFCTRL (Prop_IBUFCTRL_HRIO_I_O)
+                                                      0.043     0.671 r  sgmii_clocks/refclk_buffer/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.865     1.536    sgmii_clocks/refclk625
+    MMCME3_ADV_X1Y0      MMCME3_ADV (Prop_MMCME3_ADV_CLKIN1_CLKOUT0)
+                                                     -4.885    -3.349 r  sgmii_clocks/sgmii_mmcm/CLKOUT0
+                         net (fo=1, routed)           0.437    -2.912    sgmii_clocks/clk125_raw
+    BUFGCE_X1Y13         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.083    -2.829 r  sgmii_clocks/clk125_buffer/O
+                         net (fo=774, routed)         2.150    -0.679    clk125
+    MMCME3_ADV_X1Y1      MMCME3_ADV (Prop_MMCME3_ADV_CLKIN1_CLKOUT0)
+                                                     -2.698    -3.377 r  rmii_mmcm/CLKOUT0
+                         net (fo=1, routed)           0.437    -2.940    rmii_clk_raw
+    BUFGCE_X1Y35         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.083    -2.857 r  rmii_clock_buffer/O
+    X2Y1 (CLOCK_ROOT)    net (fo=1888, routed)        2.055    -0.802    mac_bridge/rx_fifo/read_clk
+    SLICE_X81Y140        FDCE                                         r  mac_bridge/rx_fifo/read_gray_reg[1]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X81Y140        FDCE (Prop_HFF_SLICEL_C_Q)
+                                                      0.114    -0.688 r  mac_bridge/rx_fifo/read_gray_reg[1]/Q
+                         net (fo=2, routed)           0.523    -0.165    mac_bridge/rx_fifo/read_gray[1]
+    SLICE_X82Y141        FDCE                                         r  mac_bridge/rx_fifo/read_gray_meta_reg[1]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk125_raw rise edge)
+                                                      0.000     0.000 r  
+    AT22                                              0.000     0.000 r  clk625_phy_p (IN)
+                         net (fo=0)                   0.001     0.001    sgmii_clocks/refclk_buffer/I
+    HRIODIFFINBUF_X0Y12  DIFFINBUF (Prop_DIFFINBUF_HRIODIFFINBUF_DIFF_IN_P_O)
+                                                      0.168     0.169 r  sgmii_clocks/refclk_buffer/DIFFINBUF_INST/O
+                         net (fo=1, routed)           0.059     0.228    sgmii_clocks/refclk_buffer/OUT
+    AT22                 IBUFCTRL (Prop_IBUFCTRL_HRIO_I_O)
+                                                      0.032     0.260 r  sgmii_clocks/refclk_buffer/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.778     1.038    sgmii_clocks/refclk625
+    MMCME3_ADV_X1Y0      MMCME3_ADV (Prop_MMCME3_ADV_CLKIN1_CLKOUT0)
+                                                     -4.528    -3.490 r  sgmii_clocks/sgmii_mmcm/CLKOUT0
+                         net (fo=1, routed)           0.372    -3.118    sgmii_clocks/clk125_raw
+    BUFGCE_X1Y13         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.075    -3.043 r  sgmii_clocks/clk125_buffer/O
+    X2Y1 (CLOCK_ROOT)    net (fo=774, routed)         2.030    -1.013    mac_bridge/rx_fifo/write_clk
+    SLICE_X82Y141        FDCE                                         r  mac_bridge/rx_fifo/read_gray_meta_reg[1]/C
+                         clock pessimism              0.265    -0.748    
+    SLICE_X82Y141        FDCE (Setup_DFF2_SLICEL_C_D)
+                                                      0.063    -0.685    mac_bridge/rx_fifo/read_gray_meta_reg[1]
+  -------------------------------------------------------------------
+                         data arrival                          -0.165    
+                         clock arrival                         -0.685    
+  -------------------------------------------------------------------
+                         relative delay                         0.520    
+
+Reference path:
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock rmii_clk_raw rise edge)
+                                                      0.000     0.000 r  
+    AT22                                              0.000     0.000 r  clk625_phy_p (IN)
+                         net (fo=0)                   0.001     0.001    sgmii_clocks/refclk_buffer/I
+    HRIODIFFINBUF_X0Y12  DIFFINBUF (Prop_DIFFINBUF_HRIODIFFINBUF_DIFF_IN_P_O)
+                                                      0.168     0.169 r  sgmii_clocks/refclk_buffer/DIFFINBUF_INST/O
+                         net (fo=1, routed)           0.059     0.228    sgmii_clocks/refclk_buffer/OUT
+    AT22                 IBUFCTRL (Prop_IBUFCTRL_HRIO_I_O)
+                                                      0.032     0.260 r  sgmii_clocks/refclk_buffer/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.778     1.038    sgmii_clocks/refclk625
+    MMCME3_ADV_X1Y0      MMCME3_ADV (Prop_MMCME3_ADV_CLKIN1_CLKOUT0)
+                                                     -4.528    -3.490 r  sgmii_clocks/sgmii_mmcm/CLKOUT0
+                         net (fo=1, routed)           0.372    -3.118    sgmii_clocks/clk125_raw
+    BUFGCE_X1Y13         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.075    -3.043 r  sgmii_clocks/clk125_buffer/O
+                         net (fo=774, routed)         1.950    -1.093    clk125
+    MMCME3_ADV_X1Y1      MMCME3_ADV (Prop_MMCME3_ADV_CLKIN1_CLKOUT0)
+                                                     -2.483    -3.576 r  rmii_mmcm/CLKOUT0
+                         net (fo=1, routed)           0.372    -3.204    rmii_clk_raw
+    BUFGCE_X1Y35         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.075    -3.129 r  rmii_clock_buffer/O
+    X2Y1 (CLOCK_ROOT)    net (fo=1888, routed)        1.814    -1.315    mac_bridge/rx_fifo/read_clk
+    SLICE_X81Y142        FDCE                                         r  mac_bridge/rx_fifo/read_gray_reg[0]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X81Y142        FDCE (Prop_DFF_SLICEL_C_Q)
+                                                      0.104    -1.211 r  mac_bridge/rx_fifo/read_gray_reg[0]/Q
+                         net (fo=2, routed)           0.321    -0.890    mac_bridge/rx_fifo/read_gray[0]
+    SLICE_X81Y141        FDCE                                         r  mac_bridge/rx_fifo/read_gray_meta_reg[0]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk125_raw rise edge)
+                                                      0.000     0.000 r  
+    AT22                                              0.000     0.000 r  clk625_phy_p (IN)
+                         net (fo=0)                   0.001     0.001    sgmii_clocks/refclk_buffer/I
+    HRIODIFFINBUF_X0Y12  DIFFINBUF (Prop_DIFFINBUF_HRIODIFFINBUF_DIFF_IN_P_O)
+                                                      0.533     0.534 r  sgmii_clocks/refclk_buffer/DIFFINBUF_INST/O
+                         net (fo=1, routed)           0.094     0.628    sgmii_clocks/refclk_buffer/OUT
+    AT22                 IBUFCTRL (Prop_IBUFCTRL_HRIO_I_O)
+                                                      0.043     0.671 r  sgmii_clocks/refclk_buffer/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.865     1.536    sgmii_clocks/refclk625
+    MMCME3_ADV_X1Y0      MMCME3_ADV (Prop_MMCME3_ADV_CLKIN1_CLKOUT0)
+                                                     -4.885    -3.349 r  sgmii_clocks/sgmii_mmcm/CLKOUT0
+                         net (fo=1, routed)           0.437    -2.912    sgmii_clocks/clk125_raw
+    BUFGCE_X1Y13         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.083    -2.829 r  sgmii_clocks/clk125_buffer/O
+    X2Y1 (CLOCK_ROOT)    net (fo=774, routed)         2.277    -0.552    mac_bridge/rx_fifo/write_clk
+    SLICE_X81Y141        FDCE                                         r  mac_bridge/rx_fifo/read_gray_meta_reg[0]/C
+                         clock pessimism             -0.266    -0.819    
+    SLICE_X81Y141        FDCE (Hold_HFF2_SLICEL_C_D)
+                                                      0.108    -0.711    mac_bridge/rx_fifo/read_gray_meta_reg[0]
+  -------------------------------------------------------------------
+                         data arrival                          -0.890    
+                         clock arrival                         -0.711    
+  -------------------------------------------------------------------
+                         relative delay                        -0.180    
+
+
+
+Id: 4
+set_bus_skew -from [get_cells -hier -filter {NAME =~ mac_bridge/rx_fifo/write_gray_reg*}] -to [get_cells -hier -filter {NAME =~ mac_bridge/rx_fifo/write_gray_meta_reg*}] 8.000
+Requirement: 8.000ns
+Endpoints: 4
+
+From Clock            To Clock              Endpoint Pin                    Reference Pin                   Corner  Actual(ns)  Slack(ns)
+--------------------  --------------------  ------------------------------  ------------------------------  ------  ----------  ---------
+clk125_raw            rmii_clk_raw          mac_bridge/rx_fifo/write_gray_meta_reg[2]/D
+                                                                            mac_bridge/rx_fifo/write_gray_meta_reg[1]/D
+                                                                                                            Slow         0.427      7.573
+
+
+Slack (MET) :             7.573ns  (requirement - actual skew)
+  Endpoint Source:        mac_bridge/rx_fifo/write_gray_reg[2]/C
+                            (rising edge-triggered cell FDCE clocked by clk125_raw)
+  Endpoint Destination:   mac_bridge/rx_fifo/write_gray_meta_reg[2]/D
+                            (rising edge-triggered cell FDCE clocked by rmii_clk_raw)
+  Reference Source:       mac_bridge/rx_fifo/write_gray_reg[1]/C
+                            (rising edge-triggered cell FDCE clocked by clk125_raw)
+  Reference Destination:  mac_bridge/rx_fifo/write_gray_meta_reg[1]/D
+                            (rising edge-triggered cell FDCE clocked by rmii_clk_raw)
+  Path Type:              Bus Skew (Max at Slow Process Corner)
+  Requirement:            8.000ns
+  Endpoint Relative Delay:    1.050ns
+  Reference Relative Delay:   0.374ns
+  Relative CRPR:              0.248ns
+  Actual Bus Skew:            0.427ns  (Endpoint Relative Delay - Reference Relative Delay - Relative CRPR)
+
+Endpoint path:
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk125_raw rise edge)
+                                                      0.000     0.000 r  
+    AT22                                              0.000     0.000 r  clk625_phy_p (IN)
+                         net (fo=0)                   0.001     0.001    sgmii_clocks/refclk_buffer/I
+    HRIODIFFINBUF_X0Y12  DIFFINBUF (Prop_DIFFINBUF_HRIODIFFINBUF_DIFF_IN_P_O)
+                                                      0.533     0.534 r  sgmii_clocks/refclk_buffer/DIFFINBUF_INST/O
+                         net (fo=1, routed)           0.094     0.628    sgmii_clocks/refclk_buffer/OUT
+    AT22                 IBUFCTRL (Prop_IBUFCTRL_HRIO_I_O)
+                                                      0.043     0.671 r  sgmii_clocks/refclk_buffer/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.865     1.536    sgmii_clocks/refclk625
+    MMCME3_ADV_X1Y0      MMCME3_ADV (Prop_MMCME3_ADV_CLKIN1_CLKOUT0)
+                                                     -4.885    -3.349 r  sgmii_clocks/sgmii_mmcm/CLKOUT0
+                         net (fo=1, routed)           0.437    -2.912    sgmii_clocks/clk125_raw
+    BUFGCE_X1Y13         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.083    -2.829 r  sgmii_clocks/clk125_buffer/O
+    X2Y1 (CLOCK_ROOT)    net (fo=774, routed)         2.254    -0.575    mac_bridge/rx_fifo/write_clk
+    SLICE_X81Y143        FDCE                                         r  mac_bridge/rx_fifo/write_gray_reg[2]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X81Y143        FDCE (Prop_DFF_SLICEL_C_Q)
+                                                      0.114    -0.461 r  mac_bridge/rx_fifo/write_gray_reg[2]/Q
+                         net (fo=1, routed)           0.520     0.059    mac_bridge/rx_fifo/write_gray[2]
+    SLICE_X81Y142        FDCE                                         r  mac_bridge/rx_fifo/write_gray_meta_reg[2]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock rmii_clk_raw rise edge)
+                                                      0.000     0.000 r  
+    AT22                                              0.000     0.000 r  clk625_phy_p (IN)
+                         net (fo=0)                   0.001     0.001    sgmii_clocks/refclk_buffer/I
+    HRIODIFFINBUF_X0Y12  DIFFINBUF (Prop_DIFFINBUF_HRIODIFFINBUF_DIFF_IN_P_O)
+                                                      0.168     0.169 r  sgmii_clocks/refclk_buffer/DIFFINBUF_INST/O
+                         net (fo=1, routed)           0.059     0.228    sgmii_clocks/refclk_buffer/OUT
+    AT22                 IBUFCTRL (Prop_IBUFCTRL_HRIO_I_O)
+                                                      0.032     0.260 r  sgmii_clocks/refclk_buffer/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.778     1.038    sgmii_clocks/refclk625
+    MMCME3_ADV_X1Y0      MMCME3_ADV (Prop_MMCME3_ADV_CLKIN1_CLKOUT0)
+                                                     -4.528    -3.490 r  sgmii_clocks/sgmii_mmcm/CLKOUT0
+                         net (fo=1, routed)           0.372    -3.118    sgmii_clocks/clk125_raw
+    BUFGCE_X1Y13         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.075    -3.043 r  sgmii_clocks/clk125_buffer/O
+                         net (fo=774, routed)         1.950    -1.093    clk125
+    MMCME3_ADV_X1Y1      MMCME3_ADV (Prop_MMCME3_ADV_CLKIN1_CLKOUT0)
+                                                     -2.483    -3.576 r  rmii_mmcm/CLKOUT0
+                         net (fo=1, routed)           0.372    -3.204    rmii_clk_raw
+    BUFGCE_X1Y35         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.075    -3.129 r  rmii_clock_buffer/O
+    X2Y1 (CLOCK_ROOT)    net (fo=1888, routed)        1.812    -1.317    mac_bridge/rx_fifo/read_clk
+    SLICE_X81Y142        FDCE                                         r  mac_bridge/rx_fifo/write_gray_meta_reg[2]/C
+                         clock pessimism              0.266    -1.051    
+    SLICE_X81Y142        FDCE (Setup_HFF2_SLICEL_C_D)
+                                                      0.060    -0.991    mac_bridge/rx_fifo/write_gray_meta_reg[2]
+  -------------------------------------------------------------------
+                         data arrival                           0.059    
+                         clock arrival                         -0.991    
+  -------------------------------------------------------------------
+                         relative delay                         1.050    
+
+Reference path:
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk125_raw rise edge)
+                                                      0.000     0.000 r  
+    AT22                                              0.000     0.000 r  clk625_phy_p (IN)
+                         net (fo=0)                   0.001     0.001    sgmii_clocks/refclk_buffer/I
+    HRIODIFFINBUF_X0Y12  DIFFINBUF (Prop_DIFFINBUF_HRIODIFFINBUF_DIFF_IN_P_O)
+                                                      0.168     0.169 r  sgmii_clocks/refclk_buffer/DIFFINBUF_INST/O
+                         net (fo=1, routed)           0.059     0.228    sgmii_clocks/refclk_buffer/OUT
+    AT22                 IBUFCTRL (Prop_IBUFCTRL_HRIO_I_O)
+                                                      0.032     0.260 r  sgmii_clocks/refclk_buffer/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.778     1.038    sgmii_clocks/refclk625
+    MMCME3_ADV_X1Y0      MMCME3_ADV (Prop_MMCME3_ADV_CLKIN1_CLKOUT0)
+                                                     -4.528    -3.490 r  sgmii_clocks/sgmii_mmcm/CLKOUT0
+                         net (fo=1, routed)           0.372    -3.118    sgmii_clocks/clk125_raw
+    BUFGCE_X1Y13         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.075    -3.043 r  sgmii_clocks/clk125_buffer/O
+    X2Y1 (CLOCK_ROOT)    net (fo=774, routed)         2.028    -1.015    mac_bridge/rx_fifo/write_clk
+    SLICE_X82Y143        FDCE                                         r  mac_bridge/rx_fifo/write_gray_reg[1]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X82Y143        FDCE (Prop_DFF_SLICEL_C_Q)
+                                                      0.104    -0.911 r  mac_bridge/rx_fifo/write_gray_reg[1]/Q
+                         net (fo=1, routed)           0.309    -0.602    mac_bridge/rx_fifo/write_gray[1]
+    SLICE_X81Y143        FDCE                                         r  mac_bridge/rx_fifo/write_gray_meta_reg[1]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock rmii_clk_raw rise edge)
+                                                      0.000     0.000 r  
+    AT22                                              0.000     0.000 r  clk625_phy_p (IN)
+                         net (fo=0)                   0.001     0.001    sgmii_clocks/refclk_buffer/I
+    HRIODIFFINBUF_X0Y12  DIFFINBUF (Prop_DIFFINBUF_HRIODIFFINBUF_DIFF_IN_P_O)
+                                                      0.533     0.534 r  sgmii_clocks/refclk_buffer/DIFFINBUF_INST/O
+                         net (fo=1, routed)           0.094     0.628    sgmii_clocks/refclk_buffer/OUT
+    AT22                 IBUFCTRL (Prop_IBUFCTRL_HRIO_I_O)
+                                                      0.043     0.671 r  sgmii_clocks/refclk_buffer/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.865     1.536    sgmii_clocks/refclk625
+    MMCME3_ADV_X1Y0      MMCME3_ADV (Prop_MMCME3_ADV_CLKIN1_CLKOUT0)
+                                                     -4.885    -3.349 r  sgmii_clocks/sgmii_mmcm/CLKOUT0
+                         net (fo=1, routed)           0.437    -2.912    sgmii_clocks/clk125_raw
+    BUFGCE_X1Y13         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.083    -2.829 r  sgmii_clocks/clk125_buffer/O
+                         net (fo=774, routed)         2.150    -0.679    clk125
+    MMCME3_ADV_X1Y1      MMCME3_ADV (Prop_MMCME3_ADV_CLKIN1_CLKOUT0)
+                                                     -2.698    -3.377 r  rmii_mmcm/CLKOUT0
+                         net (fo=1, routed)           0.437    -2.940    rmii_clk_raw
+    BUFGCE_X1Y35         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.083    -2.857 r  rmii_clock_buffer/O
+    X2Y1 (CLOCK_ROOT)    net (fo=1888, routed)        2.039    -0.818    mac_bridge/rx_fifo/read_clk
+    SLICE_X81Y143        FDCE                                         r  mac_bridge/rx_fifo/write_gray_meta_reg[1]/C
+                         clock pessimism             -0.265    -1.084    
+    SLICE_X81Y143        FDCE (Hold_GFF2_SLICEL_C_D)
+                                                      0.107    -0.977    mac_bridge/rx_fifo/write_gray_meta_reg[1]
+  -------------------------------------------------------------------
+                         data arrival                          -0.602    
+                         clock arrival                         -0.977    
+  -------------------------------------------------------------------
+                         relative delay                         0.374    
+
+
+
+Id: 5
+set_bus_skew -from [get_cells -hier -filter {NAME =~ core/endpoint/tx_fifo/write_gray_reg*}] -to [get_cells -hier -filter {NAME =~ core/endpoint/tx_fifo/write_meta_reg*}] 20.000
+Requirement: 20.000ns
+Endpoints: 2
+
+From Clock            To Clock              Endpoint Pin                    Reference Pin                   Corner  Actual(ns)  Slack(ns)
+--------------------  --------------------  ------------------------------  ------------------------------  ------  ----------  ---------
+audio_clk_raw         rmii_clk_raw          core/endpoint/tx_fifo/write_meta_reg[0]/D
+                                                                            core/endpoint/tx_fifo/write_meta_reg[1]/D
+                                                                                                            Slow         0.275     19.725
+
+
+Slack (MET) :             19.725ns  (requirement - actual skew)
+  Endpoint Source:        core/endpoint/tx_fifo/write_gray_reg[0]/C
+                            (rising edge-triggered cell FDCE clocked by audio_clk_raw)
+  Endpoint Destination:   core/endpoint/tx_fifo/write_meta_reg[0]/D
+                            (rising edge-triggered cell FDCE clocked by rmii_clk_raw)
+  Reference Source:       core/endpoint/tx_fifo/write_gray_reg[1]/C
+                            (rising edge-triggered cell FDCE clocked by audio_clk_raw)
+  Reference Destination:  core/endpoint/tx_fifo/write_meta_reg[1]/D
+                            (rising edge-triggered cell FDCE clocked by rmii_clk_raw)
+  Path Type:              Bus Skew (Max at Slow Process Corner)
+  Requirement:            20.000ns
+  Endpoint Relative Delay:    9.094ns
+  Reference Relative Delay:   6.662ns
+  Relative CRPR:              2.157ns
+  Actual Bus Skew:            0.275ns  (Endpoint Relative Delay - Reference Relative Delay - Relative CRPR)
+
+Endpoint path:
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock audio_clk_raw rise edge)
+                                                      0.000     0.000 r  
+    BC16                                              0.000     0.000 r  mclk_in (IN)
+                         net (fo=0)                   0.000     0.000    mclk_input_buffer/I
+    BC16                 INBUF (Prop_INBUF_HPIOB_PAD_O)
+                                                      0.603     0.603 r  mclk_input_buffer/INBUF_INST/O
+                         net (fo=1, routed)           0.089     0.692    mclk_input_buffer/OUT
+    BC16                 IBUFCTRL (Prop_IBUFCTRL_HPIOB_I_O)
+                                                      0.000     0.692 r  mclk_input_buffer/IBUFCTRL_INST/O
+                         net (fo=1, routed)           5.524     6.216    mclk_buffered
+    BUFGCE_X0Y174        BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.083     6.299 r  mclk_global_buffer/O
+                         net (fo=1, routed)           1.010     7.309    mclk_buffered_global
+    MMCME3_ADV_X0Y7      MMCME3_ADV (Prop_MMCME3_ADV_CLKIN1_CLKOUT0)
+                                                     -3.763     3.546 r  audio_mmcm/CLKOUT0
+                         net (fo=1, routed)           0.437     3.983    audio_clk_raw
+    BUFGCE_X0Y177        BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.083     4.066 r  audio_clock_buffer/O
+    X2Y3 (CLOCK_ROOT)    net (fo=10829, routed)       3.162     7.228    core/endpoint/tx_fifo/write_clk
+    SLICE_X77Y150        FDCE                                         r  core/endpoint/tx_fifo/write_gray_reg[0]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X77Y150        FDCE (Prop_CFF2_SLICEL_C_Q)
+                                                      0.117     7.345 r  core/endpoint/tx_fifo/write_gray_reg[0]/Q
+                         net (fo=3, routed)           0.467     7.812    core/endpoint/tx_fifo/write_gray[0]
+    SLICE_X76Y150        FDCE                                         r  core/endpoint/tx_fifo/write_meta_reg[0]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock rmii_clk_raw rise edge)
+                                                      0.000     0.000 r  
+    AT22                                              0.000     0.000 r  clk625_phy_p (IN)
+                         net (fo=0)                   0.001     0.001    sgmii_clocks/refclk_buffer/I
+    HRIODIFFINBUF_X0Y12  DIFFINBUF (Prop_DIFFINBUF_HRIODIFFINBUF_DIFF_IN_P_O)
+                                                      0.168     0.169 r  sgmii_clocks/refclk_buffer/DIFFINBUF_INST/O
+                         net (fo=1, routed)           0.059     0.228    sgmii_clocks/refclk_buffer/OUT
+    AT22                 IBUFCTRL (Prop_IBUFCTRL_HRIO_I_O)
+                                                      0.032     0.260 r  sgmii_clocks/refclk_buffer/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.778     1.038    sgmii_clocks/refclk625
+    MMCME3_ADV_X1Y0      MMCME3_ADV (Prop_MMCME3_ADV_CLKIN1_CLKOUT0)
+                                                     -4.528    -3.490 r  sgmii_clocks/sgmii_mmcm/CLKOUT0
+                         net (fo=1, routed)           0.372    -3.118    sgmii_clocks/clk125_raw
+    BUFGCE_X1Y13         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.075    -3.043 r  sgmii_clocks/clk125_buffer/O
+                         net (fo=774, routed)         1.950    -1.093    clk125
+    MMCME3_ADV_X1Y1      MMCME3_ADV (Prop_MMCME3_ADV_CLKIN1_CLKOUT0)
+                                                     -2.483    -3.576 r  rmii_mmcm/CLKOUT0
+                         net (fo=1, routed)           0.372    -3.204    rmii_clk_raw
+    BUFGCE_X1Y35         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.075    -3.129 r  rmii_clock_buffer/O
+    X2Y1 (CLOCK_ROOT)    net (fo=1888, routed)        1.787    -1.342    core/endpoint/tx_fifo/read_clk
+    SLICE_X76Y150        FDCE                                         r  core/endpoint/tx_fifo/write_meta_reg[0]/C
+                         clock pessimism              0.000    -1.342    
+    SLICE_X76Y150        FDCE (Setup_HFF2_SLICEL_C_D)
+                                                      0.060    -1.282    core/endpoint/tx_fifo/write_meta_reg[0]
+  -------------------------------------------------------------------
+                         data arrival                           7.812    
+                         clock arrival                         -1.282    
+  -------------------------------------------------------------------
+                         relative delay                         9.094    
+
+Reference path:
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock audio_clk_raw rise edge)
+                                                      0.000     0.000 r  
+    BC16                                              0.000     0.000 r  mclk_in (IN)
+                         net (fo=0)                   0.000     0.000    mclk_input_buffer/I
+    BC16                 INBUF (Prop_INBUF_HPIOB_PAD_O)
+                                                      0.332     0.332 r  mclk_input_buffer/INBUF_INST/O
+                         net (fo=1, routed)           0.050     0.382    mclk_input_buffer/OUT
+    BC16                 IBUFCTRL (Prop_IBUFCTRL_HPIOB_I_O)
+                                                      0.000     0.382 r  mclk_input_buffer/IBUFCTRL_INST/O
+                         net (fo=1, routed)           4.575     4.957    mclk_buffered
+    BUFGCE_X0Y174        BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.075     5.032 r  mclk_global_buffer/O
+                         net (fo=1, routed)           0.923     5.955    mclk_buffered_global
+    MMCME3_ADV_X0Y7      MMCME3_ADV (Prop_MMCME3_ADV_CLKIN1_CLKOUT0)
+                                                     -3.655     2.300 r  audio_mmcm/CLKOUT0
+                         net (fo=1, routed)           0.372     2.672    audio_clk_raw
+    BUFGCE_X0Y177        BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.075     2.747 r  audio_clock_buffer/O
+    X2Y3 (CLOCK_ROOT)    net (fo=10829, routed)       2.814     5.561    core/endpoint/tx_fifo/write_clk
+    SLICE_X77Y150        FDCE                                         r  core/endpoint/tx_fifo/write_gray_reg[1]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X77Y150        FDCE (Prop_DFF_SLICEL_C_Q)
+                                                      0.104     5.665 r  core/endpoint/tx_fifo/write_gray_reg[1]/Q
+                         net (fo=5, routed)           0.256     5.921    core/endpoint/tx_fifo/write_gray[1]
+    SLICE_X76Y150        FDCE                                         r  core/endpoint/tx_fifo/write_meta_reg[1]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock rmii_clk_raw rise edge)
+                                                      0.000     0.000 r  
+    AT22                                              0.000     0.000 r  clk625_phy_p (IN)
+                         net (fo=0)                   0.001     0.001    sgmii_clocks/refclk_buffer/I
+    HRIODIFFINBUF_X0Y12  DIFFINBUF (Prop_DIFFINBUF_HRIODIFFINBUF_DIFF_IN_P_O)
+                                                      0.533     0.534 r  sgmii_clocks/refclk_buffer/DIFFINBUF_INST/O
+                         net (fo=1, routed)           0.094     0.628    sgmii_clocks/refclk_buffer/OUT
+    AT22                 IBUFCTRL (Prop_IBUFCTRL_HRIO_I_O)
+                                                      0.043     0.671 r  sgmii_clocks/refclk_buffer/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.865     1.536    sgmii_clocks/refclk625
+    MMCME3_ADV_X1Y0      MMCME3_ADV (Prop_MMCME3_ADV_CLKIN1_CLKOUT0)
+                                                     -4.885    -3.349 r  sgmii_clocks/sgmii_mmcm/CLKOUT0
+                         net (fo=1, routed)           0.437    -2.912    sgmii_clocks/clk125_raw
+    BUFGCE_X1Y13         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.083    -2.829 r  sgmii_clocks/clk125_buffer/O
+                         net (fo=774, routed)         2.150    -0.679    clk125
+    MMCME3_ADV_X1Y1      MMCME3_ADV (Prop_MMCME3_ADV_CLKIN1_CLKOUT0)
+                                                     -2.698    -3.377 r  rmii_mmcm/CLKOUT0
+                         net (fo=1, routed)           0.437    -2.940    rmii_clk_raw
+    BUFGCE_X1Y35         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.083    -2.857 r  rmii_clock_buffer/O
+    X2Y1 (CLOCK_ROOT)    net (fo=1888, routed)        2.009    -0.848    core/endpoint/tx_fifo/read_clk
+    SLICE_X76Y150        FDCE                                         r  core/endpoint/tx_fifo/write_meta_reg[1]/C
+                         clock pessimism              0.000    -0.848    
+    SLICE_X76Y150        FDCE (Hold_GFF2_SLICEL_C_D)
+                                                      0.107    -0.741    core/endpoint/tx_fifo/write_meta_reg[1]
+  -------------------------------------------------------------------
+                         data arrival                           5.921    
+                         clock arrival                         -0.741    
+  -------------------------------------------------------------------
+                         relative delay                         6.662    
+
+
+
+Id: 6
+set_bus_skew -from [get_cells -hier -filter {NAME =~ core/endpoint/tx_fifo/read_gray_reg*}] -to [get_cells -hier -filter {NAME =~ core/endpoint/tx_fifo/read_meta_reg*}] 20.000
+Requirement: 20.000ns
+Endpoints: 2
+
+From Clock            To Clock              Endpoint Pin                    Reference Pin                   Corner  Actual(ns)  Slack(ns)
+--------------------  --------------------  ------------------------------  ------------------------------  ------  ----------  ---------
+rmii_clk_raw          audio_clk_raw         core/endpoint/tx_fifo/read_meta_reg[1]/D
+                                                                            core/endpoint/tx_fifo/read_meta_reg[0]/D
+                                                                                                            Slow         0.451     19.549
+
+
+Slack (MET) :             19.549ns  (requirement - actual skew)
+  Endpoint Source:        core/endpoint/tx_fifo/read_gray_reg[1]/C
+                            (rising edge-triggered cell FDCE clocked by rmii_clk_raw)
+  Endpoint Destination:   core/endpoint/tx_fifo/read_meta_reg[1]/D
+                            (rising edge-triggered cell FDCE clocked by audio_clk_raw)
+  Reference Source:       core/endpoint/tx_fifo/read_gray_reg[0]/C
+                            (rising edge-triggered cell FDCE clocked by rmii_clk_raw)
+  Reference Destination:  core/endpoint/tx_fifo/read_meta_reg[0]/D
+                            (rising edge-triggered cell FDCE clocked by audio_clk_raw)
+  Path Type:              Bus Skew (Max at Slow Process Corner)
+  Requirement:            20.000ns
+  Endpoint Relative Delay:   -5.731ns
+  Reference Relative Delay:  -8.152ns
+  Relative CRPR:              1.970ns
+  Actual Bus Skew:            0.451ns  (Endpoint Relative Delay - Reference Relative Delay - Relative CRPR)
+
+Endpoint path:
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock rmii_clk_raw rise edge)
+                                                      0.000     0.000 r  
+    AT22                                              0.000     0.000 r  clk625_phy_p (IN)
+                         net (fo=0)                   0.001     0.001    sgmii_clocks/refclk_buffer/I
+    HRIODIFFINBUF_X0Y12  DIFFINBUF (Prop_DIFFINBUF_HRIODIFFINBUF_DIFF_IN_P_O)
+                                                      0.533     0.534 r  sgmii_clocks/refclk_buffer/DIFFINBUF_INST/O
+                         net (fo=1, routed)           0.094     0.628    sgmii_clocks/refclk_buffer/OUT
+    AT22                 IBUFCTRL (Prop_IBUFCTRL_HRIO_I_O)
+                                                      0.043     0.671 r  sgmii_clocks/refclk_buffer/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.865     1.536    sgmii_clocks/refclk625
+    MMCME3_ADV_X1Y0      MMCME3_ADV (Prop_MMCME3_ADV_CLKIN1_CLKOUT0)
+                                                     -4.885    -3.349 r  sgmii_clocks/sgmii_mmcm/CLKOUT0
+                         net (fo=1, routed)           0.437    -2.912    sgmii_clocks/clk125_raw
+    BUFGCE_X1Y13         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.083    -2.829 r  sgmii_clocks/clk125_buffer/O
+                         net (fo=774, routed)         2.150    -0.679    clk125
+    MMCME3_ADV_X1Y1      MMCME3_ADV (Prop_MMCME3_ADV_CLKIN1_CLKOUT0)
+                                                     -2.698    -3.377 r  rmii_mmcm/CLKOUT0
+                         net (fo=1, routed)           0.437    -2.940    rmii_clk_raw
+    BUFGCE_X1Y35         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.083    -2.857 r  rmii_clock_buffer/O
+    X2Y1 (CLOCK_ROOT)    net (fo=1888, routed)        2.023    -0.834    core/endpoint/tx_fifo/read_clk
+    SLICE_X76Y149        FDCE                                         r  core/endpoint/tx_fifo/read_gray_reg[1]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X76Y149        FDCE (Prop_HFF_SLICEL_C_Q)
+                                                      0.114    -0.720 r  core/endpoint/tx_fifo/read_gray_reg[1]/Q
+                         net (fo=5, routed)           0.614    -0.106    core/endpoint/tx_fifo/read_gray[1]
+    SLICE_X76Y150        FDCE                                         r  core/endpoint/tx_fifo/read_meta_reg[1]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock audio_clk_raw rise edge)
+                                                      0.000     0.000 r  
+    BC16                                              0.000     0.000 r  mclk_in (IN)
+                         net (fo=0)                   0.000     0.000    mclk_input_buffer/I
+    BC16                 INBUF (Prop_INBUF_HPIOB_PAD_O)
+                                                      0.332     0.332 r  mclk_input_buffer/INBUF_INST/O
+                         net (fo=1, routed)           0.050     0.382    mclk_input_buffer/OUT
+    BC16                 IBUFCTRL (Prop_IBUFCTRL_HPIOB_I_O)
+                                                      0.000     0.382 r  mclk_input_buffer/IBUFCTRL_INST/O
+                         net (fo=1, routed)           4.575     4.957    mclk_buffered
+    BUFGCE_X0Y174        BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.075     5.032 r  mclk_global_buffer/O
+                         net (fo=1, routed)           0.923     5.955    mclk_buffered_global
+    MMCME3_ADV_X0Y7      MMCME3_ADV (Prop_MMCME3_ADV_CLKIN1_CLKOUT0)
+                                                     -3.655     2.300 r  audio_mmcm/CLKOUT0
+                         net (fo=1, routed)           0.372     2.672    audio_clk_raw
+    BUFGCE_X0Y177        BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.075     2.747 r  audio_clock_buffer/O
+    X2Y3 (CLOCK_ROOT)    net (fo=10829, routed)       2.815     5.562    core/endpoint/tx_fifo/write_clk
+    SLICE_X76Y150        FDCE                                         r  core/endpoint/tx_fifo/read_meta_reg[1]/C
+                         clock pessimism              0.000     5.562    
+    SLICE_X76Y150        FDCE (Setup_DFF2_SLICEL_C_D)
+                                                      0.063     5.625    core/endpoint/tx_fifo/read_meta_reg[1]
+  -------------------------------------------------------------------
+                         data arrival                          -0.106    
+                         clock arrival                          5.625    
+  -------------------------------------------------------------------
+                         relative delay                        -5.731    
+
+Reference path:
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock rmii_clk_raw rise edge)
+                                                      0.000     0.000 r  
+    AT22                                              0.000     0.000 r  clk625_phy_p (IN)
+                         net (fo=0)                   0.001     0.001    sgmii_clocks/refclk_buffer/I
+    HRIODIFFINBUF_X0Y12  DIFFINBUF (Prop_DIFFINBUF_HRIODIFFINBUF_DIFF_IN_P_O)
+                                                      0.168     0.169 r  sgmii_clocks/refclk_buffer/DIFFINBUF_INST/O
+                         net (fo=1, routed)           0.059     0.228    sgmii_clocks/refclk_buffer/OUT
+    AT22                 IBUFCTRL (Prop_IBUFCTRL_HRIO_I_O)
+                                                      0.032     0.260 r  sgmii_clocks/refclk_buffer/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.778     1.038    sgmii_clocks/refclk625
+    MMCME3_ADV_X1Y0      MMCME3_ADV (Prop_MMCME3_ADV_CLKIN1_CLKOUT0)
+                                                     -4.528    -3.490 r  sgmii_clocks/sgmii_mmcm/CLKOUT0
+                         net (fo=1, routed)           0.372    -3.118    sgmii_clocks/clk125_raw
+    BUFGCE_X1Y13         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.075    -3.043 r  sgmii_clocks/clk125_buffer/O
+                         net (fo=774, routed)         1.950    -1.093    clk125
+    MMCME3_ADV_X1Y1      MMCME3_ADV (Prop_MMCME3_ADV_CLKIN1_CLKOUT0)
+                                                     -2.483    -3.576 r  rmii_mmcm/CLKOUT0
+                         net (fo=1, routed)           0.372    -3.204    rmii_clk_raw
+    BUFGCE_X1Y35         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.075    -3.129 r  rmii_clock_buffer/O
+    X2Y1 (CLOCK_ROOT)    net (fo=1888, routed)        1.787    -1.342    core/endpoint/tx_fifo/read_clk
+    SLICE_X76Y150        FDCE                                         r  core/endpoint/tx_fifo/read_gray_reg[0]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X76Y150        FDCE (Prop_HFF_SLICEL_C_Q)
+                                                      0.104    -1.238 r  core/endpoint/tx_fifo/read_gray_reg[0]/Q
+                         net (fo=3, routed)           0.386    -0.852    core/endpoint/tx_fifo/read_gray[0]
+    SLICE_X76Y151        FDCE                                         r  core/endpoint/tx_fifo/read_meta_reg[0]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock audio_clk_raw rise edge)
+                                                      0.000     0.000 r  
+    BC16                                              0.000     0.000 r  mclk_in (IN)
+                         net (fo=0)                   0.000     0.000    mclk_input_buffer/I
+    BC16                 INBUF (Prop_INBUF_HPIOB_PAD_O)
+                                                      0.603     0.603 r  mclk_input_buffer/INBUF_INST/O
+                         net (fo=1, routed)           0.089     0.692    mclk_input_buffer/OUT
+    BC16                 IBUFCTRL (Prop_IBUFCTRL_HPIOB_I_O)
+                                                      0.000     0.692 r  mclk_input_buffer/IBUFCTRL_INST/O
+                         net (fo=1, routed)           5.524     6.216    mclk_buffered
+    BUFGCE_X0Y174        BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.083     6.299 r  mclk_global_buffer/O
+                         net (fo=1, routed)           1.010     7.309    mclk_buffered_global
+    MMCME3_ADV_X0Y7      MMCME3_ADV (Prop_MMCME3_ADV_CLKIN1_CLKOUT0)
+                                                     -3.763     3.546 r  audio_mmcm/CLKOUT0
+                         net (fo=1, routed)           0.437     3.983    audio_clk_raw
+    BUFGCE_X0Y177        BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.083     4.066 r  audio_clock_buffer/O
+    X2Y3 (CLOCK_ROOT)    net (fo=10829, routed)       3.126     7.192    core/endpoint/tx_fifo/write_clk
+    SLICE_X76Y151        FDCE                                         r  core/endpoint/tx_fifo/read_meta_reg[0]/C
+                         clock pessimism              0.000     7.192    
+    SLICE_X76Y151        FDCE (Hold_HFF2_SLICEL_C_D)
+                                                      0.108     7.300    core/endpoint/tx_fifo/read_meta_reg[0]
+  -------------------------------------------------------------------
+                         data arrival                          -0.852    
+                         clock arrival                          7.300    
+  -------------------------------------------------------------------
+                         relative delay                        -8.152    
+
+
+
+Id: 7
+set_bus_skew -from [get_cells -hier -filter {NAME =~ core/endpoint/rx_fifo/write_gray_reg*}] -to [get_cells -hier -filter {NAME =~ core/endpoint/rx_fifo/write_meta_reg*}] 20.000
+Requirement: 20.000ns
+Endpoints: 2
+
+From Clock            To Clock              Endpoint Pin                    Reference Pin                   Corner  Actual(ns)  Slack(ns)
+--------------------  --------------------  ------------------------------  ------------------------------  ------  ----------  ---------
+rmii_clk_raw          audio_clk_raw         core/endpoint/rx_fifo/write_meta_reg[0]/D
+                                                                            core/endpoint/rx_fifo/write_meta_reg[1]/D
+                                                                                                            Slow         0.458     19.542
+
+
+Slack (MET) :             19.542ns  (requirement - actual skew)
+  Endpoint Source:        core/endpoint/rx_fifo/write_gray_reg[0]/C
+                            (rising edge-triggered cell FDCE clocked by rmii_clk_raw)
+  Endpoint Destination:   core/endpoint/rx_fifo/write_meta_reg[0]/D
+                            (rising edge-triggered cell FDCE clocked by audio_clk_raw)
+  Reference Source:       core/endpoint/rx_fifo/write_gray_reg[1]/C
+                            (rising edge-triggered cell FDCE clocked by rmii_clk_raw)
+  Reference Destination:  core/endpoint/rx_fifo/write_meta_reg[1]/D
+                            (rising edge-triggered cell FDCE clocked by audio_clk_raw)
+  Path Type:              Bus Skew (Max at Slow Process Corner)
+  Requirement:            20.000ns
+  Endpoint Relative Delay:   -5.701ns
+  Reference Relative Delay:  -8.254ns
+  Relative CRPR:              2.095ns
+  Actual Bus Skew:            0.458ns  (Endpoint Relative Delay - Reference Relative Delay - Relative CRPR)
+
+Endpoint path:
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock rmii_clk_raw rise edge)
+                                                      0.000     0.000 r  
+    AT22                                              0.000     0.000 r  clk625_phy_p (IN)
+                         net (fo=0)                   0.001     0.001    sgmii_clocks/refclk_buffer/I
+    HRIODIFFINBUF_X0Y12  DIFFINBUF (Prop_DIFFINBUF_HRIODIFFINBUF_DIFF_IN_P_O)
+                                                      0.533     0.534 r  sgmii_clocks/refclk_buffer/DIFFINBUF_INST/O
+                         net (fo=1, routed)           0.094     0.628    sgmii_clocks/refclk_buffer/OUT
+    AT22                 IBUFCTRL (Prop_IBUFCTRL_HRIO_I_O)
+                                                      0.043     0.671 r  sgmii_clocks/refclk_buffer/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.865     1.536    sgmii_clocks/refclk625
+    MMCME3_ADV_X1Y0      MMCME3_ADV (Prop_MMCME3_ADV_CLKIN1_CLKOUT0)
+                                                     -4.885    -3.349 r  sgmii_clocks/sgmii_mmcm/CLKOUT0
+                         net (fo=1, routed)           0.437    -2.912    sgmii_clocks/clk125_raw
+    BUFGCE_X1Y13         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.083    -2.829 r  sgmii_clocks/clk125_buffer/O
+                         net (fo=774, routed)         2.150    -0.679    clk125
+    MMCME3_ADV_X1Y1      MMCME3_ADV (Prop_MMCME3_ADV_CLKIN1_CLKOUT0)
+                                                     -2.698    -3.377 r  rmii_mmcm/CLKOUT0
+                         net (fo=1, routed)           0.437    -2.940    rmii_clk_raw
+    BUFGCE_X1Y35         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.083    -2.857 r  rmii_clock_buffer/O
+    X2Y1 (CLOCK_ROOT)    net (fo=1888, routed)        2.032    -0.825    core/endpoint/rx_fifo/write_clk
+    SLICE_X83Y162        FDCE                                         r  core/endpoint/rx_fifo/write_gray_reg[0]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X83Y162        FDCE (Prop_HFF2_SLICEL_C_Q)
+                                                      0.117    -0.708 r  core/endpoint/rx_fifo/write_gray_reg[0]/Q
+                         net (fo=3, routed)           0.649    -0.059    core/endpoint/rx_fifo/write_gray[0]
+    SLICE_X83Y162        FDCE                                         r  core/endpoint/rx_fifo/write_meta_reg[0]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock audio_clk_raw rise edge)
+                                                      0.000     0.000 r  
+    BC16                                              0.000     0.000 r  mclk_in (IN)
+                         net (fo=0)                   0.000     0.000    mclk_input_buffer/I
+    BC16                 INBUF (Prop_INBUF_HPIOB_PAD_O)
+                                                      0.332     0.332 r  mclk_input_buffer/INBUF_INST/O
+                         net (fo=1, routed)           0.050     0.382    mclk_input_buffer/OUT
+    BC16                 IBUFCTRL (Prop_IBUFCTRL_HPIOB_I_O)
+                                                      0.000     0.382 r  mclk_input_buffer/IBUFCTRL_INST/O
+                         net (fo=1, routed)           4.575     4.957    mclk_buffered
+    BUFGCE_X0Y174        BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.075     5.032 r  mclk_global_buffer/O
+                         net (fo=1, routed)           0.923     5.955    mclk_buffered_global
+    MMCME3_ADV_X0Y7      MMCME3_ADV (Prop_MMCME3_ADV_CLKIN1_CLKOUT0)
+                                                     -3.655     2.300 r  audio_mmcm/CLKOUT0
+                         net (fo=1, routed)           0.372     2.672    audio_clk_raw
+    BUFGCE_X0Y177        BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.075     2.747 r  audio_clock_buffer/O
+    X2Y3 (CLOCK_ROOT)    net (fo=10829, routed)       2.832     5.579    core/endpoint/rx_fifo/read_clk
+    SLICE_X83Y162        FDCE                                         r  core/endpoint/rx_fifo/write_meta_reg[0]/C
+                         clock pessimism              0.000     5.579    
+    SLICE_X83Y162        FDCE (Setup_DFF2_SLICEL_C_D)
+                                                      0.063     5.642    core/endpoint/rx_fifo/write_meta_reg[0]
+  -------------------------------------------------------------------
+                         data arrival                          -0.059    
+                         clock arrival                          5.642    
+  -------------------------------------------------------------------
+                         relative delay                        -5.701    
+
+Reference path:
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock rmii_clk_raw rise edge)
+                                                      0.000     0.000 r  
+    AT22                                              0.000     0.000 r  clk625_phy_p (IN)
+                         net (fo=0)                   0.001     0.001    sgmii_clocks/refclk_buffer/I
+    HRIODIFFINBUF_X0Y12  DIFFINBUF (Prop_DIFFINBUF_HRIODIFFINBUF_DIFF_IN_P_O)
+                                                      0.168     0.169 r  sgmii_clocks/refclk_buffer/DIFFINBUF_INST/O
+                         net (fo=1, routed)           0.059     0.228    sgmii_clocks/refclk_buffer/OUT
+    AT22                 IBUFCTRL (Prop_IBUFCTRL_HRIO_I_O)
+                                                      0.032     0.260 r  sgmii_clocks/refclk_buffer/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.778     1.038    sgmii_clocks/refclk625
+    MMCME3_ADV_X1Y0      MMCME3_ADV (Prop_MMCME3_ADV_CLKIN1_CLKOUT0)
+                                                     -4.528    -3.490 r  sgmii_clocks/sgmii_mmcm/CLKOUT0
+                         net (fo=1, routed)           0.372    -3.118    sgmii_clocks/clk125_raw
+    BUFGCE_X1Y13         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.075    -3.043 r  sgmii_clocks/clk125_buffer/O
+                         net (fo=774, routed)         1.950    -1.093    clk125
+    MMCME3_ADV_X1Y1      MMCME3_ADV (Prop_MMCME3_ADV_CLKIN1_CLKOUT0)
+                                                     -2.483    -3.576 r  rmii_mmcm/CLKOUT0
+                         net (fo=1, routed)           0.372    -3.204    rmii_clk_raw
+    BUFGCE_X1Y35         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.075    -3.129 r  rmii_clock_buffer/O
+    X2Y1 (CLOCK_ROOT)    net (fo=1888, routed)        1.830    -1.299    core/endpoint/rx_fifo/write_clk
+    SLICE_X83Y161        FDCE                                         r  core/endpoint/rx_fifo/write_gray_reg[1]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X83Y161        FDCE (Prop_DFF_SLICEL_C_Q)
+                                                      0.104    -1.195 r  core/endpoint/rx_fifo/write_gray_reg[1]/Q
+                         net (fo=5, routed)           0.286    -0.909    core/endpoint/rx_fifo/write_gray[1]
+    SLICE_X83Y162        FDCE                                         r  core/endpoint/rx_fifo/write_meta_reg[1]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock audio_clk_raw rise edge)
+                                                      0.000     0.000 r  
+    BC16                                              0.000     0.000 r  mclk_in (IN)
+                         net (fo=0)                   0.000     0.000    mclk_input_buffer/I
+    BC16                 INBUF (Prop_INBUF_HPIOB_PAD_O)
+                                                      0.603     0.603 r  mclk_input_buffer/INBUF_INST/O
+                         net (fo=1, routed)           0.089     0.692    mclk_input_buffer/OUT
+    BC16                 IBUFCTRL (Prop_IBUFCTRL_HPIOB_I_O)
+                                                      0.000     0.692 r  mclk_input_buffer/IBUFCTRL_INST/O
+                         net (fo=1, routed)           5.524     6.216    mclk_buffered
+    BUFGCE_X0Y174        BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.083     6.299 r  mclk_global_buffer/O
+                         net (fo=1, routed)           1.010     7.309    mclk_buffered_global
+    MMCME3_ADV_X0Y7      MMCME3_ADV (Prop_MMCME3_ADV_CLKIN1_CLKOUT0)
+                                                     -3.763     3.546 r  audio_mmcm/CLKOUT0
+                         net (fo=1, routed)           0.437     3.983    audio_clk_raw
+    BUFGCE_X0Y177        BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.083     4.066 r  audio_clock_buffer/O
+    X2Y3 (CLOCK_ROOT)    net (fo=10829, routed)       3.170     7.236    core/endpoint/rx_fifo/read_clk
+    SLICE_X83Y162        FDCE                                         r  core/endpoint/rx_fifo/write_meta_reg[1]/C
+                         clock pessimism              0.000     7.236    
+    SLICE_X83Y162        FDCE (Hold_CFF2_SLICEL_C_D)
+                                                      0.109     7.345    core/endpoint/rx_fifo/write_meta_reg[1]
+  -------------------------------------------------------------------
+                         data arrival                          -0.909    
+                         clock arrival                          7.345    
+  -------------------------------------------------------------------
+                         relative delay                        -8.254    
+
+
+
+Id: 8
+set_bus_skew -from [get_cells -hier -filter {NAME =~ core/endpoint/rx_fifo/read_gray_reg*}] -to [get_cells -hier -filter {NAME =~ core/endpoint/rx_fifo/read_meta_reg*}] 20.000
+Requirement: 20.000ns
+Endpoints: 2
+
+From Clock            To Clock              Endpoint Pin                    Reference Pin                   Corner  Actual(ns)  Slack(ns)
+--------------------  --------------------  ------------------------------  ------------------------------  ------  ----------  ---------
+audio_clk_raw         rmii_clk_raw          core/endpoint/rx_fifo/read_meta_reg[0]/D
+                                                                            core/endpoint/rx_fifo/read_meta_reg[1]/D
+                                                                                                            Slow         0.368     19.632
+
+
+Slack (MET) :             19.632ns  (requirement - actual skew)
+  Endpoint Source:        core/endpoint/rx_fifo/read_gray_reg[0]/C
+                            (rising edge-triggered cell FDCE clocked by audio_clk_raw)
+  Endpoint Destination:   core/endpoint/rx_fifo/read_meta_reg[0]/D
+                            (rising edge-triggered cell FDCE clocked by rmii_clk_raw)
+  Reference Source:       core/endpoint/rx_fifo/read_gray_reg[1]/C
+                            (rising edge-triggered cell FDCE clocked by audio_clk_raw)
+  Reference Destination:  core/endpoint/rx_fifo/read_meta_reg[1]/D
+                            (rising edge-triggered cell FDCE clocked by rmii_clk_raw)
+  Path Type:              Bus Skew (Max at Slow Process Corner)
+  Requirement:            20.000ns
+  Endpoint Relative Delay:    9.141ns
+  Reference Relative Delay:   6.665ns
+  Relative CRPR:              2.107ns
+  Actual Bus Skew:            0.368ns  (Endpoint Relative Delay - Reference Relative Delay - Relative CRPR)
+
+Endpoint path:
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock audio_clk_raw rise edge)
+                                                      0.000     0.000 r  
+    BC16                                              0.000     0.000 r  mclk_in (IN)
+                         net (fo=0)                   0.000     0.000    mclk_input_buffer/I
+    BC16                 INBUF (Prop_INBUF_HPIOB_PAD_O)
+                                                      0.603     0.603 r  mclk_input_buffer/INBUF_INST/O
+                         net (fo=1, routed)           0.089     0.692    mclk_input_buffer/OUT
+    BC16                 IBUFCTRL (Prop_IBUFCTRL_HPIOB_I_O)
+                                                      0.000     0.692 r  mclk_input_buffer/IBUFCTRL_INST/O
+                         net (fo=1, routed)           5.524     6.216    mclk_buffered
+    BUFGCE_X0Y174        BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.083     6.299 r  mclk_global_buffer/O
+                         net (fo=1, routed)           1.010     7.309    mclk_buffered_global
+    MMCME3_ADV_X0Y7      MMCME3_ADV (Prop_MMCME3_ADV_CLKIN1_CLKOUT0)
+                                                     -3.763     3.546 r  audio_mmcm/CLKOUT0
+                         net (fo=1, routed)           0.437     3.983    audio_clk_raw
+    BUFGCE_X0Y177        BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.083     4.066 r  audio_clock_buffer/O
+    X2Y3 (CLOCK_ROOT)    net (fo=10829, routed)       3.170     7.236    core/endpoint/rx_fifo/read_clk
+    SLICE_X83Y162        FDCE                                         r  core/endpoint/rx_fifo/read_gray_reg[0]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X83Y162        FDCE (Prop_DFF_SLICEL_C_Q)
+                                                      0.114     7.350 r  core/endpoint/rx_fifo/read_gray_reg[0]/Q
+                         net (fo=2, routed)           0.555     7.905    core/endpoint/rx_fifo/read_gray[0]
+    SLICE_X83Y161        FDCE                                         r  core/endpoint/rx_fifo/read_meta_reg[0]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock rmii_clk_raw rise edge)
+                                                      0.000     0.000 r  
+    AT22                                              0.000     0.000 r  clk625_phy_p (IN)
+                         net (fo=0)                   0.001     0.001    sgmii_clocks/refclk_buffer/I
+    HRIODIFFINBUF_X0Y12  DIFFINBUF (Prop_DIFFINBUF_HRIODIFFINBUF_DIFF_IN_P_O)
+                                                      0.168     0.169 r  sgmii_clocks/refclk_buffer/DIFFINBUF_INST/O
+                         net (fo=1, routed)           0.059     0.228    sgmii_clocks/refclk_buffer/OUT
+    AT22                 IBUFCTRL (Prop_IBUFCTRL_HRIO_I_O)
+                                                      0.032     0.260 r  sgmii_clocks/refclk_buffer/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.778     1.038    sgmii_clocks/refclk625
+    MMCME3_ADV_X1Y0      MMCME3_ADV (Prop_MMCME3_ADV_CLKIN1_CLKOUT0)
+                                                     -4.528    -3.490 r  sgmii_clocks/sgmii_mmcm/CLKOUT0
+                         net (fo=1, routed)           0.372    -3.118    sgmii_clocks/clk125_raw
+    BUFGCE_X1Y13         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.075    -3.043 r  sgmii_clocks/clk125_buffer/O
+                         net (fo=774, routed)         1.950    -1.093    clk125
+    MMCME3_ADV_X1Y1      MMCME3_ADV (Prop_MMCME3_ADV_CLKIN1_CLKOUT0)
+                                                     -2.483    -3.576 r  rmii_mmcm/CLKOUT0
+                         net (fo=1, routed)           0.372    -3.204    rmii_clk_raw
+    BUFGCE_X1Y35         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.075    -3.129 r  rmii_clock_buffer/O
+    X2Y1 (CLOCK_ROOT)    net (fo=1888, routed)        1.830    -1.299    core/endpoint/rx_fifo/write_clk
+    SLICE_X83Y161        FDCE                                         r  core/endpoint/rx_fifo/read_meta_reg[0]/C
+                         clock pessimism              0.000    -1.299    
+    SLICE_X83Y161        FDCE (Setup_DFF2_SLICEL_C_D)
+                                                      0.063    -1.236    core/endpoint/rx_fifo/read_meta_reg[0]
+  -------------------------------------------------------------------
+                         data arrival                           7.905    
+                         clock arrival                         -1.236    
+  -------------------------------------------------------------------
+                         relative delay                         9.141    
+
+Reference path:
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock audio_clk_raw rise edge)
+                                                      0.000     0.000 r  
+    BC16                                              0.000     0.000 r  mclk_in (IN)
+                         net (fo=0)                   0.000     0.000    mclk_input_buffer/I
+    BC16                 INBUF (Prop_INBUF_HPIOB_PAD_O)
+                                                      0.332     0.332 r  mclk_input_buffer/INBUF_INST/O
+                         net (fo=1, routed)           0.050     0.382    mclk_input_buffer/OUT
+    BC16                 IBUFCTRL (Prop_IBUFCTRL_HPIOB_I_O)
+                                                      0.000     0.382 r  mclk_input_buffer/IBUFCTRL_INST/O
+                         net (fo=1, routed)           4.575     4.957    mclk_buffered
+    BUFGCE_X0Y174        BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.075     5.032 r  mclk_global_buffer/O
+                         net (fo=1, routed)           0.923     5.955    mclk_buffered_global
+    MMCME3_ADV_X0Y7      MMCME3_ADV (Prop_MMCME3_ADV_CLKIN1_CLKOUT0)
+                                                     -3.655     2.300 r  audio_mmcm/CLKOUT0
+                         net (fo=1, routed)           0.372     2.672    audio_clk_raw
+    BUFGCE_X0Y177        BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.075     2.747 r  audio_clock_buffer/O
+    X2Y3 (CLOCK_ROOT)    net (fo=10829, routed)       2.831     5.578    core/endpoint/rx_fifo/read_clk
+    SLICE_X83Y160        FDCE                                         r  core/endpoint/rx_fifo/read_gray_reg[1]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X83Y160        FDCE (Prop_DFF_SLICEL_C_Q)
+                                                      0.104     5.682 r  core/endpoint/rx_fifo/read_gray_reg[1]/Q
+                         net (fo=4, routed)           0.310     5.992    core/endpoint/rx_fifo/read_gray[1]
+    SLICE_X83Y161        FDCE                                         r  core/endpoint/rx_fifo/read_meta_reg[1]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock rmii_clk_raw rise edge)
+                                                      0.000     0.000 r  
+    AT22                                              0.000     0.000 r  clk625_phy_p (IN)
+                         net (fo=0)                   0.001     0.001    sgmii_clocks/refclk_buffer/I
+    HRIODIFFINBUF_X0Y12  DIFFINBUF (Prop_DIFFINBUF_HRIODIFFINBUF_DIFF_IN_P_O)
+                                                      0.533     0.534 r  sgmii_clocks/refclk_buffer/DIFFINBUF_INST/O
+                         net (fo=1, routed)           0.094     0.628    sgmii_clocks/refclk_buffer/OUT
+    AT22                 IBUFCTRL (Prop_IBUFCTRL_HRIO_I_O)
+                                                      0.043     0.671 r  sgmii_clocks/refclk_buffer/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.865     1.536    sgmii_clocks/refclk625
+    MMCME3_ADV_X1Y0      MMCME3_ADV (Prop_MMCME3_ADV_CLKIN1_CLKOUT0)
+                                                     -4.885    -3.349 r  sgmii_clocks/sgmii_mmcm/CLKOUT0
+                         net (fo=1, routed)           0.437    -2.912    sgmii_clocks/clk125_raw
+    BUFGCE_X1Y13         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.083    -2.829 r  sgmii_clocks/clk125_buffer/O
+                         net (fo=774, routed)         2.150    -0.679    clk125
+    MMCME3_ADV_X1Y1      MMCME3_ADV (Prop_MMCME3_ADV_CLKIN1_CLKOUT0)
+                                                     -2.698    -3.377 r  rmii_mmcm/CLKOUT0
+                         net (fo=1, routed)           0.437    -2.940    rmii_clk_raw
+    BUFGCE_X1Y35         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.083    -2.857 r  rmii_clock_buffer/O
+    X2Y1 (CLOCK_ROOT)    net (fo=1888, routed)        2.075    -0.782    core/endpoint/rx_fifo/write_clk
+    SLICE_X83Y161        FDCE                                         r  core/endpoint/rx_fifo/read_meta_reg[1]/C
+                         clock pessimism              0.000    -0.782    
+    SLICE_X83Y161        FDCE (Hold_CFF2_SLICEL_C_D)
+                                                      0.109    -0.673    core/endpoint/rx_fifo/read_meta_reg[1]
+  -------------------------------------------------------------------
+                         data arrival                           5.992    
+                         clock arrival                         -0.673    
+  -------------------------------------------------------------------
+                         relative delay                         6.665    
+
+
+
+Id: 9
+set_bus_skew -from [get_cells -hier -filter {NAME =~ core/endpoint/window_gray_reg*}] -to [get_cells -hier -filter {NAME =~ core/endpoint/window_meta_reg*}] 20.000
+Requirement: 20.000ns
+Endpoints: 10
+
+From Clock            To Clock              Endpoint Pin                    Reference Pin                   Corner  Actual(ns)  Slack(ns)
+--------------------  --------------------  ------------------------------  ------------------------------  ------  ----------  ---------
+audio_clk_raw         rmii_clk_raw          core/endpoint/window_meta_reg[7]/D
+                                                                            core/endpoint/window_meta_reg[0]/D
+                                                                                                            Slow         0.599     19.401
+
+
+Slack (MET) :             19.401ns  (requirement - actual skew)
+  Endpoint Source:        core/endpoint/window_gray_reg[7]/C
+                            (rising edge-triggered cell FDRE clocked by audio_clk_raw)
+  Endpoint Destination:   core/endpoint/window_meta_reg[7]/D
+                            (rising edge-triggered cell FDRE clocked by rmii_clk_raw)
+  Reference Source:       core/endpoint/window_gray_reg[0]/C
+                            (rising edge-triggered cell FDRE clocked by audio_clk_raw)
+  Reference Destination:  core/endpoint/window_meta_reg[0]/D
+                            (rising edge-triggered cell FDRE clocked by rmii_clk_raw)
+  Path Type:              Bus Skew (Max at Slow Process Corner)
+  Requirement:            20.000ns
+  Endpoint Relative Delay:    9.249ns
+  Reference Relative Delay:   6.616ns
+  Relative CRPR:              2.034ns
+  Actual Bus Skew:            0.599ns  (Endpoint Relative Delay - Reference Relative Delay - Relative CRPR)
+
+Endpoint path:
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock audio_clk_raw rise edge)
+                                                      0.000     0.000 r  
+    BC16                                              0.000     0.000 r  mclk_in (IN)
+                         net (fo=0)                   0.000     0.000    mclk_input_buffer/I
+    BC16                 INBUF (Prop_INBUF_HPIOB_PAD_O)
+                                                      0.603     0.603 r  mclk_input_buffer/INBUF_INST/O
+                         net (fo=1, routed)           0.089     0.692    mclk_input_buffer/OUT
+    BC16                 IBUFCTRL (Prop_IBUFCTRL_HPIOB_I_O)
+                                                      0.000     0.692 r  mclk_input_buffer/IBUFCTRL_INST/O
+                         net (fo=1, routed)           5.524     6.216    mclk_buffered
+    BUFGCE_X0Y174        BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.083     6.299 r  mclk_global_buffer/O
+                         net (fo=1, routed)           1.010     7.309    mclk_buffered_global
+    MMCME3_ADV_X0Y7      MMCME3_ADV (Prop_MMCME3_ADV_CLKIN1_CLKOUT0)
+                                                     -3.763     3.546 r  audio_mmcm/CLKOUT0
+                         net (fo=1, routed)           0.437     3.983    audio_clk_raw
+    BUFGCE_X0Y177        BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.083     4.066 r  audio_clock_buffer/O
+    X2Y3 (CLOCK_ROOT)    net (fo=10829, routed)       3.167     7.233    core/endpoint/audio_clk
+    SLICE_X83Y164        FDRE                                         r  core/endpoint/window_gray_reg[7]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X83Y164        FDRE (Prop_HFF_SLICEL_C_Q)
+                                                      0.114     7.347 r  core/endpoint/window_gray_reg[7]/Q
+                         net (fo=1, routed)           0.655     8.002    core/endpoint/window_gray_reg_n_0_[7]
+    SLICE_X83Y164        FDRE                                         r  core/endpoint/window_meta_reg[7]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock rmii_clk_raw rise edge)
+                                                      0.000     0.000 r  
+    AT22                                              0.000     0.000 r  clk625_phy_p (IN)
+                         net (fo=0)                   0.001     0.001    sgmii_clocks/refclk_buffer/I
+    HRIODIFFINBUF_X0Y12  DIFFINBUF (Prop_DIFFINBUF_HRIODIFFINBUF_DIFF_IN_P_O)
+                                                      0.168     0.169 r  sgmii_clocks/refclk_buffer/DIFFINBUF_INST/O
+                         net (fo=1, routed)           0.059     0.228    sgmii_clocks/refclk_buffer/OUT
+    AT22                 IBUFCTRL (Prop_IBUFCTRL_HRIO_I_O)
+                                                      0.032     0.260 r  sgmii_clocks/refclk_buffer/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.778     1.038    sgmii_clocks/refclk625
+    MMCME3_ADV_X1Y0      MMCME3_ADV (Prop_MMCME3_ADV_CLKIN1_CLKOUT0)
+                                                     -4.528    -3.490 r  sgmii_clocks/sgmii_mmcm/CLKOUT0
+                         net (fo=1, routed)           0.372    -3.118    sgmii_clocks/clk125_raw
+    BUFGCE_X1Y13         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.075    -3.043 r  sgmii_clocks/clk125_buffer/O
+                         net (fo=774, routed)         1.950    -1.093    clk125
+    MMCME3_ADV_X1Y1      MMCME3_ADV (Prop_MMCME3_ADV_CLKIN1_CLKOUT0)
+                                                     -2.483    -3.576 r  rmii_mmcm/CLKOUT0
+                         net (fo=1, routed)           0.372    -3.204    rmii_clk_raw
+    BUFGCE_X1Y35         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.075    -3.129 r  rmii_clock_buffer/O
+    X2Y1 (CLOCK_ROOT)    net (fo=1888, routed)        1.820    -1.309    core/endpoint/rmii_clk
+    SLICE_X83Y164        FDRE                                         r  core/endpoint/window_meta_reg[7]/C
+                         clock pessimism              0.000    -1.309    
+    SLICE_X83Y164        FDRE (Setup_CFF2_SLICEL_C_D)
+                                                      0.062    -1.247    core/endpoint/window_meta_reg[7]
+  -------------------------------------------------------------------
+                         data arrival                           8.002    
+                         clock arrival                         -1.247    
+  -------------------------------------------------------------------
+                         relative delay                         9.249    
+
+Reference path:
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock audio_clk_raw rise edge)
+                                                      0.000     0.000 r  
+    BC16                                              0.000     0.000 r  mclk_in (IN)
+                         net (fo=0)                   0.000     0.000    mclk_input_buffer/I
+    BC16                 INBUF (Prop_INBUF_HPIOB_PAD_O)
+                                                      0.332     0.332 r  mclk_input_buffer/INBUF_INST/O
+                         net (fo=1, routed)           0.050     0.382    mclk_input_buffer/OUT
+    BC16                 IBUFCTRL (Prop_IBUFCTRL_HPIOB_I_O)
+                                                      0.000     0.382 r  mclk_input_buffer/IBUFCTRL_INST/O
+                         net (fo=1, routed)           4.575     4.957    mclk_buffered
+    BUFGCE_X0Y174        BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.075     5.032 r  mclk_global_buffer/O
+                         net (fo=1, routed)           0.923     5.955    mclk_buffered_global
+    MMCME3_ADV_X0Y7      MMCME3_ADV (Prop_MMCME3_ADV_CLKIN1_CLKOUT0)
+                                                     -3.655     2.300 r  audio_mmcm/CLKOUT0
+                         net (fo=1, routed)           0.372     2.672    audio_clk_raw
+    BUFGCE_X0Y177        BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.075     2.747 r  audio_clock_buffer/O
+    X2Y3 (CLOCK_ROOT)    net (fo=10829, routed)       2.840     5.587    core/endpoint/audio_clk
+    SLICE_X83Y168        FDRE                                         r  core/endpoint/window_gray_reg[0]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X83Y168        FDRE (Prop_GFF2_SLICEL_C_Q)
+                                                      0.106     5.693 r  core/endpoint/window_gray_reg[0]/Q
+                         net (fo=1, routed)           0.254     5.947    core/endpoint/window_gray_reg_n_0_[0]
+    SLICE_X83Y167        FDRE                                         r  core/endpoint/window_meta_reg[0]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock rmii_clk_raw rise edge)
+                                                      0.000     0.000 r  
+    AT22                                              0.000     0.000 r  clk625_phy_p (IN)
+                         net (fo=0)                   0.001     0.001    sgmii_clocks/refclk_buffer/I
+    HRIODIFFINBUF_X0Y12  DIFFINBUF (Prop_DIFFINBUF_HRIODIFFINBUF_DIFF_IN_P_O)
+                                                      0.533     0.534 r  sgmii_clocks/refclk_buffer/DIFFINBUF_INST/O
+                         net (fo=1, routed)           0.094     0.628    sgmii_clocks/refclk_buffer/OUT
+    AT22                 IBUFCTRL (Prop_IBUFCTRL_HRIO_I_O)
+                                                      0.043     0.671 r  sgmii_clocks/refclk_buffer/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.865     1.536    sgmii_clocks/refclk625
+    MMCME3_ADV_X1Y0      MMCME3_ADV (Prop_MMCME3_ADV_CLKIN1_CLKOUT0)
+                                                     -4.885    -3.349 r  sgmii_clocks/sgmii_mmcm/CLKOUT0
+                         net (fo=1, routed)           0.437    -2.912    sgmii_clocks/clk125_raw
+    BUFGCE_X1Y13         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.083    -2.829 r  sgmii_clocks/clk125_buffer/O
+                         net (fo=774, routed)         2.150    -0.679    clk125
+    MMCME3_ADV_X1Y1      MMCME3_ADV (Prop_MMCME3_ADV_CLKIN1_CLKOUT0)
+                                                     -2.698    -3.377 r  rmii_mmcm/CLKOUT0
+                         net (fo=1, routed)           0.437    -2.940    rmii_clk_raw
+    BUFGCE_X1Y35         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.083    -2.857 r  rmii_clock_buffer/O
+    X2Y1 (CLOCK_ROOT)    net (fo=1888, routed)        2.079    -0.778    core/endpoint/rmii_clk
+    SLICE_X83Y167        FDRE                                         r  core/endpoint/window_meta_reg[0]/C
+                         clock pessimism              0.000    -0.778    
+    SLICE_X83Y167        FDRE (Hold_DFF2_SLICEL_C_D)
+                                                      0.109    -0.669    core/endpoint/window_meta_reg[0]
+  -------------------------------------------------------------------
+                         data arrival                           5.947    
+                         clock arrival                         -0.669    
+  -------------------------------------------------------------------
+                         relative delay                         6.616    
+
+
+

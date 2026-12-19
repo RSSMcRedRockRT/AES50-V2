@@ -1,0 +1,31 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+--------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version      : Vivado v.2025.2 (lin64) Build 6299465 Fri Nov 14 12:34:56 MST 2025
+| Date              : Fri Dec 18 03:55:23 2026
+| Host              : archlinux running 64-bit Arch Linux
+| Command           : report_exceptions -coverage -file /home/RSS/Projects/AES50/build/artifacts/ultrazed-aes50/exceptions.rpt
+| Design            : ultrazed_aes50_top
+| Device            : xczu7ev-fbvb900
+| Speed File        : -1  PRODUCTION 1.30 05-15-2022
+| Design State      : Routed
+| Temperature Grade : E
+--------------------------------------------------------------------------------------------------------------------------------------------------
+
+Exceptions Report
+
+Position  Type                     Setup       Hold   From      Through  To        Endpoints  From (%)  Through (%)  To (%)
+--------  -----------------------  ----------  -----  --------  -------  --------  ---------  --------  -----------  ------
+11        Max Delay Datapath Only  max_dpo=20  -      1 clocks           1 clocks  305        100.00                 100.00
+12        Max Delay Datapath Only  max_dpo=20  -      1 clocks           1 clocks  306        100.00                 100.00
+14        Max Delay Datapath Only  max_dpo=40  -      1 ports            17 cells  2          100.00                 3.92
+15        Max Delay Datapath Only  max_dpo=40  -      1 clocks           1 ports   1          100.00                 100.00
+16        False Path               false       false  1 ports            1 pins    1          100.00                 100.00
+17        False Path               false       false                     1 ports   1                                 100.00
+18        False Path               false       false                     35 pins   35                                97.14
+19        Max Delay Datapath Only  max_dpo=20  -      2 cells            2 cells   2          100.00                 33.33
+21        Max Delay Datapath Only  max_dpo=20  -      2 cells            2 cells   2          100.00                 33.33
+23        Max Delay Datapath Only  max_dpo=20  -      2 cells            2 cells   2          100.00                 33.33
+25        Max Delay Datapath Only  max_dpo=20  -      2 cells            2 cells   2          100.00                 33.33
+27        Max Delay Datapath Only  max_dpo=20  -      10 cells           10 cells  10         100.00                 33.33
+
+Warning: the percentages reported indicate the number of pins covered by the exception relative to the number of pins specified implicitly or explicitly.

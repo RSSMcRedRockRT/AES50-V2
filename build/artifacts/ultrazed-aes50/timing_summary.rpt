@@ -1,0 +1,2927 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version      : Vivado v.2025.2 (lin64) Build 6299465 Fri Nov 14 12:34:56 MST 2025
+| Date              : Fri Dec 18 03:55:21 2026
+| Host              : archlinux running 64-bit Arch Linux
+| Command           : report_timing_summary -delay_type min_max -report_unconstrained -file /home/RSS/Projects/AES50/build/artifacts/ultrazed-aes50/timing_summary.rpt
+| Design            : ultrazed_aes50_top
+| Device            : xczu7ev-fbvb900
+| Speed File        : -1  PRODUCTION 1.30 05-15-2022
+| Design State      : Routed
+| Temperature Grade : E
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Summary Report
+
+------------------------------------------------------------------------------------------------
+| Timer Settings
+| --------------
+------------------------------------------------------------------------------------------------
+
+  Enable Multi Corner Analysis               :  Yes
+  Enable Pessimism Removal                   :  Yes
+  Pessimism Removal Resolution               :  Nearest Common Node
+  Enable Input Delay Default Clock           :  No
+  Enable Preset / Clear Arcs                 :  No
+  Disable Flight Delays                      :  No
+  Ignore I/O Paths                           :  No
+  Timing Early Launch at Borrowing Latches   :  No
+  Borrow Time for Max Delay Exceptions       :  Yes
+  Merge Timing Exceptions                    :  Yes
+  Inter-SLR Compensation                     :  Conservative
+
+  Corner  Analyze    Analyze    
+  Name    Max Paths  Min Paths  
+  ------  ---------  ---------  
+  Slow    Yes        Yes        
+  Fast    Yes        Yes        
+
+
+------------------------------------------------------------------------------------------------
+| Report Methodology
+| ------------------
+------------------------------------------------------------------------------------------------
+
+Rule     Severity  Description                                           Violations  
+-------  --------  ----------------------------------------------------  ----------  
+CLKC-26  Advisory  MMCME4 with BUF_IN drives sequential IO with CLKOUT0  1           
+CLKC-56  Advisory  MMCME4 with global clock driver has no LOC            1           
+
+Note: This report is based on the most recent report_methodology run and may not be up-to-date. Run report_methodology on the current design for the latest report.
+
+
+
+check_timing report
+
+Table of Contents
+-----------------
+1. checking no_clock (0)
+2. checking constant_clock (0)
+3. checking pulse_width_clock (0)
+4. checking unconstrained_internal_endpoints (0)
+5. checking no_input_delay (1)
+6. checking no_output_delay (3)
+7. checking multiple_clock (0)
+8. checking generated_clocks (0)
+9. checking loops (0)
+10. checking partial_input_delay (1)
+11. checking partial_output_delay (0)
+12. checking latch_loops (0)
+
+1. checking no_clock (0)
+------------------------
+ There are 0 register/latch pins with no clock.
+
+
+2. checking constant_clock (0)
+------------------------------
+ There are 0 register/latch pins with constant_clock.
+
+
+3. checking pulse_width_clock (0)
+---------------------------------
+ There are 0 register/latch pins which need pulse_width check
+
+
+4. checking unconstrained_internal_endpoints (0)
+------------------------------------------------
+ There are 0 pins that are not constrained for maximum delay.
+
+ There are 0 pins that are not constrained for maximum delay due to constant clock.
+
+
+5. checking no_input_delay (1)
+------------------------------
+ There are 0 input ports with no input delay specified.
+
+ There is 1 input port with no input delay but user has a false path constraint. (MEDIUM)
+
+
+6. checking no_output_delay (3)
+-------------------------------
+ There are 0 ports with no output delay specified.
+
+ There is 1 port with no output delay but user has a false path constraint (MEDIUM)
+
+ There are 2 ports with no output delay but with a timing clock defined on it or propagating through it (LOW)
+
+
+7. checking multiple_clock (0)
+------------------------------
+ There are 0 register/latch pins with multiple clocks.
+
+
+8. checking generated_clocks (0)
+--------------------------------
+ There are 0 generated clocks that are not connected to a clock source.
+
+
+9. checking loops (0)
+---------------------
+ There are 0 combinational loops in the design.
+
+
+10. checking partial_input_delay (1)
+------------------------------------
+ There is 1 input port with partial input delay specified. (HIGH)
+
+
+11. checking partial_output_delay (0)
+-------------------------------------
+ There are 0 ports with partial output delay specified.
+
+
+12. checking latch_loops (0)
+----------------------------
+ There are 0 combinational latch loops in the design through latch input
+
+
+
+------------------------------------------------------------------------------------------------
+| Design Timing Summary
+| ---------------------
+------------------------------------------------------------------------------------------------
+
+    WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints     WPWS(ns)     TPWS(ns)  TPWS Failing Endpoints  TPWS Total Endpoints  
+    -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------     --------     --------  ----------------------  --------------------  
+      4.048        0.000                      0                 8838        0.015        0.000                      0                 8818        9.427        0.000                       0                  3094  
+
+
+All user specified timing constraints are met.
+
+
+------------------------------------------------------------------------------------------------
+| Clock Summary
+| -------------
+------------------------------------------------------------------------------------------------
+
+Clock          Waveform(ns)           Period(ns)      Frequency(MHz)
+-----          ------------           ----------      --------------
+mck            {0.000 40.690}         81.380          12.288          
+  audio_raw    {0.000 10.172}         20.345          49.152          
+    codec_bit  {0.000 162.760}        325.520         3.072           
+  feedback     {0.000 40.690}         81.380          12.288          
+rmii_ref       {0.000 10.000}         20.000          50.000          
+  mdc_out      {0.000 1000.000}       2000.000        0.500           
+
+
+------------------------------------------------------------------------------------------------
+| Intra Clock Table
+| -----------------
+------------------------------------------------------------------------------------------------
+
+Clock              WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints     WPWS(ns)     TPWS(ns)  TPWS Failing Endpoints  TPWS Total Endpoints  
+-----              -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------     --------     --------  ----------------------  --------------------  
+mck                                                                                                                                                             18.620        0.000                       0                     2  
+  audio_raw         15.024        0.000                      0                 3560        0.015        0.000                      0                 3560        9.599        0.000                       0                  1226  
+    codec_bit      141.103        0.000                      0                  106        0.035        0.000                      0                  106      162.485        0.000                       0                   105  
+  feedback                                                                                                                                                      18.620        0.000                       0                     3  
+rmii_ref             4.048        0.000                      0                 5098        0.018        0.000                      0                 5098        9.427        0.000                       0                  1758  
+
+
+------------------------------------------------------------------------------------------------
+| Inter Clock Table
+| -----------------
+------------------------------------------------------------------------------------------------
+
+From Clock        To Clock              WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints  
+----------        --------              -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------  
+codec_bit         audio_raw              14.676        0.000                      0                 1214        0.833        0.000                      0                 1214  
+rmii_ref          audio_raw              18.747        0.000                      0                  303                                                                        
+audio_raw         codec_bit              16.284        0.000                      0                  103        0.032        0.000                      0                  103  
+input port clock  rmii_ref               37.973        0.000                      0                    2                                                                        
+audio_raw         rmii_ref               18.505        0.000                      0                  303                                                                        
+
+
+------------------------------------------------------------------------------------------------
+| Other Path Groups Table
+| -----------------------
+------------------------------------------------------------------------------------------------
+
+Path Group    From Clock    To Clock          WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints  
+----------    ----------    --------          -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------  
+**default**   rmii_ref                         32.487        0.000                      0                    1                                                                        
+
+
+------------------------------------------------------------------------------------------------
+| User Ignored Path Table
+| -----------------------
+------------------------------------------------------------------------------------------------
+
+Path Group    From Clock    To Clock    
+----------    ----------    --------    
+(none)                                    
+(none)        audio_raw                   
+(none)        rmii_ref                    
+(none)                      audio_raw     
+(none)        audio_raw     audio_raw     
+(none)        rmii_ref      audio_raw     
+(none)                      rmii_ref      
+(none)        audio_raw     rmii_ref      
+(none)        rmii_ref      rmii_ref      
+
+
+------------------------------------------------------------------------------------------------
+| Unconstrained Path Table
+| ------------------------
+------------------------------------------------------------------------------------------------
+
+Path Group    From Clock    To Clock    
+----------    ----------    --------    
+(none)        codec_bit                   
+(none)        rmii_ref                    
+(none)                      rmii_ref      
+
+
+------------------------------------------------------------------------------------------------
+| Timing Details
+| --------------
+------------------------------------------------------------------------------------------------
+
+
+---------------------------------------------------------------------------------------------------
+From Clock:  mck
+  To Clock:  mck
+
+Setup :           NA  Failing Endpoints,  Worst Slack           NA  ,  Total Violation           NA
+Hold  :           NA  Failing Endpoints,  Worst Slack           NA  ,  Total Violation           NA
+PW    :            0  Failing Endpoints,  Worst Slack       18.620ns,  Total Violation        0.000ns
+---------------------------------------------------------------------------------------------------
+
+
+Pulse Width Checks
+--------------------------------------------------------------------------------------
+Clock Name:         mck
+Waveform(ns):       { 0.000 40.690 }
+Period(ns):         81.380
+Sources:            { mclk_in }
+
+Check Type        Corner  Lib Pin            Reference Pin  Required(ns)  Actual(ns)  Slack(ns)  Location          Pin
+Min Period        n/a     BUFGCE/I           n/a            1.499         81.380      79.881     BUFGCE_HDIO_X1Y3  mclk_input_buffer/I
+Max Period        n/a     MMCME4_ADV/CLKIN1  n/a            100.000       81.380      18.620     MMCM_X0Y5         audio_mmcm/CLKIN1
+Low Pulse Width   Slow    MMCME4_ADV/CLKIN1  n/a            20.345        40.690      20.345     MMCM_X0Y5         audio_mmcm/CLKIN1
+High Pulse Width  Slow    MMCME4_ADV/CLKIN1  n/a            20.345        40.690      20.345     MMCM_X0Y5         audio_mmcm/CLKIN1
+
+
+
+---------------------------------------------------------------------------------------------------
+From Clock:  audio_raw
+  To Clock:  audio_raw
+
+Setup :            0  Failing Endpoints,  Worst Slack       15.024ns,  Total Violation        0.000ns
+Hold  :            0  Failing Endpoints,  Worst Slack        0.015ns,  Total Violation        0.000ns
+PW    :            0  Failing Endpoints,  Worst Slack        9.599ns,  Total Violation        0.000ns
+---------------------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             15.024ns  (required time - arrival time)
+  Source:                 core/audio_reset_pipe_reg[2]/C
+                            (rising edge-triggered cell FDPE clocked by audio_raw  {rise@0.000ns fall@10.172ns period=20.345ns})
+  Destination:            core/endpoint/tx_fifo/storage_reg_0_1_252_265/RAMA/WE
+                            (rising edge-triggered cell RAMD32 clocked by audio_raw  {rise@0.000ns fall@10.172ns period=20.345ns})
+  Path Group:             audio_raw
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            20.345ns  (audio_raw rise@20.345ns - audio_raw rise@0.000ns)
+  Data Path Delay:        4.647ns  (logic 0.706ns (15.191%)  route 3.941ns (84.809%))
+  Logic Levels:           5  (LUT3=2 LUT4=1 LUT5=1 LUT6=1)
+  Clock Path Skew:        -0.318ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    1.669ns = ( 22.014 - 20.345 ) 
+    Source Clock Delay      (SCD):    2.120ns
+    Clock Pessimism Removal (CPR):    0.133ns
+  Clock Uncertainty:      0.163ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.319ns
+    Phase Error              (PE):    0.000ns
+  Clock Net Delay (Source):      2.018ns (routing 0.888ns, distribution 1.130ns)
+  Clock Net Delay (Destination): 1.617ns (routing 0.809ns, distribution 0.808ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock audio_raw rise edge)
+                                                      0.000     0.000 r  
+    E17                                               0.000     0.000 r  mclk_in (IN)
+                         net (fo=0)                   0.000     0.000    mclk_in_IBUF_inst/I
+    E17                  INBUF (Prop_INBUF_HDIOB_M_PAD_O)
+                                                      1.296     1.296 r  mclk_in_IBUF_inst/INBUF_INST/O
+                         net (fo=1, routed)           0.000     1.296    mclk_in_IBUF_inst/OUT
+    E17                  IBUFCTRL (Prop_IBUFCTRL_HDIOB_M_I_O)
+                                                      0.000     1.296 r  mclk_in_IBUF_inst/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.211     1.507    mclk_in_IBUF
+    BUFGCE_HDIO_X1Y3     BUFGCE (Prop_BUFCE_BUFGCE_HDIO_I_O)
+                                                      0.028     1.535 r  mclk_input_buffer/O
+                         net (fo=1, routed)           0.566     2.101    mclk_buffered
+    MMCM_X0Y5            MMCME4_ADV (Prop_MMCM_CLKIN1_CLKOUT0)
+                                                     -2.284    -0.183 r  audio_mmcm/CLKOUT0
+                         net (fo=1, routed)           0.257     0.074    audio_raw
+    BUFGCE_X0Y125        BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.028     0.102 r  audio_clock_buffer/O
+    X0Y4 (CLOCK_ROOT)    net (fo=1224, routed)        2.018     2.120    core/audio_clk
+    SLICE_X15Y311        FDPE                                         r  core/audio_reset_pipe_reg[2]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X15Y311        FDPE (Prop_BFF2_SLICEM_C_Q)
+                                                      0.097     2.217 f  core/audio_reset_pipe_reg[2]/Q
+                         net (fo=101, routed)         1.038     3.255    core/endpoint/reset
+    SLICE_X7Y330         LUT4 (Prop_A6LUT_SLICEM_I3_O)
+                                                      0.179     3.434 f  core/endpoint/sample_ce_INST_0_i_2/O
+                         net (fo=1, routed)           0.106     3.540    core/endpoint/sample_ce_INST_0_i_2_n_0
+    SLICE_X7Y330         LUT5 (Prop_G6LUT_SLICEM_I4_O)
+                                                      0.100     3.640 r  core/endpoint/sample_ce_INST_0/O
+                         net (fo=35, routed)          0.503     4.143    core/endpoint/sample_ce
+    SLICE_X8Y319         LUT3 (Prop_F6LUT_SLICEL_I0_O)
+                                                      0.114     4.257 r  core/endpoint/playback_i_2/O
+                         net (fo=212, routed)         1.103     5.360    core/endpoint/collect/sample_ce
+    SLICE_X12Y299        LUT3 (Prop_A6LUT_SLICEL_I1_O)
+                                                      0.178     5.538 r  core/endpoint/collect/valid_INST_0/O
+                         net (fo=2, routed)           0.234     5.771    core/endpoint/tx_fifo/write_valid
+    SLICE_X14Y302        LUT6 (Prop_G6LUT_SLICEL_I0_O)
+                                                      0.038     5.809 r  core/endpoint/tx_fifo/storage_reg_0_1_280_288_i_1/O
+                         net (fo=336, routed)         0.958     6.767    core/endpoint/tx_fifo/storage_reg_0_1_252_265/WE
+    SLICE_X11Y298        RAMD32                                       r  core/endpoint/tx_fifo/storage_reg_0_1_252_265/RAMA/WE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock audio_raw rise edge)
+                                                     20.345    20.345 r  
+    E17                                               0.000    20.345 r  mclk_in (IN)
+                         net (fo=0)                   0.000    20.345    mclk_in_IBUF_inst/I
+    E17                  INBUF (Prop_INBUF_HDIOB_M_PAD_O)
+                                                      0.843    21.188 r  mclk_in_IBUF_inst/INBUF_INST/O
+                         net (fo=1, routed)           0.000    21.188    mclk_in_IBUF_inst/OUT
+    E17                  IBUFCTRL (Prop_IBUFCTRL_HDIOB_M_I_O)
+                                                      0.000    21.188 r  mclk_in_IBUF_inst/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.175    21.363    mclk_in_IBUF
+    BUFGCE_HDIO_X1Y3     BUFGCE (Prop_BUFCE_BUFGCE_HDIO_I_O)
+                                                      0.024    21.387 r  mclk_input_buffer/O
+                         net (fo=1, routed)           0.503    21.890    mclk_buffered
+    MMCM_X0Y5            MMCME4_ADV (Prop_MMCM_CLKIN1_CLKOUT0)
+                                                     -1.745    20.145 r  audio_mmcm/CLKOUT0
+                         net (fo=1, routed)           0.228    20.373    audio_raw
+    BUFGCE_X0Y125        BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.024    20.397 r  audio_clock_buffer/O
+    X0Y4 (CLOCK_ROOT)    net (fo=1224, routed)        1.617    22.014    core/endpoint/tx_fifo/storage_reg_0_1_252_265/WCLK
+    SLICE_X11Y298        RAMD32                                       r  core/endpoint/tx_fifo/storage_reg_0_1_252_265/RAMA/CLK
+                         clock pessimism              0.133    22.147    
+                         clock uncertainty           -0.163    21.983    
+    SLICE_X11Y298        RAMD32 (Setup_A5LUT_SLICEM_CLK_WE)
+                                                     -0.192    21.791    core/endpoint/tx_fifo/storage_reg_0_1_252_265/RAMA
+  -------------------------------------------------------------------
+                         required time                         21.791    
+                         arrival time                          -6.767    
+  -------------------------------------------------------------------
+                         slack                                 15.024    
+
+
+
+
+
+Min Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             0.015ns  (arrival time - required time)
+  Source:                 core/endpoint/collect/samples_reg[254]/C
+                            (rising edge-triggered cell FDRE clocked by audio_raw  {rise@0.000ns fall@10.172ns period=20.345ns})
+  Destination:            core/endpoint/tx_fifo/storage_reg_0_1_252_265/RAMB/I
+                            (rising edge-triggered cell RAMD32 clocked by audio_raw  {rise@0.000ns fall@10.172ns period=20.345ns})
+  Path Group:             audio_raw
+  Path Type:              Hold (Min at Slow Process Corner)
+  Requirement:            0.000ns  (audio_raw rise@0.000ns - audio_raw rise@0.000ns)
+  Data Path Delay:        0.169ns  (logic 0.069ns (40.733%)  route 0.100ns (59.267%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.072ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    1.941ns
+    Source Clock Delay      (SCD):    1.641ns
+    Clock Pessimism Removal (CPR):    0.228ns
+  Clock Net Delay (Source):      1.589ns (routing 0.809ns, distribution 0.780ns)
+  Clock Net Delay (Destination): 1.839ns (routing 0.888ns, distribution 0.951ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock audio_raw rise edge)
+                                                      0.000     0.000 r  
+    E17                                               0.000     0.000 r  mclk_in (IN)
+                         net (fo=0)                   0.000     0.000    mclk_in_IBUF_inst/I
+    E17                  INBUF (Prop_INBUF_HDIOB_M_PAD_O)
+                                                      0.843     0.843 r  mclk_in_IBUF_inst/INBUF_INST/O
+                         net (fo=1, routed)           0.000     0.843    mclk_in_IBUF_inst/OUT
+    E17                  IBUFCTRL (Prop_IBUFCTRL_HDIOB_M_I_O)
+                                                      0.000     0.843 r  mclk_in_IBUF_inst/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.175     1.018    mclk_in_IBUF
+    BUFGCE_HDIO_X1Y3     BUFGCE (Prop_BUFCE_BUFGCE_HDIO_I_O)
+                                                      0.024     1.042 r  mclk_input_buffer/O
+                         net (fo=1, routed)           0.503     1.545    mclk_buffered
+    MMCM_X0Y5            MMCME4_ADV (Prop_MMCM_CLKIN1_CLKOUT0)
+                                                     -1.745    -0.200 r  audio_mmcm/CLKOUT0
+                         net (fo=1, routed)           0.228     0.028    audio_raw
+    BUFGCE_X0Y125        BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.024     0.052 r  audio_clock_buffer/O
+    X0Y4 (CLOCK_ROOT)    net (fo=1224, routed)        1.589     1.641    core/endpoint/collect/clk
+    SLICE_X11Y299        FDRE                                         r  core/endpoint/collect/samples_reg[254]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X11Y299        FDRE (Prop_FFF_SLICEM_C_Q)
+                                                      0.069     1.710 r  core/endpoint/collect/samples_reg[254]/Q
+                         net (fo=2, routed)           0.100     1.810    core/endpoint/tx_fifo/storage_reg_0_1_252_265/DIB0
+    SLICE_X11Y298        RAMD32                                       r  core/endpoint/tx_fifo/storage_reg_0_1_252_265/RAMB/I
+  -------------------------------------------------------------------    -------------------
+
+                         (clock audio_raw rise edge)
+                                                      0.000     0.000 r  
+    E17                                               0.000     0.000 r  mclk_in (IN)
+                         net (fo=0)                   0.000     0.000    mclk_in_IBUF_inst/I
+    E17                  INBUF (Prop_INBUF_HDIOB_M_PAD_O)
+                                                      1.296     1.296 r  mclk_in_IBUF_inst/INBUF_INST/O
+                         net (fo=1, routed)           0.000     1.296    mclk_in_IBUF_inst/OUT
+    E17                  IBUFCTRL (Prop_IBUFCTRL_HDIOB_M_I_O)
+                                                      0.000     1.296 r  mclk_in_IBUF_inst/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.211     1.507    mclk_in_IBUF
+    BUFGCE_HDIO_X1Y3     BUFGCE (Prop_BUFCE_BUFGCE_HDIO_I_O)
+                                                      0.028     1.535 r  mclk_input_buffer/O
+                         net (fo=1, routed)           0.566     2.101    mclk_buffered
+    MMCM_X0Y5            MMCME4_ADV (Prop_MMCM_CLKIN1_CLKOUT0)
+                                                     -2.284    -0.183 r  audio_mmcm/CLKOUT0
+                         net (fo=1, routed)           0.257     0.074    audio_raw
+    BUFGCE_X0Y125        BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.028     0.102 r  audio_clock_buffer/O
+    X0Y4 (CLOCK_ROOT)    net (fo=1224, routed)        1.839     1.941    core/endpoint/tx_fifo/storage_reg_0_1_252_265/WCLK
+    SLICE_X11Y298        RAMD32                                       r  core/endpoint/tx_fifo/storage_reg_0_1_252_265/RAMB/CLK
+                         clock pessimism             -0.228     1.713    
+    SLICE_X11Y298        RAMD32 (Hold_B5LUT_SLICEM_CLK_I)
+                                                      0.082     1.795    core/endpoint/tx_fifo/storage_reg_0_1_252_265/RAMB
+  -------------------------------------------------------------------
+                         required time                         -1.795    
+                         arrival time                           1.810    
+  -------------------------------------------------------------------
+                         slack                                  0.015    
+
+
+
+
+
+Pulse Width Checks
+--------------------------------------------------------------------------------------
+Clock Name:         audio_raw
+Waveform(ns):       { 0.000 10.172 }
+Period(ns):         20.345
+Sources:            { audio_mmcm/CLKOUT0 }
+
+Check Type        Corner  Lib Pin     Reference Pin  Required(ns)  Actual(ns)  Slack(ns)  Location       Pin
+Min Period        n/a     BUFGCE/I    n/a            1.499         20.345      18.846     BUFGCE_X0Y125  audio_clock_buffer/I
+Low Pulse Width   Slow    RAMD32/CLK  n/a            0.573         10.173      9.599      SLICE_X7Y309   core/endpoint/tx_fifo/storage_reg_0_1_0_13/RAMA/CLK
+High Pulse Width  Slow    RAMD32/CLK  n/a            0.573         10.172      9.599      SLICE_X7Y309   core/endpoint/tx_fifo/storage_reg_0_1_0_13/RAMA/CLK
+
+
+
+---------------------------------------------------------------------------------------------------
+From Clock:  codec_bit
+  To Clock:  codec_bit
+
+Setup :            0  Failing Endpoints,  Worst Slack      141.103ns,  Total Violation        0.000ns
+Hold  :            0  Failing Endpoints,  Worst Slack        0.035ns,  Total Violation        0.000ns
+PW    :            0  Failing Endpoints,  Worst Slack      162.485ns,  Total Violation        0.000ns
+---------------------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             141.103ns  (required time - arrival time)
+  Source:                 core/endpoint/dac/ws_reg/C
+                            (rising edge-triggered cell FDSE clocked by codec_bit  {rise@0.000ns fall@162.760ns period=325.520ns})
+  Destination:            dac_lrck
+                            (output port clocked by codec_bit'  {rise@0.000ns fall@162.760ns period=325.520ns})
+  Path Group:             codec_bit
+  Path Type:              Max at Slow Process Corner
+  Requirement:            162.760ns  (codec_bit fall@162.760ns - codec_bit rise@0.000ns)
+  Data Path Delay:        4.146ns  (logic 3.246ns (78.292%)  route 0.900ns (21.708%))
+  Logic Levels:           1  (OBUF=1)
+  Output Delay:           20.000ns
+  Clock Path Skew:        2.852ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    6.118ns = ( 168.878 - 162.760 ) 
+    Source Clock Delay      (SCD):    3.853ns
+    Clock Pessimism Removal (CPR):    0.587ns
+  Clock Uncertainty:      0.363ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE + DCD
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.319ns
+    Phase Error              (PE):    0.000ns
+    Duty Cycle Distortion   (DCD):    0.200ns
+  Clock Net Delay (Source):      0.871ns (routing 0.001ns, distribution 0.870ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock codec_bit rise edge)
+                                                      0.000     0.000 r  
+    E17                                               0.000     0.000 r  mclk_in (IN)
+                         net (fo=0)                   0.000     0.000    mclk_in_IBUF_inst/I
+    E17                  INBUF (Prop_INBUF_HDIOB_M_PAD_O)
+                                                      1.296     1.296 r  mclk_in_IBUF_inst/INBUF_INST/O
+                         net (fo=1, routed)           0.000     1.296    mclk_in_IBUF_inst/OUT
+    E17                  IBUFCTRL (Prop_IBUFCTRL_HDIOB_M_I_O)
+                                                      0.000     1.296 r  mclk_in_IBUF_inst/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.211     1.507    mclk_in_IBUF
+    BUFGCE_HDIO_X1Y3     BUFGCE (Prop_BUFCE_BUFGCE_HDIO_I_O)
+                                                      0.028     1.535 r  mclk_input_buffer/O
+                         net (fo=1, routed)           0.566     2.101    mclk_buffered
+    MMCM_X0Y5            MMCME4_ADV (Prop_MMCM_CLKIN1_CLKOUT0)
+                                                     -2.284    -0.183 r  audio_mmcm/CLKOUT0
+                         net (fo=1, routed)           0.257     0.074    audio_raw
+    BUFGCE_X0Y125        BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.028     0.102 r  audio_clock_buffer/O
+                         net (fo=1224, routed)        2.005     2.107    core/endpoint/audio_clk
+    SLICE_X7Y332         FDRE (Prop_GFF_SLICEM_C_Q)
+                                                      0.095     2.202 r  core/endpoint/phase_reg[3]/Q
+                         net (fo=1, routed)           0.753     2.955    core/endpoint/phase[3]
+    BUFGCE_X0Y121        BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.028     2.983 r  core/endpoint/phase[3]_BUFG_inst/O
+    X0Y5 (CLOCK_ROOT)    net (fo=62, routed)          0.871     3.853    core/endpoint/dac/bclk
+    SLICE_X15Y333        FDSE                                         r  core/endpoint/dac/ws_reg/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X15Y333        FDSE (Prop_AFF_SLICEM_C_Q)
+                                                      0.093     3.946 r  core/endpoint/dac/ws_reg/Q
+                         net (fo=1, routed)           0.900     4.846    dac_lrck_OBUF
+    A15                  OBUF (Prop_OUTBUF_HDIOB_S_I_O)
+                                                      3.153     7.999 r  dac_lrck_OBUF_inst/O
+                         net (fo=0)                   0.000     7.999    dac_lrck
+    A15                                                               r  dac_lrck (OUT)
+  -------------------------------------------------------------------    -------------------
+
+                         (clock codec_bit fall edge)
+                                                    162.760   162.760 r  
+    E17                                               0.000   162.760 r  mclk_in (IN)
+                         net (fo=0)                   0.000   162.760    mclk_in_IBUF_inst/I
+    E17                  INBUF (Prop_INBUF_HDIOB_M_PAD_O)
+                                                      0.843   163.603 r  mclk_in_IBUF_inst/INBUF_INST/O
+                         net (fo=1, routed)           0.000   163.603    mclk_in_IBUF_inst/OUT
+    E17                  IBUFCTRL (Prop_IBUFCTRL_HDIOB_M_I_O)
+                                                      0.000   163.603 r  mclk_in_IBUF_inst/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.175   163.778    mclk_in_IBUF
+    BUFGCE_HDIO_X1Y3     BUFGCE (Prop_BUFCE_BUFGCE_HDIO_I_O)
+                                                      0.024   163.802 r  mclk_input_buffer/O
+                         net (fo=1, routed)           0.503   164.305    mclk_buffered
+    MMCM_X0Y5            MMCME4_ADV (Prop_MMCM_CLKIN1_CLKOUT0)
+                                                     -1.745   162.560 r  audio_mmcm/CLKOUT0
+                         net (fo=1, routed)           0.228   162.788    audio_raw
+    BUFGCE_X0Y125        BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.024   162.812 r  audio_clock_buffer/O
+                         net (fo=1224, routed)        1.762   164.574    core/endpoint/audio_clk
+    SLICE_X7Y332         FDRE (Prop_GFF_SLICEM_C_Q)
+                                                      0.070   164.644 f  core/endpoint/phase_reg[3]/Q
+                         net (fo=1, routed)           0.507   165.151    core/endpoint/phase[3]
+    BUFGCE_X0Y121        BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.024   165.175 f  core/endpoint/phase[3]_BUFG_inst/O
+                         net (fo=62, routed)          0.757   165.932    core/endpoint/phase_BUFG[3]
+    SLICE_X17Y356        LUT1 (Prop_H6LUT_SLICEM_I0_O)
+                                                      0.071   166.003 r  core/endpoint/codec_bclk_INST_0/O
+                         net (fo=1, routed)           0.430   166.433    lopt
+    B15                  OBUF (Prop_OUTBUF_HDIOB_M_I_O)
+                                                      2.446   168.878 r  dac_bclk_OBUF_inst/O
+                         net (fo=0)                   0.000   168.878    dac_bclk
+    B15                                                               r  dac_bclk (OUT)
+                         clock pessimism              0.587   169.465    
+                         clock uncertainty           -0.363   169.102    
+                         output delay               -20.000   149.102    
+  -------------------------------------------------------------------
+                         required time                        149.102    
+                         arrival time                          -7.999    
+  -------------------------------------------------------------------
+                         slack                                141.103    
+
+
+
+
+
+Min Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             0.035ns  (arrival time - required time)
+  Source:                 core/endpoint/dac/shift_reg[39]/C
+                            (rising edge-triggered cell FDRE clocked by codec_bit  {rise@0.000ns fall@162.760ns period=325.520ns})
+  Destination:            core/endpoint/dac/shift_reg[40]/D
+                            (rising edge-triggered cell FDRE clocked by codec_bit  {rise@0.000ns fall@162.760ns period=325.520ns})
+  Path Group:             codec_bit
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (codec_bit rise@0.000ns - codec_bit rise@0.000ns)
+  Data Path Delay:        0.088ns  (logic 0.059ns (67.045%)  route 0.029ns (32.955%))
+  Logic Levels:           1  (LUT3=1)
+  Clock Path Skew:        0.006ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    2.498ns
+    Source Clock Delay      (SCD):    2.229ns
+    Clock Pessimism Removal (CPR):    0.263ns
+  Clock Net Delay (Source):      0.450ns (routing 0.000ns, distribution 0.450ns)
+  Clock Net Delay (Destination): 0.510ns (routing 0.001ns, distribution 0.509ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock codec_bit rise edge)
+                                                      0.000     0.000 r  
+    E17                                               0.000     0.000 r  mclk_in (IN)
+                         net (fo=0)                   0.000     0.000    mclk_in_IBUF_inst/I
+    E17                  INBUF (Prop_INBUF_HDIOB_M_PAD_O)
+                                                      0.814     0.814 r  mclk_in_IBUF_inst/INBUF_INST/O
+                         net (fo=1, routed)           0.000     0.814    mclk_in_IBUF_inst/OUT
+    E17                  IBUFCTRL (Prop_IBUFCTRL_HDIOB_M_I_O)
+                                                      0.000     0.814 r  mclk_in_IBUF_inst/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.091     0.905    mclk_in_IBUF
+    BUFGCE_HDIO_X1Y3     BUFGCE (Prop_BUFCE_BUFGCE_HDIO_I_O)
+                                                      0.017     0.922 r  mclk_input_buffer/O
+                         net (fo=1, routed)           0.293     1.215    mclk_buffered
+    MMCM_X0Y5            MMCME4_ADV (Prop_MMCM_CLKIN1_CLKOUT0)
+                                                     -1.033     0.182 r  audio_mmcm/CLKOUT0
+                         net (fo=1, routed)           0.146     0.328    audio_raw
+    BUFGCE_X0Y125        BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.017     0.345 r  audio_clock_buffer/O
+                         net (fo=1224, routed)        1.018     1.363    core/endpoint/audio_clk
+    SLICE_X7Y332         FDRE (Prop_GFF_SLICEM_C_Q)
+                                                      0.039     1.402 r  core/endpoint/phase_reg[3]/Q
+                         net (fo=1, routed)           0.361     1.763    core/endpoint/phase[3]
+    BUFGCE_X0Y121        BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.017     1.780 r  core/endpoint/phase[3]_BUFG_inst/O
+    X0Y5 (CLOCK_ROOT)    net (fo=62, routed)          0.450     2.229    core/endpoint/dac/bclk
+    SLICE_X14Y322        FDRE                                         r  core/endpoint/dac/shift_reg[39]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X14Y322        FDRE (Prop_HFF_SLICEL_C_Q)
+                                                      0.039     2.268 r  core/endpoint/dac/shift_reg[39]/Q
+                         net (fo=1, routed)           0.023     2.291    core/endpoint/dac/shift_reg_n_0_[39]
+    SLICE_X14Y322        LUT3 (Prop_H5LUT_SLICEL_I0_O)
+                                                      0.020     2.311 r  core/endpoint/dac/shift[40]_i_1/O
+                         net (fo=1, routed)           0.006     2.317    core/endpoint/dac/p_2_in[40]
+    SLICE_X14Y322        FDRE                                         r  core/endpoint/dac/shift_reg[40]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock codec_bit rise edge)
+                                                      0.000     0.000 r  
+    E17                                               0.000     0.000 r  mclk_in (IN)
+                         net (fo=0)                   0.000     0.000    mclk_in_IBUF_inst/I
+    E17                  INBUF (Prop_INBUF_HDIOB_M_PAD_O)
+                                                      1.058     1.058 r  mclk_in_IBUF_inst/INBUF_INST/O
+                         net (fo=1, routed)           0.000     1.058    mclk_in_IBUF_inst/OUT
+    E17                  IBUFCTRL (Prop_IBUFCTRL_HDIOB_M_I_O)
+                                                      0.000     1.058 r  mclk_in_IBUF_inst/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.113     1.171    mclk_in_IBUF
+    BUFGCE_HDIO_X1Y3     BUFGCE (Prop_BUFCE_BUFGCE_HDIO_I_O)
+                                                      0.019     1.190 r  mclk_input_buffer/O
+                         net (fo=1, routed)           0.325     1.515    mclk_buffered
+    MMCM_X0Y5            MMCME4_ADV (Prop_MMCM_CLKIN1_CLKOUT0)
+                                                     -1.405     0.110 r  audio_mmcm/CLKOUT0
+                         net (fo=1, routed)           0.166     0.276    audio_raw
+    BUFGCE_X0Y125        BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.019     0.295 r  audio_clock_buffer/O
+                         net (fo=1224, routed)        1.153     1.448    core/endpoint/audio_clk
+    SLICE_X7Y332         FDRE (Prop_GFF_SLICEM_C_Q)
+                                                      0.051     1.499 r  core/endpoint/phase_reg[3]/Q
+                         net (fo=1, routed)           0.470     1.969    core/endpoint/phase[3]
+    BUFGCE_X0Y121        BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.019     1.988 r  core/endpoint/phase[3]_BUFG_inst/O
+    X0Y5 (CLOCK_ROOT)    net (fo=62, routed)          0.510     2.498    core/endpoint/dac/bclk
+    SLICE_X14Y322        FDRE                                         r  core/endpoint/dac/shift_reg[40]/C
+                         clock pessimism             -0.263     2.235    
+    SLICE_X14Y322        FDRE (Hold_HFF2_SLICEL_C_D)
+                                                      0.047     2.282    core/endpoint/dac/shift_reg[40]
+  -------------------------------------------------------------------
+                         required time                         -2.282    
+                         arrival time                           2.317    
+  -------------------------------------------------------------------
+                         slack                                  0.035    
+
+
+
+
+
+Pulse Width Checks
+--------------------------------------------------------------------------------------
+Clock Name:         codec_bit
+Waveform(ns):       { 0.000 162.760 }
+Period(ns):         325.520
+Sources:            { core/endpoint/phase_reg[3]/Q }
+
+Check Type        Corner  Lib Pin   Reference Pin  Required(ns)  Actual(ns)  Slack(ns)  Location       Pin
+Min Period        n/a     BUFGCE/I  n/a            1.499         325.520     324.021    BUFGCE_X0Y121  core/endpoint/phase[3]_BUFG_inst/I
+Low Pulse Width   Slow    FDRE/C    n/a            0.275         162.760     162.485    SLICE_X15Y333  core/endpoint/dac/sd_reg/C
+High Pulse Width  Slow    FDRE/C    n/a            0.275         162.760     162.485    SLICE_X15Y333  core/endpoint/dac/sd_reg/C
+
+
+
+---------------------------------------------------------------------------------------------------
+From Clock:  feedback
+  To Clock:  feedback
+
+Setup :           NA  Failing Endpoints,  Worst Slack           NA  ,  Total Violation           NA
+Hold  :           NA  Failing Endpoints,  Worst Slack           NA  ,  Total Violation           NA
+PW    :            0  Failing Endpoints,  Worst Slack       18.620ns,  Total Violation        0.000ns
+---------------------------------------------------------------------------------------------------
+
+
+Pulse Width Checks
+--------------------------------------------------------------------------------------
+Clock Name:         feedback
+Waveform(ns):       { 0.000 40.690 }
+Period(ns):         81.380
+Sources:            { audio_mmcm/CLKFBOUT }
+
+Check Type  Corner  Lib Pin             Reference Pin  Required(ns)  Actual(ns)  Slack(ns)  Location       Pin
+Min Period  n/a     BUFGCE/I            n/a            1.499         81.380      79.881     BUFGCE_X0Y131  audio_feedback_buffer/I
+Max Period  n/a     MMCME4_ADV/CLKFBIN  n/a            100.000       81.380      18.620     MMCM_X0Y5      audio_mmcm/CLKFBIN
+
+
+
+---------------------------------------------------------------------------------------------------
+From Clock:  rmii_ref
+  To Clock:  rmii_ref
+
+Setup :            0  Failing Endpoints,  Worst Slack        4.048ns,  Total Violation        0.000ns
+Hold  :            0  Failing Endpoints,  Worst Slack        0.018ns,  Total Violation        0.000ns
+PW    :            0  Failing Endpoints,  Worst Slack        9.427ns,  Total Violation        0.000ns
+---------------------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             4.048ns  (required time - arrival time)
+  Source:                 core/endpoint/phy_tx/txd_reg[0]/C
+                            (rising edge-triggered cell FDRE clocked by rmii_ref  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            rmii_txd[0]
+                            (output port clocked by rmii_ref  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Path Group:             rmii_ref
+  Path Type:              Max at Slow Process Corner
+  Requirement:            20.000ns  (rmii_ref rise@20.000ns - rmii_ref rise@0.000ns)
+  Data Path Delay:        4.120ns  (logic 2.865ns (69.539%)  route 1.255ns (30.461%))
+  Logic Levels:           1  (OBUF=1)
+  Output Delay:           8.000ns
+  Clock Path Skew:        -3.597ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.000ns = ( 20.000 - 20.000 ) 
+    Source Clock Delay      (SCD):    3.597ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.235ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE + UU
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+    User Uncertainty         (UU):    0.200ns
+  Clock Net Delay (Source):      2.026ns (routing 0.872ns, distribution 1.154ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock rmii_ref rise edge)
+                                                      0.000     0.000 r  
+    G16                                               0.000     0.000 r  rmii_refclk (IN)
+                         net (fo=0)                   0.000     0.000    rmii_refclk_IBUF_inst/I
+    G16                  INBUF (Prop_INBUF_HDIOB_M_PAD_O)
+                                                      1.332     1.332 r  rmii_refclk_IBUF_inst/INBUF_INST/O
+                         net (fo=1, routed)           0.000     1.332    rmii_refclk_IBUF_inst/OUT
+    G16                  IBUFCTRL (Prop_IBUFCTRL_HDIOB_M_I_O)
+                                                      0.000     1.332 r  rmii_refclk_IBUF_inst/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.211     1.543    rmii_refclk_IBUF
+    BUFGCE_HDIO_X1Y2     BUFGCE (Prop_BUFCE_BUFGCE_HDIO_I_O)
+                                                      0.028     1.571 r  rmii_input_buffer/O
+    X0Y4 (CLOCK_ROOT)    net (fo=1757, routed)        2.026     3.597    core/endpoint/phy_tx/clk
+    SLICE_X15Y314        FDRE                                         r  core/endpoint/phy_tx/txd_reg[0]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X15Y314        FDRE (Prop_HFF2_SLICEM_C_Q)
+                                                      0.095     3.692 r  core/endpoint/phy_tx/txd_reg[0]/Q
+                         net (fo=1, routed)           1.255     4.947    rmii_txd_OBUF[0]
+    F16                  OBUF (Prop_OUTBUF_HDIOB_M_I_O)
+                                                      2.770     7.717 r  rmii_txd_OBUF[0]_inst/O
+                         net (fo=0)                   0.000     7.717    rmii_txd[0]
+    F16                                                               r  rmii_txd[0] (OUT)
+  -------------------------------------------------------------------    -------------------
+
+                         (clock rmii_ref rise edge)
+                                                     20.000    20.000 r  
+                         clock pessimism              0.000    20.000    
+                         clock uncertainty           -0.235    19.765    
+                         output delay                -8.000    11.765    
+  -------------------------------------------------------------------
+                         required time                         11.765    
+                         arrival time                          -7.717    
+  -------------------------------------------------------------------
+                         slack                                  4.048    
+
+
+
+
+
+Min Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             0.018ns  (arrival time - required time)
+  Source:                 core/endpoint/frame_rx/audio_reg[58]/C
+                            (rising edge-triggered cell FDRE clocked by rmii_ref  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            core/endpoint/frame_rx/block_data_reg[239]/D
+                            (rising edge-triggered cell FDRE clocked by rmii_ref  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Path Group:             rmii_ref
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (rmii_ref rise@0.000ns - rmii_ref rise@0.000ns)
+  Data Path Delay:        0.270ns  (logic 0.040ns (14.815%)  route 0.230ns (85.185%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.006ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    2.372ns
+    Source Clock Delay      (SCD):    1.973ns
+    Clock Pessimism Removal (CPR):    0.393ns
+  Clock Uncertainty:      0.200ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE + UU
+    Total System Jitter     (TSJ):    0.000ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+    User Uncertainty         (UU):    0.200ns
+  Clock Net Delay (Source):      1.016ns (routing 0.446ns, distribution 0.570ns)
+  Clock Net Delay (Destination): 1.146ns (routing 0.495ns, distribution 0.651ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock rmii_ref rise edge)
+                                                      0.000     0.000 r  
+    G16                                               0.000     0.000 r  rmii_refclk (IN)
+                         net (fo=0)                   0.000     0.000    rmii_refclk_IBUF_inst/I
+    G16                  INBUF (Prop_INBUF_HDIOB_M_PAD_O)
+                                                      0.849     0.849 r  rmii_refclk_IBUF_inst/INBUF_INST/O
+                         net (fo=1, routed)           0.000     0.849    rmii_refclk_IBUF_inst/OUT
+    G16                  IBUFCTRL (Prop_IBUFCTRL_HDIOB_M_I_O)
+                                                      0.000     0.849 r  rmii_refclk_IBUF_inst/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.091     0.940    rmii_refclk_IBUF
+    BUFGCE_HDIO_X1Y2     BUFGCE (Prop_BUFCE_BUFGCE_HDIO_I_O)
+                                                      0.017     0.957 r  rmii_input_buffer/O
+    X0Y4 (CLOCK_ROOT)    net (fo=1757, routed)        1.016     1.973    core/endpoint/frame_rx/clk
+    SLICE_X16Y329        FDRE                                         r  core/endpoint/frame_rx/audio_reg[58]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X16Y329        FDRE (Prop_CFF2_SLICEL_C_Q)
+                                                      0.040     2.013 r  core/endpoint/frame_rx/audio_reg[58]/Q
+                         net (fo=1, routed)           0.230     2.243    core/endpoint/frame_rx/audio[58]
+    SLICE_X16Y329        FDRE                                         r  core/endpoint/frame_rx/block_data_reg[239]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock rmii_ref rise edge)
+                                                      0.000     0.000 r  
+    G16                                               0.000     0.000 r  rmii_refclk (IN)
+                         net (fo=0)                   0.000     0.000    rmii_refclk_IBUF_inst/I
+    G16                  INBUF (Prop_INBUF_HDIOB_M_PAD_O)
+                                                      1.094     1.094 r  rmii_refclk_IBUF_inst/INBUF_INST/O
+                         net (fo=1, routed)           0.000     1.094    rmii_refclk_IBUF_inst/OUT
+    G16                  IBUFCTRL (Prop_IBUFCTRL_HDIOB_M_I_O)
+                                                      0.000     1.094 r  rmii_refclk_IBUF_inst/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.113     1.207    rmii_refclk_IBUF
+    BUFGCE_HDIO_X1Y2     BUFGCE (Prop_BUFCE_BUFGCE_HDIO_I_O)
+                                                      0.019     1.226 r  rmii_input_buffer/O
+    X0Y4 (CLOCK_ROOT)    net (fo=1757, routed)        1.146     2.372    core/endpoint/frame_rx/clk
+    SLICE_X16Y329        FDRE                                         r  core/endpoint/frame_rx/block_data_reg[239]/C
+                         clock pessimism             -0.393     1.979    
+                         clock uncertainty            0.200     2.179    
+    SLICE_X16Y329        FDRE (Hold_CFF_SLICEL_C_D)
+                                                      0.046     2.225    core/endpoint/frame_rx/block_data_reg[239]
+  -------------------------------------------------------------------
+                         required time                         -2.225    
+                         arrival time                           2.243    
+  -------------------------------------------------------------------
+                         slack                                  0.018    
+
+
+
+
+
+Pulse Width Checks
+--------------------------------------------------------------------------------------
+Clock Name:         rmii_ref
+Waveform(ns):       { 0.000 10.000 }
+Period(ns):         20.000
+Sources:            { rmii_refclk }
+
+Check Type        Corner  Lib Pin     Reference Pin  Required(ns)  Actual(ns)  Slack(ns)  Location          Pin
+Min Period        n/a     BUFGCE/I    n/a            1.499         20.000      18.501     BUFGCE_HDIO_X1Y2  rmii_input_buffer/I
+Low Pulse Width   Slow    RAMD32/CLK  n/a            0.573         10.000      9.427      SLICE_X13Y333     core/endpoint/rx_fifo/storage_reg_0_1_0_13/RAMA/CLK
+High Pulse Width  Slow    RAMD32/CLK  n/a            0.573         10.000      9.427      SLICE_X13Y333     core/endpoint/rx_fifo/storage_reg_0_1_0_13/RAMA/CLK
+
+
+
+---------------------------------------------------------------------------------------------------
+From Clock:  codec_bit
+  To Clock:  audio_raw
+
+Setup :            0  Failing Endpoints,  Worst Slack       14.676ns,  Total Violation        0.000ns
+Hold  :            0  Failing Endpoints,  Worst Slack        0.833ns,  Total Violation        0.000ns
+---------------------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             14.676ns  (required time - arrival time)
+  Source:                 core/endpoint/phase_reg[3]/Q
+                            (clock source 'codec_bit'  {rise@0.000ns fall@162.760ns period=325.520ns})
+  Destination:            core/endpoint/tx_fifo/storage_reg_0_1_252_265/RAMA/WE
+                            (rising edge-triggered cell RAMD32 clocked by audio_raw  {rise@0.000ns fall@10.172ns period=20.345ns})
+  Path Group:             audio_raw
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            20.345ns  (audio_raw rise@20.345ns - codec_bit rise@0.000ns)
+  Data Path Delay:        4.913ns  (logic 0.506ns (10.298%)  route 4.407ns (89.702%))
+  Logic Levels:           5  (BUFGCE=1 LUT3=2 LUT5=1 LUT6=1)
+  Clock Path Skew:        -0.400ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    1.669ns = ( 22.014 - 20.345 ) 
+    Source Clock Delay      (SCD):    2.202ns
+    Clock Pessimism Removal (CPR):    0.133ns
+  Clock Uncertainty:      0.163ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.319ns
+    Phase Error              (PE):    0.000ns
+  Clock Net Delay (Source):      2.005ns (routing 0.888ns, distribution 1.117ns)
+  Clock Net Delay (Destination): 1.617ns (routing 0.809ns, distribution 0.808ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock codec_bit rise edge)
+                                                      0.000     0.000 r  
+    E17                                               0.000     0.000 r  mclk_in (IN)
+                         net (fo=0)                   0.000     0.000    mclk_in_IBUF_inst/I
+    E17                  INBUF (Prop_INBUF_HDIOB_M_PAD_O)
+                                                      1.296     1.296 r  mclk_in_IBUF_inst/INBUF_INST/O
+                         net (fo=1, routed)           0.000     1.296    mclk_in_IBUF_inst/OUT
+    E17                  IBUFCTRL (Prop_IBUFCTRL_HDIOB_M_I_O)
+                                                      0.000     1.296 r  mclk_in_IBUF_inst/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.211     1.507    mclk_in_IBUF
+    BUFGCE_HDIO_X1Y3     BUFGCE (Prop_BUFCE_BUFGCE_HDIO_I_O)
+                                                      0.028     1.535 r  mclk_input_buffer/O
+                         net (fo=1, routed)           0.566     2.101    mclk_buffered
+    MMCM_X0Y5            MMCME4_ADV (Prop_MMCM_CLKIN1_CLKOUT0)
+                                                     -2.284    -0.183 r  audio_mmcm/CLKOUT0
+                         net (fo=1, routed)           0.257     0.074    audio_raw
+    BUFGCE_X0Y125        BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.028     0.102 r  audio_clock_buffer/O
+    X0Y4 (CLOCK_ROOT)    net (fo=1224, routed)        2.005     2.107    core/endpoint/audio_clk
+  -------------------------------------------------------------------    -------------------
+    SLICE_X7Y332         FDRE (Prop_GFF_SLICEM_C_Q)
+                                                      0.095     2.202 r  core/endpoint/phase_reg[3]/Q
+                         net (fo=1, routed)           0.753     2.955    core/endpoint/phase[3]
+    BUFGCE_X0Y121        BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.028     2.983 r  core/endpoint/phase[3]_BUFG_inst/O
+                         net (fo=62, routed)          0.857     3.840    core/endpoint/phase_BUFG[3]
+    SLICE_X7Y330         LUT5 (Prop_G6LUT_SLICEM_I1_O)
+                                                      0.148     3.988 f  core/endpoint/sample_ce_INST_0/O
+                         net (fo=35, routed)          0.503     4.490    core/endpoint/sample_ce
+    SLICE_X8Y319         LUT3 (Prop_F6LUT_SLICEL_I0_O)
+                                                      0.114     4.604 f  core/endpoint/playback_i_2/O
+                         net (fo=212, routed)         1.103     5.707    core/endpoint/collect/sample_ce
+    SLICE_X12Y299        LUT3 (Prop_A6LUT_SLICEL_I1_O)
+                                                      0.178     5.885 f  core/endpoint/collect/valid_INST_0/O
+                         net (fo=2, routed)           0.234     6.119    core/endpoint/tx_fifo/write_valid
+    SLICE_X14Y302        LUT6 (Prop_G6LUT_SLICEL_I0_O)
+                                                      0.038     6.157 f  core/endpoint/tx_fifo/storage_reg_0_1_280_288_i_1/O
+                         net (fo=336, routed)         0.958     7.115    core/endpoint/tx_fifo/storage_reg_0_1_252_265/WE
+    SLICE_X11Y298        RAMD32                                       f  core/endpoint/tx_fifo/storage_reg_0_1_252_265/RAMA/WE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock audio_raw rise edge)
+                                                     20.345    20.345 r  
+    E17                                               0.000    20.345 r  mclk_in (IN)
+                         net (fo=0)                   0.000    20.345    mclk_in_IBUF_inst/I
+    E17                  INBUF (Prop_INBUF_HDIOB_M_PAD_O)
+                                                      0.843    21.188 r  mclk_in_IBUF_inst/INBUF_INST/O
+                         net (fo=1, routed)           0.000    21.188    mclk_in_IBUF_inst/OUT
+    E17                  IBUFCTRL (Prop_IBUFCTRL_HDIOB_M_I_O)
+                                                      0.000    21.188 r  mclk_in_IBUF_inst/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.175    21.363    mclk_in_IBUF
+    BUFGCE_HDIO_X1Y3     BUFGCE (Prop_BUFCE_BUFGCE_HDIO_I_O)
+                                                      0.024    21.387 r  mclk_input_buffer/O
+                         net (fo=1, routed)           0.503    21.890    mclk_buffered
+    MMCM_X0Y5            MMCME4_ADV (Prop_MMCM_CLKIN1_CLKOUT0)
+                                                     -1.745    20.145 r  audio_mmcm/CLKOUT0
+                         net (fo=1, routed)           0.228    20.373    audio_raw
+    BUFGCE_X0Y125        BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.024    20.397 r  audio_clock_buffer/O
+    X0Y4 (CLOCK_ROOT)    net (fo=1224, routed)        1.617    22.014    core/endpoint/tx_fifo/storage_reg_0_1_252_265/WCLK
+    SLICE_X11Y298        RAMD32                                       r  core/endpoint/tx_fifo/storage_reg_0_1_252_265/RAMA/CLK
+                         clock pessimism              0.133    22.147    
+                         clock uncertainty           -0.163    21.983    
+    SLICE_X11Y298        RAMD32 (Setup_A5LUT_SLICEM_CLK_WE)
+                                                     -0.192    21.791    core/endpoint/tx_fifo/storage_reg_0_1_252_265/RAMA
+  -------------------------------------------------------------------
+                         required time                         21.791    
+                         arrival time                          -7.115    
+  -------------------------------------------------------------------
+                         slack                                 14.676    
+
+
+
+
+
+Min Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             0.833ns  (arrival time - required time)
+  Source:                 core/endpoint/phase_reg[3]/Q
+                            (clock source 'codec_bit'  {rise@0.000ns fall@162.760ns period=325.520ns})
+  Destination:            core/endpoint/phase_reg[4]/D
+                            (rising edge-triggered cell FDRE clocked by audio_raw  {rise@0.000ns fall@10.172ns period=20.345ns})
+  Path Group:             audio_raw
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (audio_raw rise@0.000ns - codec_bit rise@0.000ns)
+  Data Path Delay:        0.854ns  (logic 0.039ns (4.567%)  route 0.815ns (95.433%))
+  Logic Levels:           2  (BUFGCE=1 LUT6=1)
+  Clock Path Skew:        -0.025ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    1.443ns
+    Source Clock Delay      (SCD):    1.402ns
+    Clock Pessimism Removal (CPR):    0.066ns
+  Clock Net Delay (Source):      1.018ns (routing 0.454ns, distribution 0.564ns)
+  Clock Net Delay (Destination): 1.148ns (routing 0.506ns, distribution 0.642ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock codec_bit rise edge)
+                                                      0.000     0.000 r  
+    E17                                               0.000     0.000 r  mclk_in (IN)
+                         net (fo=0)                   0.000     0.000    mclk_in_IBUF_inst/I
+    E17                  INBUF (Prop_INBUF_HDIOB_M_PAD_O)
+                                                      0.814     0.814 r  mclk_in_IBUF_inst/INBUF_INST/O
+                         net (fo=1, routed)           0.000     0.814    mclk_in_IBUF_inst/OUT
+    E17                  IBUFCTRL (Prop_IBUFCTRL_HDIOB_M_I_O)
+                                                      0.000     0.814 r  mclk_in_IBUF_inst/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.091     0.905    mclk_in_IBUF
+    BUFGCE_HDIO_X1Y3     BUFGCE (Prop_BUFCE_BUFGCE_HDIO_I_O)
+                                                      0.017     0.922 r  mclk_input_buffer/O
+                         net (fo=1, routed)           0.293     1.215    mclk_buffered
+    MMCM_X0Y5            MMCME4_ADV (Prop_MMCM_CLKIN1_CLKOUT0)
+                                                     -1.033     0.182 r  audio_mmcm/CLKOUT0
+                         net (fo=1, routed)           0.146     0.328    audio_raw
+    BUFGCE_X0Y125        BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.017     0.345 r  audio_clock_buffer/O
+    X0Y4 (CLOCK_ROOT)    net (fo=1224, routed)        1.018     1.363    core/endpoint/audio_clk
+  -------------------------------------------------------------------    -------------------
+    SLICE_X7Y332         FDRE (Prop_GFF_SLICEM_C_Q)
+                                                      0.039     1.402 r  core/endpoint/phase_reg[3]/Q
+                         net (fo=1, routed)           0.361     1.763    core/endpoint/phase[3]
+    BUFGCE_X0Y121        BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.017     1.780 r  core/endpoint/phase[3]_BUFG_inst/O
+                         net (fo=62, routed)          0.430     2.210    core/endpoint/phase_BUFG[3]
+    SLICE_X7Y330         LUT6 (Prop_C6LUT_SLICEM_I1_O)
+                                                      0.022     2.232 r  core/endpoint/phase[4]_i_1/O
+                         net (fo=1, routed)           0.024     2.256    core/endpoint/phase[4]_i_1_n_0
+    SLICE_X7Y330         FDRE                                         r  core/endpoint/phase_reg[4]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock audio_raw rise edge)
+                                                      0.000     0.000 r  
+    E17                                               0.000     0.000 r  mclk_in (IN)
+                         net (fo=0)                   0.000     0.000    mclk_in_IBUF_inst/I
+    E17                  INBUF (Prop_INBUF_HDIOB_M_PAD_O)
+                                                      1.058     1.058 r  mclk_in_IBUF_inst/INBUF_INST/O
+                         net (fo=1, routed)           0.000     1.058    mclk_in_IBUF_inst/OUT
+    E17                  IBUFCTRL (Prop_IBUFCTRL_HDIOB_M_I_O)
+                                                      0.000     1.058 r  mclk_in_IBUF_inst/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.113     1.171    mclk_in_IBUF
+    BUFGCE_HDIO_X1Y3     BUFGCE (Prop_BUFCE_BUFGCE_HDIO_I_O)
+                                                      0.019     1.190 r  mclk_input_buffer/O
+                         net (fo=1, routed)           0.325     1.515    mclk_buffered
+    MMCM_X0Y5            MMCME4_ADV (Prop_MMCM_CLKIN1_CLKOUT0)
+                                                     -1.405     0.110 r  audio_mmcm/CLKOUT0
+                         net (fo=1, routed)           0.166     0.276    audio_raw
+    BUFGCE_X0Y125        BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.019     0.295 r  audio_clock_buffer/O
+    X0Y4 (CLOCK_ROOT)    net (fo=1224, routed)        1.148     1.443    core/endpoint/audio_clk
+    SLICE_X7Y330         FDRE                                         r  core/endpoint/phase_reg[4]/C
+                         clock pessimism             -0.066     1.377    
+    SLICE_X7Y330         FDRE (Hold_CFF_SLICEM_C_D)
+                                                      0.046     1.423    core/endpoint/phase_reg[4]
+  -------------------------------------------------------------------
+                         required time                         -1.423    
+                         arrival time                           2.256    
+  -------------------------------------------------------------------
+                         slack                                  0.833    
+
+
+
+
+
+---------------------------------------------------------------------------------------------------
+From Clock:  rmii_ref
+  To Clock:  audio_raw
+
+Setup :            0  Failing Endpoints,  Worst Slack       18.747ns,  Total Violation        0.000ns
+Hold  :           NA  Failing Endpoints,  Worst Slack           NA  ,  Total Violation           NA
+---------------------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             18.747ns  (required time - arrival time)
+  Source:                 core/endpoint/rx_fifo/storage_reg_0_1_84_97/RAMG_D1/CLK
+                            (rising edge-triggered cell RAMD32 clocked by rmii_ref  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            core/endpoint/rx_fifo/registered_output.read_data_reg[97]/D
+                            (rising edge-triggered cell FDRE clocked by audio_raw  {rise@0.000ns fall@10.172ns period=20.345ns})
+  Path Group:             audio_raw
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            20.000ns  (MaxDelay Path 20.000ns)
+  Data Path Delay:        1.280ns  (logic 0.367ns (28.672%)  route 0.913ns (71.328%))
+  Logic Levels:           0  
+  Timing Exception:       MaxDelay Path 20.000ns -datapath_only
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+    SLICE_X15Y325                                     0.000     0.000 r  core/endpoint/rx_fifo/storage_reg_0_1_84_97/RAMG_D1/CLK
+    SLICE_X15Y325        RAMD32 (Prop_G6LUT_SLICEM_CLK_O)
+                                                      0.367     0.367 r  core/endpoint/rx_fifo/storage_reg_0_1_84_97/RAMG_D1/O
+                         net (fo=1, routed)           0.913     1.280    core/endpoint/rx_fifo/read_data0[97]
+    SLICE_X15Y326        FDRE                                         r  core/endpoint/rx_fifo/registered_output.read_data_reg[97]/D
+  -------------------------------------------------------------------    -------------------
+
+                         max delay                   20.000    20.000    
+    SLICE_X15Y326        FDRE (Setup_AFF_SLICEM_C_D)
+                                                      0.027    20.027    core/endpoint/rx_fifo/registered_output.read_data_reg[97]
+  -------------------------------------------------------------------
+                         required time                         20.027    
+                         arrival time                          -1.280    
+  -------------------------------------------------------------------
+                         slack                                 18.747    
+
+
+
+
+
+---------------------------------------------------------------------------------------------------
+From Clock:  audio_raw
+  To Clock:  codec_bit
+
+Setup :            0  Failing Endpoints,  Worst Slack       16.284ns,  Total Violation        0.000ns
+Hold  :            0  Failing Endpoints,  Worst Slack        0.032ns,  Total Violation        0.000ns
+---------------------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             16.284ns  (required time - arrival time)
+  Source:                 core/endpoint/sync_rx/locked_reg/C
+                            (rising edge-triggered cell FDRE clocked by audio_raw  {rise@0.000ns fall@10.172ns period=20.345ns})
+  Destination:            core/endpoint/dac/shift_reg[18]/D
+                            (rising edge-triggered cell FDRE clocked by codec_bit  {rise@0.000ns fall@162.760ns period=325.520ns})
+  Path Group:             codec_bit
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            20.345ns  (codec_bit rise@325.520ns - audio_raw rise@305.175ns)
+  Data Path Delay:        5.228ns  (logic 0.348ns (6.657%)  route 4.880ns (93.343%))
+  Logic Levels:           2  (LUT2=1 LUT3=1)
+  Clock Path Skew:        1.303ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    3.171ns = ( 328.691 - 325.520 ) 
+    Source Clock Delay      (SCD):    2.116ns = ( 307.290 - 305.175 ) 
+    Clock Pessimism Removal (CPR):    0.248ns
+  Clock Uncertainty:      0.163ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.319ns
+    Phase Error              (PE):    0.000ns
+  Clock Net Delay (Source):      2.014ns (routing 0.888ns, distribution 1.126ns)
+  Clock Net Delay (Destination): 0.756ns (routing 0.001ns, distribution 0.755ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock audio_raw rise edge)
+                                                    305.175   305.175 r  
+    E17                                               0.000   305.175 r  mclk_in (IN)
+                         net (fo=0)                   0.000   305.175    mclk_in_IBUF_inst/I
+    E17                  INBUF (Prop_INBUF_HDIOB_M_PAD_O)
+                                                      1.296   306.471 r  mclk_in_IBUF_inst/INBUF_INST/O
+                         net (fo=1, routed)           0.000   306.471    mclk_in_IBUF_inst/OUT
+    E17                  IBUFCTRL (Prop_IBUFCTRL_HDIOB_M_I_O)
+                                                      0.000   306.471 r  mclk_in_IBUF_inst/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.211   306.682    mclk_in_IBUF
+    BUFGCE_HDIO_X1Y3     BUFGCE (Prop_BUFCE_BUFGCE_HDIO_I_O)
+                                                      0.028   306.710 r  mclk_input_buffer/O
+                         net (fo=1, routed)           0.566   307.276    mclk_buffered
+    MMCM_X0Y5            MMCME4_ADV (Prop_MMCM_CLKIN1_CLKOUT0)
+                                                     -2.284   304.992 r  audio_mmcm/CLKOUT0
+                         net (fo=1, routed)           0.257   305.249    audio_raw
+    BUFGCE_X0Y125        BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.028   305.277 r  audio_clock_buffer/O
+    X0Y4 (CLOCK_ROOT)    net (fo=1224, routed)        2.014   307.291    core/endpoint/sync_rx/clk
+    SLICE_X7Y331         FDRE                                         r  core/endpoint/sync_rx/locked_reg/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X7Y331         FDRE (Prop_HFF_SLICEM_C_Q)
+                                                      0.096   307.387 r  core/endpoint/sync_rx/locked_reg/Q
+                         net (fo=53, routed)          2.630   310.016    core/endpoint/locked
+    SLICE_X8Y323         LUT2 (Prop_D6LUT_SLICEL_I0_O)
+                                                      0.116   310.132 r  core/endpoint/pcm_out[18]_INST_0/O
+                         net (fo=1, routed)           2.212   312.344    core/endpoint/dac/pcm[18]
+    SLICE_X11Y322        LUT3 (Prop_D5LUT_SLICEM_I2_O)
+                                                      0.136   312.480 r  core/endpoint/dac/shift[18]_i_1/O
+                         net (fo=1, routed)           0.038   312.518    core/endpoint/dac/p_2_in[18]
+    SLICE_X11Y322        FDRE                                         r  core/endpoint/dac/shift_reg[18]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock codec_bit rise edge)
+                                                    325.520   325.520 r  
+    E17                                               0.000   325.520 r  mclk_in (IN)
+                         net (fo=0)                   0.000   325.520    mclk_in_IBUF_inst/I
+    E17                  INBUF (Prop_INBUF_HDIOB_M_PAD_O)
+                                                      0.843   326.363 r  mclk_in_IBUF_inst/INBUF_INST/O
+                         net (fo=1, routed)           0.000   326.363    mclk_in_IBUF_inst/OUT
+    E17                  IBUFCTRL (Prop_IBUFCTRL_HDIOB_M_I_O)
+                                                      0.000   326.363 r  mclk_in_IBUF_inst/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.175   326.538    mclk_in_IBUF
+    BUFGCE_HDIO_X1Y3     BUFGCE (Prop_BUFCE_BUFGCE_HDIO_I_O)
+                                                      0.024   326.562 r  mclk_input_buffer/O
+                         net (fo=1, routed)           0.503   327.065    mclk_buffered
+    MMCM_X0Y5            MMCME4_ADV (Prop_MMCM_CLKIN1_CLKOUT0)
+                                                     -1.745   325.320 r  audio_mmcm/CLKOUT0
+                         net (fo=1, routed)           0.228   325.548    audio_raw
+    BUFGCE_X0Y125        BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.024   325.572 r  audio_clock_buffer/O
+                         net (fo=1224, routed)        1.762   327.334    core/endpoint/audio_clk
+    SLICE_X7Y332         FDRE (Prop_GFF_SLICEM_C_Q)
+                                                      0.070   327.404 r  core/endpoint/phase_reg[3]/Q
+                         net (fo=1, routed)           0.507   327.911    core/endpoint/phase[3]
+    BUFGCE_X0Y121        BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.024   327.935 r  core/endpoint/phase[3]_BUFG_inst/O
+    X0Y5 (CLOCK_ROOT)    net (fo=62, routed)          0.756   328.691    core/endpoint/dac/bclk
+    SLICE_X11Y322        FDRE                                         r  core/endpoint/dac/shift_reg[18]/C
+                         clock pessimism              0.248   328.939    
+                         clock uncertainty           -0.163   328.776    
+    SLICE_X11Y322        FDRE (Setup_DFF2_SLICEM_C_D)
+                                                      0.027   328.803    core/endpoint/dac/shift_reg[18]
+  -------------------------------------------------------------------
+                         required time                        328.803    
+                         arrival time                        -312.518    
+  -------------------------------------------------------------------
+                         slack                                 16.284    
+
+
+
+
+
+Min Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             0.032ns  (arrival time - required time)
+  Source:                 core/endpoint/playback/pcm_reg[13]/C
+                            (rising edge-triggered cell FDRE clocked by audio_raw  {rise@0.000ns fall@10.172ns period=20.345ns})
+  Destination:            core/endpoint/dac/shift_reg[13]/D
+                            (rising edge-triggered cell FDRE clocked by codec_bit  {rise@0.000ns fall@162.760ns period=325.520ns})
+  Path Group:             codec_bit
+  Path Type:              Hold (Min at Slow Process Corner)
+  Requirement:            0.000ns  (codec_bit rise@0.000ns - audio_raw rise@0.000ns)
+  Data Path Delay:        1.917ns  (logic 0.236ns (12.311%)  route 1.681ns (87.689%))
+  Logic Levels:           2  (LUT2=1 LUT3=1)
+  Clock Path Skew:        1.832ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    3.834ns
+    Source Clock Delay      (SCD):    1.815ns
+    Clock Pessimism Removal (CPR):    0.187ns
+  Clock Net Delay (Source):      1.763ns (routing 0.809ns, distribution 0.954ns)
+  Clock Net Delay (Destination): 0.851ns (routing 0.001ns, distribution 0.850ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock audio_raw rise edge)
+                                                      0.000     0.000 r  
+    E17                                               0.000     0.000 r  mclk_in (IN)
+                         net (fo=0)                   0.000     0.000    mclk_in_IBUF_inst/I
+    E17                  INBUF (Prop_INBUF_HDIOB_M_PAD_O)
+                                                      0.843     0.843 r  mclk_in_IBUF_inst/INBUF_INST/O
+                         net (fo=1, routed)           0.000     0.843    mclk_in_IBUF_inst/OUT
+    E17                  IBUFCTRL (Prop_IBUFCTRL_HDIOB_M_I_O)
+                                                      0.000     0.843 r  mclk_in_IBUF_inst/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.175     1.018    mclk_in_IBUF
+    BUFGCE_HDIO_X1Y3     BUFGCE (Prop_BUFCE_BUFGCE_HDIO_I_O)
+                                                      0.024     1.042 r  mclk_input_buffer/O
+                         net (fo=1, routed)           0.503     1.545    mclk_buffered
+    MMCM_X0Y5            MMCME4_ADV (Prop_MMCM_CLKIN1_CLKOUT0)
+                                                     -1.745    -0.200 r  audio_mmcm/CLKOUT0
+                         net (fo=1, routed)           0.228     0.028    audio_raw
+    BUFGCE_X0Y125        BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.024     0.052 r  audio_clock_buffer/O
+    X0Y4 (CLOCK_ROOT)    net (fo=1224, routed)        1.763     1.815    core/endpoint/playback/clk
+    SLICE_X8Y327         FDRE                                         r  core/endpoint/playback/pcm_reg[13]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X8Y327         FDRE (Prop_CFF_SLICEL_C_Q)
+                                                      0.070     1.885 r  core/endpoint/playback/pcm_reg[13]/Q
+                         net (fo=1, routed)           0.821     2.706    core/endpoint/played[13]
+    SLICE_X10Y327        LUT2 (Prop_D5LUT_SLICEL_I1_O)
+                                                      0.095     2.801 r  core/endpoint/pcm_out[13]_INST_0/O
+                         net (fo=1, routed)           0.835     3.636    core/endpoint/dac/pcm[13]
+    SLICE_X12Y327        LUT3 (Prop_B6LUT_SLICEL_I2_O)
+                                                      0.071     3.707 r  core/endpoint/dac/shift[13]_i_1/O
+                         net (fo=1, routed)           0.025     3.732    core/endpoint/dac/p_2_in[13]
+    SLICE_X12Y327        FDRE                                         r  core/endpoint/dac/shift_reg[13]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock codec_bit rise edge)
+                                                      0.000     0.000 r  
+    E17                                               0.000     0.000 r  mclk_in (IN)
+                         net (fo=0)                   0.000     0.000    mclk_in_IBUF_inst/I
+    E17                  INBUF (Prop_INBUF_HDIOB_M_PAD_O)
+                                                      1.296     1.296 r  mclk_in_IBUF_inst/INBUF_INST/O
+                         net (fo=1, routed)           0.000     1.296    mclk_in_IBUF_inst/OUT
+    E17                  IBUFCTRL (Prop_IBUFCTRL_HDIOB_M_I_O)
+                                                      0.000     1.296 r  mclk_in_IBUF_inst/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.211     1.507    mclk_in_IBUF
+    BUFGCE_HDIO_X1Y3     BUFGCE (Prop_BUFCE_BUFGCE_HDIO_I_O)
+                                                      0.028     1.535 r  mclk_input_buffer/O
+                         net (fo=1, routed)           0.566     2.101    mclk_buffered
+    MMCM_X0Y5            MMCME4_ADV (Prop_MMCM_CLKIN1_CLKOUT0)
+                                                     -2.284    -0.183 r  audio_mmcm/CLKOUT0
+                         net (fo=1, routed)           0.257     0.074    audio_raw
+    BUFGCE_X0Y125        BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.028     0.102 r  audio_clock_buffer/O
+                         net (fo=1224, routed)        2.005     2.107    core/endpoint/audio_clk
+    SLICE_X7Y332         FDRE (Prop_GFF_SLICEM_C_Q)
+                                                      0.095     2.202 r  core/endpoint/phase_reg[3]/Q
+                         net (fo=1, routed)           0.753     2.955    core/endpoint/phase[3]
+    BUFGCE_X0Y121        BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.028     2.983 r  core/endpoint/phase[3]_BUFG_inst/O
+    X0Y5 (CLOCK_ROOT)    net (fo=62, routed)          0.851     3.834    core/endpoint/dac/bclk
+    SLICE_X12Y327        FDRE                                         r  core/endpoint/dac/shift_reg[13]/C
+                         clock pessimism             -0.187     3.647    
+    SLICE_X12Y327        FDRE (Hold_BFF_SLICEL_C_D)
+                                                      0.053     3.700    core/endpoint/dac/shift_reg[13]
+  -------------------------------------------------------------------
+                         required time                         -3.700    
+                         arrival time                           3.732    
+  -------------------------------------------------------------------
+                         slack                                  0.032    
+
+
+
+
+
+---------------------------------------------------------------------------------------------------
+From Clock:  input port clock
+  To Clock:  rmii_ref
+
+Setup :            0  Failing Endpoints,  Worst Slack       37.973ns,  Total Violation        0.000ns
+Hold  :           NA  Failing Endpoints,  Worst Slack           NA  ,  Total Violation           NA
+---------------------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             37.973ns  (required time - arrival time)
+  Source:                 mdio
+                            (input port)
+  Destination:            core/lan8720_management.phy_management/turnaround_ok_reg/D
+                            (rising edge-triggered cell FDRE clocked by rmii_ref  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Path Group:             rmii_ref
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            40.000ns  (MaxDelay Path 40.000ns)
+  Data Path Delay:        2.054ns  (logic 1.395ns (67.906%)  route 0.659ns (32.094%))
+  Logic Levels:           3  (IBUFCTRL=1 INBUF=1 LUT6=1)
+  Timing Exception:       MaxDelay Path 40.000ns -datapath_only
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+    K15                                               0.000     0.000 f  mdio (INOUT)
+                         net (fo=1, unset)            0.000     0.000    core/lan8720_management.phy_management/mdio_IOBUF_inst/IO
+    K15                  INBUF (Prop_INBUF_HDIOB_M_PAD_O)
+                                                      1.332     1.332 f  core/lan8720_management.phy_management/mdio_IOBUF_inst/INBUF_INST/O
+                         net (fo=1, routed)           0.000     1.332    core/lan8720_management.phy_management/mdio_IOBUF_inst/OUT
+    K15                  IBUFCTRL (Prop_IBUFCTRL_HDIOB_M_I_O)
+                                                      0.000     1.332 f  core/lan8720_management.phy_management/mdio_IOBUF_inst/IBUFCTRL_INST/O
+                         net (fo=2, routed)           0.589     1.921    core/lan8720_management.phy_management/mdio_IBUF
+    SLICE_X17Y307        LUT6 (Prop_B6LUT_SLICEM_I3_O)
+                                                      0.063     1.984 r  core/lan8720_management.phy_management/turnaround_ok_i_1/O
+                         net (fo=1, routed)           0.070     2.054    core/lan8720_management.phy_management/turnaround_ok_i_1_n_0
+    SLICE_X17Y307        FDRE                                         r  core/lan8720_management.phy_management/turnaround_ok_reg/D
+  -------------------------------------------------------------------    -------------------
+
+                         max delay                   40.000    40.000    
+    SLICE_X17Y307        FDRE (Setup_BFF_SLICEM_C_D)
+                                                      0.027    40.027    core/lan8720_management.phy_management/turnaround_ok_reg
+  -------------------------------------------------------------------
+                         required time                         40.027    
+                         arrival time                          -2.054    
+  -------------------------------------------------------------------
+                         slack                                 37.973    
+
+
+
+
+
+---------------------------------------------------------------------------------------------------
+From Clock:  audio_raw
+  To Clock:  rmii_ref
+
+Setup :            0  Failing Endpoints,  Worst Slack       18.505ns,  Total Violation        0.000ns
+Hold  :           NA  Failing Endpoints,  Worst Slack           NA  ,  Total Violation           NA
+---------------------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             18.505ns  (required time - arrival time)
+  Source:                 core/endpoint/tx_fifo/storage_reg_0_1_126_139/RAMB/CLK
+                            (rising edge-triggered cell RAMD32 clocked by audio_raw  {rise@0.000ns fall@10.172ns period=20.345ns})
+  Destination:            core/endpoint/frame_tx/audio_reg[206]/D
+                            (rising edge-triggered cell FDRE clocked by rmii_ref  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Path Group:             rmii_ref
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            20.000ns  (MaxDelay Path 20.000ns)
+  Data Path Delay:        1.522ns  (logic 0.363ns (23.850%)  route 1.159ns (76.150%))
+  Logic Levels:           0  
+  Timing Exception:       MaxDelay Path 20.000ns -datapath_only
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+    SLICE_X7Y306                                      0.000     0.000 r  core/endpoint/tx_fifo/storage_reg_0_1_126_139/RAMB/CLK
+    SLICE_X7Y306         RAMD32 (Prop_B5LUT_SLICEM_CLK_O)
+                                                      0.363     0.363 r  core/endpoint/tx_fifo/storage_reg_0_1_126_139/RAMB/O
+                         net (fo=1, routed)           1.159     1.522    core/endpoint/frame_tx/block_data[128]
+    SLICE_X11Y303        FDRE                                         r  core/endpoint/frame_tx/audio_reg[206]/D
+  -------------------------------------------------------------------    -------------------
+
+                         max delay                   20.000    20.000    
+    SLICE_X11Y303        FDRE (Setup_AFF_SLICEM_C_D)
+                                                      0.027    20.027    core/endpoint/frame_tx/audio_reg[206]
+  -------------------------------------------------------------------
+                         required time                         20.027    
+                         arrival time                          -1.522    
+  -------------------------------------------------------------------
+                         slack                                 18.505    
+
+
+
+
+
+---------------------------------------------------------------------------------------------------
+Path Group:  **default**
+From Clock:  rmii_ref
+  To Clock:  
+
+Setup :            0  Failing Endpoints,  Worst Slack       32.487ns,  Total Violation        0.000ns
+Hold  :           NA  Failing Endpoints,  Worst Slack           NA  ,  Total Violation           NA
+---------------------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             32.487ns  (required time - arrival time)
+  Source:                 core/lan8720_management.phy_management/bit_number_reg[1]/C
+                            (rising edge-triggered cell FDRE clocked by rmii_ref  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            mdio
+  Path Group:             **default**
+  Path Type:              Max at Slow Process Corner
+  Requirement:            40.000ns  (MaxDelay Path 40.000ns)
+  Data Path Delay:        7.513ns  (logic 6.049ns (80.504%)  route 1.465ns (19.496%))
+  Logic Levels:           3  (LUT6=2 OBUFT=1)
+  Output Delay:           0.000ns
+  Timing Exception:       MaxDelay Path 40.000ns -datapath_only
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+    SLICE_X16Y307                                     0.000     0.000 r  core/lan8720_management.phy_management/bit_number_reg[1]/C
+    SLICE_X16Y307        FDRE (Prop_HFF2_SLICEL_C_Q)
+                                                      0.097     0.097 r  core/lan8720_management.phy_management/bit_number_reg[1]/Q
+                         net (fo=14, routed)          0.563     0.660    core/lan8720_management.phy_management/bit_number_reg[1]
+    SLICE_X18Y306        LUT6 (Prop_H6LUT_SLICEL_I0_O)
+                                                      0.116     0.776 r  core/lan8720_management.phy_management/mdio_IOBUF_inst_i_7/O
+                         net (fo=1, routed)           0.186     0.962    core/lan8720_management.phy_management/mdio_IOBUF_inst_i_7_n_0
+    SLICE_X18Y305        LUT6 (Prop_D6LUT_SLICEL_I5_O)
+                                                      0.174     1.136 r  core/lan8720_management.phy_management/mdio_IOBUF_inst_i_2/O
+                         net (fo=2, routed)           0.716     1.852    core/lan8720_management.phy_management/mdio_IOBUF_inst/T
+    K15                  OBUFT (TriStatD_OUTBUF_HDIOB_M_T_O)
+                                                      5.662     7.513 r  core/lan8720_management.phy_management/mdio_IOBUF_inst/OBUFT/O
+                         net (fo=1, unset)            0.000     7.513    mdio
+    K15                                                               r  mdio (INOUT)
+  -------------------------------------------------------------------    -------------------
+
+                         max delay                   40.000    40.000    
+                         output delay                -0.000    40.000    
+  -------------------------------------------------------------------
+                         required time                         40.000    
+                         arrival time                          -7.513    
+  -------------------------------------------------------------------
+                         slack                                 32.487    
+
+
+
+
+
+--------------------------------------------------------------------------------------
+Path Group:  (none)
+From Clock:  
+  To Clock:  
+
+Max Delay             1 Endpoint
+Min Delay             1 Endpoint
+--------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack:                    inf
+  Source:                 sync_in
+                            (input port)
+  Destination:            sync_out
+                            (output port)
+  Path Group:             (none)
+  Path Type:              Max at Slow Process Corner
+  Data Path Delay:        6.147ns  (logic 4.575ns (74.432%)  route 1.572ns (25.568%))
+  Logic Levels:           4  (IBUFCTRL=1 INBUF=1 LUT2=1 OBUF=1)
+  Timing Exception:       False Path
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+    J16                                               0.000     0.000 r  sync_in (IN)
+                         net (fo=0)                   0.000     0.000    sync_in_IBUF_inst/I
+    J16                  INBUF (Prop_INBUF_HDIOB_M_PAD_O)
+                                                      1.333     1.333 r  sync_in_IBUF_inst/INBUF_INST/O
+                         net (fo=1, routed)           0.000     1.333    sync_in_IBUF_inst/OUT
+    J16                  IBUFCTRL (Prop_IBUFCTRL_HDIOB_M_I_O)
+                                                      0.000     1.333 r  sync_in_IBUF_inst/IBUFCTRL_INST/O
+                         net (fo=2, routed)           0.747     2.080    core/endpoint/sync_in
+    SLICE_X15Y333        LUT2 (Prop_D6LUT_SLICEM_I0_O)
+                                                      0.098     2.178 r  core/endpoint/sync_out_INST_0/O
+                         net (fo=1, routed)           0.825     3.003    sync_out_OBUF
+    A16                  OBUF (Prop_OUTBUF_HDIOB_S_I_O)
+                                                      3.144     6.147 r  sync_out_OBUF_inst/O
+                         net (fo=0)                   0.000     6.147    sync_out
+    A16                                                               r  sync_out (OUT)
+  -------------------------------------------------------------------    -------------------
+
+
+
+
+
+Min Delay Paths
+--------------------------------------------------------------------------------------
+Slack:                    inf
+  Source:                 sync_in
+                            (input port)
+  Destination:            sync_out
+                            (output port)
+  Path Group:             (none)
+  Path Type:              Min at Fast Process Corner
+  Data Path Delay:        3.026ns  (logic 2.344ns (77.462%)  route 0.682ns (22.538%))
+  Logic Levels:           4  (IBUFCTRL=1 INBUF=1 LUT2=1 OBUF=1)
+  Timing Exception:       False Path
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+    J16                                               0.000     0.000 r  sync_in (IN)
+                         net (fo=0)                   0.000     0.000    sync_in_IBUF_inst/I
+    J16                  INBUF (Prop_INBUF_HDIOB_M_PAD_O)
+                                                      0.851     0.851 r  sync_in_IBUF_inst/INBUF_INST/O
+                         net (fo=1, routed)           0.000     0.851    sync_in_IBUF_inst/OUT
+    J16                  IBUFCTRL (Prop_IBUFCTRL_HDIOB_M_I_O)
+                                                      0.000     0.851 r  sync_in_IBUF_inst/IBUFCTRL_INST/O
+                         net (fo=2, routed)           0.345     1.196    core/endpoint/sync_in
+    SLICE_X15Y333        LUT2 (Prop_D6LUT_SLICEM_I0_O)
+                                                      0.035     1.231 r  core/endpoint/sync_out_INST_0/O
+                         net (fo=1, routed)           0.337     1.568    sync_out_OBUF
+    A16                  OBUF (Prop_OUTBUF_HDIOB_S_I_O)
+                                                      1.458     3.026 r  sync_out_OBUF_inst/O
+                         net (fo=0)                   0.000     3.026    sync_out
+    A16                                                               r  sync_out (OUT)
+  -------------------------------------------------------------------    -------------------
+
+
+
+
+
+--------------------------------------------------------------------------------------
+Path Group:  (none)
+From Clock:  audio_raw
+  To Clock:  
+
+Max Delay             1 Endpoint
+Min Delay             1 Endpoint
+--------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack:                    inf
+  Source:                 core/audio_reset_pipe_reg[2]/C
+                            (rising edge-triggered cell FDPE clocked by audio_raw  {rise@0.000ns fall@10.172ns period=20.345ns})
+  Destination:            sync_out
+                            (output port)
+  Path Group:             (none)
+  Path Type:              Max at Slow Process Corner
+  Data Path Delay:        4.941ns  (logic 3.303ns (66.851%)  route 1.638ns (33.149%))
+  Logic Levels:           2  (LUT2=1 OBUF=1)
+  Clock Uncertainty:      0.638ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.050ns
+    Discrete Jitter          (DJ):    0.319ns
+    Phase Error              (PE):    0.476ns
+  Clock Net Delay (Source):      2.018ns (routing 0.888ns, distribution 1.130ns)
+  Timing Exception:       False Path
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock audio_raw rise edge)
+                                                      0.000     0.000 r  
+    E17                                               0.000     0.000 r  mclk_in (IN)
+                         net (fo=0)                   0.000     0.000    mclk_in_IBUF_inst/I
+    E17                  INBUF (Prop_INBUF_HDIOB_M_PAD_O)
+                                                      1.296     1.296 r  mclk_in_IBUF_inst/INBUF_INST/O
+                         net (fo=1, routed)           0.000     1.296    mclk_in_IBUF_inst/OUT
+    E17                  IBUFCTRL (Prop_IBUFCTRL_HDIOB_M_I_O)
+                                                      0.000     1.296 r  mclk_in_IBUF_inst/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.211     1.507    mclk_in_IBUF
+    BUFGCE_HDIO_X1Y3     BUFGCE (Prop_BUFCE_BUFGCE_HDIO_I_O)
+                                                      0.028     1.535 r  mclk_input_buffer/O
+                         net (fo=1, routed)           0.566     2.101    mclk_buffered
+    MMCM_X0Y5            MMCME4_ADV (Prop_MMCM_CLKIN1_CLKOUT0)
+                                                     -2.284    -0.183 r  audio_mmcm/CLKOUT0
+                         net (fo=1, routed)           0.257     0.074    audio_raw
+    BUFGCE_X0Y125        BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.028     0.102 r  audio_clock_buffer/O
+    X0Y4 (CLOCK_ROOT)    net (fo=1224, routed)        2.018     2.120    core/audio_clk
+    SLICE_X15Y311        FDPE                                         r  core/audio_reset_pipe_reg[2]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X15Y311        FDPE (Prop_BFF2_SLICEM_C_Q)
+                                                      0.097     2.217 f  core/audio_reset_pipe_reg[2]/Q
+                         net (fo=101, routed)         0.813     3.030    core/endpoint/reset
+    SLICE_X15Y333        LUT2 (Prop_D6LUT_SLICEM_I1_O)
+                                                      0.062     3.092 r  core/endpoint/sync_out_INST_0/O
+                         net (fo=1, routed)           0.825     3.917    sync_out_OBUF
+    A16                  OBUF (Prop_OUTBUF_HDIOB_S_I_O)
+                                                      3.144     7.061 r  sync_out_OBUF_inst/O
+                         net (fo=0)                   0.000     7.061    sync_out
+    A16                                                               r  sync_out (OUT)
+  -------------------------------------------------------------------    -------------------
+
+
+
+
+
+Min Delay Paths
+--------------------------------------------------------------------------------------
+Slack:                    inf
+  Source:                 core/audio_reset_pipe_reg[2]/C
+                            (rising edge-triggered cell FDPE clocked by audio_raw  {rise@0.000ns fall@10.172ns period=20.345ns})
+  Destination:            sync_out
+                            (output port)
+  Path Group:             (none)
+  Path Type:              Min at Fast Process Corner
+  Data Path Delay:        2.241ns  (logic 1.520ns (67.836%)  route 0.721ns (32.164%))
+  Logic Levels:           2  (LUT2=1 OBUF=1)
+  Clock Uncertainty:      0.638ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.050ns
+    Discrete Jitter          (DJ):    0.319ns
+    Phase Error              (PE):    0.476ns
+  Clock Net Delay (Source):      1.030ns (routing 0.454ns, distribution 0.576ns)
+  Timing Exception:       False Path
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock audio_raw rise edge)
+                                                      0.000     0.000 r  
+    E17                                               0.000     0.000 r  mclk_in (IN)
+                         net (fo=0)                   0.000     0.000    mclk_in_IBUF_inst/I
+    E17                  INBUF (Prop_INBUF_HDIOB_M_PAD_O)
+                                                      0.814     0.814 r  mclk_in_IBUF_inst/INBUF_INST/O
+                         net (fo=1, routed)           0.000     0.814    mclk_in_IBUF_inst/OUT
+    E17                  IBUFCTRL (Prop_IBUFCTRL_HDIOB_M_I_O)
+                                                      0.000     0.814 r  mclk_in_IBUF_inst/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.091     0.905    mclk_in_IBUF
+    BUFGCE_HDIO_X1Y3     BUFGCE (Prop_BUFCE_BUFGCE_HDIO_I_O)
+                                                      0.017     0.922 r  mclk_input_buffer/O
+                         net (fo=1, routed)           0.293     1.215    mclk_buffered
+    MMCM_X0Y5            MMCME4_ADV (Prop_MMCM_CLKIN1_CLKOUT0)
+                                                     -1.033     0.182 r  audio_mmcm/CLKOUT0
+                         net (fo=1, routed)           0.146     0.328    audio_raw
+    BUFGCE_X0Y125        BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.017     0.345 r  audio_clock_buffer/O
+    X0Y4 (CLOCK_ROOT)    net (fo=1224, routed)        1.030     1.375    core/audio_clk
+    SLICE_X15Y311        FDPE                                         r  core/audio_reset_pipe_reg[2]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X15Y311        FDPE (Prop_BFF2_SLICEM_C_Q)
+                                                      0.040     1.415 f  core/audio_reset_pipe_reg[2]/Q
+                         net (fo=101, routed)         0.384     1.799    core/endpoint/reset
+    SLICE_X15Y333        LUT2 (Prop_D6LUT_SLICEM_I1_O)
+                                                      0.022     1.821 r  core/endpoint/sync_out_INST_0/O
+                         net (fo=1, routed)           0.337     2.158    sync_out_OBUF
+    A16                  OBUF (Prop_OUTBUF_HDIOB_S_I_O)
+                                                      1.458     3.616 r  sync_out_OBUF_inst/O
+                         net (fo=0)                   0.000     3.616    sync_out
+    A16                                                               r  sync_out (OUT)
+  -------------------------------------------------------------------    -------------------
+
+
+
+
+
+--------------------------------------------------------------------------------------
+Path Group:  (none)
+From Clock:  rmii_ref
+  To Clock:  
+
+Max Delay             0 Endpoints
+Min Delay             1 Endpoint
+--------------------------------------------------------------------------------------
+
+
+Min Delay Paths
+--------------------------------------------------------------------------------------
+Slack:                    inf
+  Source:                 core/lan8720_management.phy_management/FSM_onehot_command_reg[2]/C
+                            (rising edge-triggered cell FDRE clocked by rmii_ref  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            mdio
+                            (output port)
+  Path Group:             (none)
+  Path Type:              Min at Fast Process Corner
+  Data Path Delay:        1.690ns  (logic 1.150ns (68.085%)  route 0.539ns (31.915%))
+  Logic Levels:           3  (LUT2=1 LUT6=1 OBUFT=1)
+  Clock Uncertainty:      0.225ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE + UU
+    Total System Jitter     (TSJ):    0.050ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+    User Uncertainty         (UU):    0.200ns
+  Clock Net Delay (Source):      1.033ns (routing 0.446ns, distribution 0.587ns)
+  Timing Exception:       False Path
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock rmii_ref rise edge)
+                                                      0.000     0.000 r  
+    G16                                               0.000     0.000 r  rmii_refclk (IN)
+                         net (fo=0)                   0.000     0.000    rmii_refclk_IBUF_inst/I
+    G16                  INBUF (Prop_INBUF_HDIOB_M_PAD_O)
+                                                      0.849     0.849 r  rmii_refclk_IBUF_inst/INBUF_INST/O
+                         net (fo=1, routed)           0.000     0.849    rmii_refclk_IBUF_inst/OUT
+    G16                  IBUFCTRL (Prop_IBUFCTRL_HDIOB_M_I_O)
+                                                      0.000     0.849 r  rmii_refclk_IBUF_inst/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.091     0.940    rmii_refclk_IBUF
+    BUFGCE_HDIO_X1Y2     BUFGCE (Prop_BUFCE_BUFGCE_HDIO_I_O)
+                                                      0.017     0.957 r  rmii_input_buffer/O
+    X0Y4 (CLOCK_ROOT)    net (fo=1757, routed)        1.033     1.990    core/lan8720_management.phy_management/clk
+    SLICE_X16Y308        FDRE                                         r  core/lan8720_management.phy_management/FSM_onehot_command_reg[2]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X16Y308        FDRE (Prop_CFF_SLICEL_C_Q)
+                                                      0.039     2.029 r  core/lan8720_management.phy_management/FSM_onehot_command_reg[2]/Q
+                         net (fo=9, routed)           0.144     2.173    core/lan8720_management.phy_management/command__0[2]
+    SLICE_X18Y306        LUT2 (Prop_B6LUT_SLICEL_I1_O)
+                                                      0.036     2.209 r  core/lan8720_management.phy_management/mdio_IOBUF_inst_i_6/O
+                         net (fo=3, routed)           0.076     2.285    core/lan8720_management.phy_management/mdio_IOBUF_inst_i_6_n_0
+    SLICE_X18Y305        LUT6 (Prop_D6LUT_SLICEL_I3_O)
+                                                      0.041     2.326 f  core/lan8720_management.phy_management/mdio_IOBUF_inst_i_2/O
+                         net (fo=2, routed)           0.319     2.645    core/lan8720_management.phy_management/mdio_IOBUF_inst/T
+    K15                  OBUFT (TriStatE_OUTBUF_HDIOB_M_T_O)
+                                                      1.034     3.680 r  core/lan8720_management.phy_management/mdio_IOBUF_inst/OBUFT/O
+                         net (fo=1, unset)            0.000     3.680    mdio
+    K15                                                               r  mdio (INOUT)
+  -------------------------------------------------------------------    -------------------
+
+
+
+
+
+--------------------------------------------------------------------------------------
+Path Group:  (none)
+From Clock:  
+  To Clock:  audio_raw
+
+Max Delay             1 Endpoint
+Min Delay             1 Endpoint
+--------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack:                    inf
+  Source:                 sync_in
+                            (input port)
+  Destination:            core/endpoint/sync_rx/meta_reg/D
+                            (rising edge-triggered cell FDRE clocked by audio_raw  {rise@0.000ns fall@10.172ns period=20.345ns})
+  Path Group:             (none)
+  Path Type:              Setup (Max at Slow Process Corner)
+  Data Path Delay:        2.345ns  (logic 1.333ns (56.852%)  route 1.012ns (43.148%))
+  Logic Levels:           2  (IBUFCTRL=1 INBUF=1)
+  Clock Path Skew:        1.808ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    1.808ns
+    Source Clock Delay      (SCD):    0.000ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.638ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.050ns
+    Discrete Jitter          (DJ):    0.319ns
+    Phase Error              (PE):    0.476ns
+  Clock Net Delay (Destination): 1.756ns (routing 0.809ns, distribution 0.947ns)
+  Timing Exception:       False Path
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+    J16                                               0.000     0.000 r  sync_in (IN)
+                         net (fo=0)                   0.000     0.000    sync_in_IBUF_inst/I
+    J16                  INBUF (Prop_INBUF_HDIOB_M_PAD_O)
+                                                      1.333     1.333 r  sync_in_IBUF_inst/INBUF_INST/O
+                         net (fo=1, routed)           0.000     1.333    sync_in_IBUF_inst/OUT
+    J16                  IBUFCTRL (Prop_IBUFCTRL_HDIOB_M_I_O)
+                                                      0.000     1.333 r  sync_in_IBUF_inst/IBUFCTRL_INST/O
+                         net (fo=2, routed)           1.012     2.345    core/endpoint/sync_rx/sync_in
+    SLICE_X8Y331         FDRE                                         r  core/endpoint/sync_rx/meta_reg/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock audio_raw rise edge)
+                                                      0.000     0.000 r  
+    E17                                               0.000     0.000 r  mclk_in (IN)
+                         net (fo=0)                   0.000     0.000    mclk_in_IBUF_inst/I
+    E17                  INBUF (Prop_INBUF_HDIOB_M_PAD_O)
+                                                      0.843     0.843 r  mclk_in_IBUF_inst/INBUF_INST/O
+                         net (fo=1, routed)           0.000     0.843    mclk_in_IBUF_inst/OUT
+    E17                  IBUFCTRL (Prop_IBUFCTRL_HDIOB_M_I_O)
+                                                      0.000     0.843 r  mclk_in_IBUF_inst/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.175     1.018    mclk_in_IBUF
+    BUFGCE_HDIO_X1Y3     BUFGCE (Prop_BUFCE_BUFGCE_HDIO_I_O)
+                                                      0.024     1.042 r  mclk_input_buffer/O
+                         net (fo=1, routed)           0.503     1.545    mclk_buffered
+    MMCM_X0Y5            MMCME4_ADV (Prop_MMCM_CLKIN1_CLKOUT0)
+                                                     -1.745    -0.200 r  audio_mmcm/CLKOUT0
+                         net (fo=1, routed)           0.228     0.028    audio_raw
+    BUFGCE_X0Y125        BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.024     0.052 r  audio_clock_buffer/O
+    X0Y4 (CLOCK_ROOT)    net (fo=1224, routed)        1.756     1.808    core/endpoint/sync_rx/clk
+    SLICE_X8Y331         FDRE                                         r  core/endpoint/sync_rx/meta_reg/C
+
+
+
+
+
+Min Delay Paths
+--------------------------------------------------------------------------------------
+Slack:                    inf
+  Source:                 sync_in
+                            (input port)
+  Destination:            core/endpoint/sync_rx/meta_reg/D
+                            (rising edge-triggered cell FDRE clocked by audio_raw  {rise@0.000ns fall@10.172ns period=20.345ns})
+  Path Group:             (none)
+  Path Type:              Hold (Min at Fast Process Corner)
+  Data Path Delay:        1.292ns  (logic 0.851ns (65.859%)  route 0.441ns (34.141%))
+  Logic Levels:           2  (IBUFCTRL=1 INBUF=1)
+  Clock Path Skew:        1.444ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    1.444ns
+    Source Clock Delay      (SCD):    0.000ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+  Clock Net Delay (Destination): 1.150ns (routing 0.506ns, distribution 0.644ns)
+  Timing Exception:       False Path
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+    J16                                               0.000     0.000 r  sync_in (IN)
+                         net (fo=0)                   0.000     0.000    sync_in_IBUF_inst/I
+    J16                  INBUF (Prop_INBUF_HDIOB_M_PAD_O)
+                                                      0.851     0.851 r  sync_in_IBUF_inst/INBUF_INST/O
+                         net (fo=1, routed)           0.000     0.851    sync_in_IBUF_inst/OUT
+    J16                  IBUFCTRL (Prop_IBUFCTRL_HDIOB_M_I_O)
+                                                      0.000     0.851 r  sync_in_IBUF_inst/IBUFCTRL_INST/O
+                         net (fo=2, routed)           0.441     1.292    core/endpoint/sync_rx/sync_in
+    SLICE_X8Y331         FDRE                                         r  core/endpoint/sync_rx/meta_reg/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock audio_raw rise edge)
+                                                      0.000     0.000 r  
+    E17                                               0.000     0.000 r  mclk_in (IN)
+                         net (fo=0)                   0.000     0.000    mclk_in_IBUF_inst/I
+    E17                  INBUF (Prop_INBUF_HDIOB_M_PAD_O)
+                                                      1.058     1.058 r  mclk_in_IBUF_inst/INBUF_INST/O
+                         net (fo=1, routed)           0.000     1.058    mclk_in_IBUF_inst/OUT
+    E17                  IBUFCTRL (Prop_IBUFCTRL_HDIOB_M_I_O)
+                                                      0.000     1.058 r  mclk_in_IBUF_inst/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.113     1.171    mclk_in_IBUF
+    BUFGCE_HDIO_X1Y3     BUFGCE (Prop_BUFCE_BUFGCE_HDIO_I_O)
+                                                      0.019     1.190 r  mclk_input_buffer/O
+                         net (fo=1, routed)           0.325     1.515    mclk_buffered
+    MMCM_X0Y5            MMCME4_ADV (Prop_MMCM_CLKIN1_CLKOUT0)
+                                                     -1.405     0.110 r  audio_mmcm/CLKOUT0
+                         net (fo=1, routed)           0.166     0.276    audio_raw
+    BUFGCE_X0Y125        BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.019     0.295 r  audio_clock_buffer/O
+    X0Y4 (CLOCK_ROOT)    net (fo=1224, routed)        1.150     1.444    core/endpoint/sync_rx/clk
+    SLICE_X8Y331         FDRE                                         r  core/endpoint/sync_rx/meta_reg/C
+
+
+
+
+
+--------------------------------------------------------------------------------------
+Path Group:  (none)
+From Clock:  audio_raw
+  To Clock:  audio_raw
+
+Max Delay            15 Endpoints
+Min Delay            15 Endpoints
+--------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack:                    inf
+  Source:                 core/endpoint/sync_reset_reg/C
+                            (rising edge-triggered cell FDPE clocked by audio_raw  {rise@0.000ns fall@10.172ns period=20.345ns})
+  Destination:            core/endpoint/tx_fifo/read_meta_reg[0]/CLR
+                            (recovery check against rising-edge clock audio_raw  {rise@0.000ns fall@10.172ns period=20.345ns})
+  Path Group:             (none)
+  Path Type:              Recovery (Max at Slow Process Corner)
+  Data Path Delay:        1.245ns  (logic 0.096ns (7.709%)  route 1.149ns (92.291%))
+  Logic Levels:           0  
+  Clock Path Skew:        -0.274ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    1.827ns
+    Source Clock Delay      (SCD):    2.101ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.163ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.319ns
+    Phase Error              (PE):    0.000ns
+  Clock Net Delay (Source):      1.999ns (routing 0.888ns, distribution 1.111ns)
+  Clock Net Delay (Destination): 1.775ns (routing 0.809ns, distribution 0.966ns)
+  Timing Exception:       False Path
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock audio_raw rise edge)
+                                                      0.000     0.000 r  
+    E17                                               0.000     0.000 r  mclk_in (IN)
+                         net (fo=0)                   0.000     0.000    mclk_in_IBUF_inst/I
+    E17                  INBUF (Prop_INBUF_HDIOB_M_PAD_O)
+                                                      1.296     1.296 r  mclk_in_IBUF_inst/INBUF_INST/O
+                         net (fo=1, routed)           0.000     1.296    mclk_in_IBUF_inst/OUT
+    E17                  IBUFCTRL (Prop_IBUFCTRL_HDIOB_M_I_O)
+                                                      0.000     1.296 r  mclk_in_IBUF_inst/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.211     1.507    mclk_in_IBUF
+    BUFGCE_HDIO_X1Y3     BUFGCE (Prop_BUFCE_BUFGCE_HDIO_I_O)
+                                                      0.028     1.535 r  mclk_input_buffer/O
+                         net (fo=1, routed)           0.566     2.101    mclk_buffered
+    MMCM_X0Y5            MMCME4_ADV (Prop_MMCM_CLKIN1_CLKOUT0)
+                                                     -2.284    -0.183 r  audio_mmcm/CLKOUT0
+                         net (fo=1, routed)           0.257     0.074    audio_raw
+    BUFGCE_X0Y125        BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.028     0.102 r  audio_clock_buffer/O
+    X0Y4 (CLOCK_ROOT)    net (fo=1224, routed)        1.999     2.101    core/endpoint/audio_clk
+    SLICE_X8Y332         FDPE                                         r  core/endpoint/sync_reset_reg/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X8Y332         FDPE (Prop_EFF_SLICEL_C_Q)
+                                                      0.096     2.197 f  core/endpoint/sync_reset_reg/Q
+                         net (fo=323, routed)         1.149     3.346    core/endpoint/tx_fifo/write_reset[0]
+    SLICE_X14Y302        FDCE                                         f  core/endpoint/tx_fifo/read_meta_reg[0]/CLR
+  -------------------------------------------------------------------    -------------------
+
+                         (clock audio_raw rise edge)
+                                                      0.000     0.000 r  
+    E17                                               0.000     0.000 r  mclk_in (IN)
+                         net (fo=0)                   0.000     0.000    mclk_in_IBUF_inst/I
+    E17                  INBUF (Prop_INBUF_HDIOB_M_PAD_O)
+                                                      0.843     0.843 r  mclk_in_IBUF_inst/INBUF_INST/O
+                         net (fo=1, routed)           0.000     0.843    mclk_in_IBUF_inst/OUT
+    E17                  IBUFCTRL (Prop_IBUFCTRL_HDIOB_M_I_O)
+                                                      0.000     0.843 r  mclk_in_IBUF_inst/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.175     1.018    mclk_in_IBUF
+    BUFGCE_HDIO_X1Y3     BUFGCE (Prop_BUFCE_BUFGCE_HDIO_I_O)
+                                                      0.024     1.042 r  mclk_input_buffer/O
+                         net (fo=1, routed)           0.503     1.545    mclk_buffered
+    MMCM_X0Y5            MMCME4_ADV (Prop_MMCM_CLKIN1_CLKOUT0)
+                                                     -1.745    -0.200 r  audio_mmcm/CLKOUT0
+                         net (fo=1, routed)           0.228     0.028    audio_raw
+    BUFGCE_X0Y125        BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.024     0.052 r  audio_clock_buffer/O
+    X0Y4 (CLOCK_ROOT)    net (fo=1224, routed)        1.775     1.827    core/endpoint/tx_fifo/write_clk
+    SLICE_X14Y302        FDCE                                         r  core/endpoint/tx_fifo/read_meta_reg[0]/C
+
+
+
+
+
+Min Delay Paths
+--------------------------------------------------------------------------------------
+Slack:                    inf
+  Source:                 core/audio_reset_pipe_reg[2]/C
+                            (rising edge-triggered cell FDPE clocked by audio_raw  {rise@0.000ns fall@10.172ns period=20.345ns})
+  Destination:            core/endpoint/sync_reset_reg/PRE
+                            (removal check against rising-edge clock audio_raw  {rise@0.000ns fall@10.172ns period=20.345ns})
+  Path Group:             (none)
+  Path Type:              Removal (Min at Fast Process Corner)
+  Data Path Delay:        0.383ns  (logic 0.040ns (10.439%)  route 0.343ns (89.561%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.070ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    1.445ns
+    Source Clock Delay      (SCD):    1.375ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+  Clock Uncertainty:      0.163ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.319ns
+    Phase Error              (PE):    0.000ns
+  Clock Net Delay (Source):      1.030ns (routing 0.454ns, distribution 0.576ns)
+  Clock Net Delay (Destination): 1.150ns (routing 0.506ns, distribution 0.644ns)
+  Timing Exception:       False Path
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock audio_raw rise edge)
+                                                      0.000     0.000 r  
+    E17                                               0.000     0.000 r  mclk_in (IN)
+                         net (fo=0)                   0.000     0.000    mclk_in_IBUF_inst/I
+    E17                  INBUF (Prop_INBUF_HDIOB_M_PAD_O)
+                                                      0.814     0.814 r  mclk_in_IBUF_inst/INBUF_INST/O
+                         net (fo=1, routed)           0.000     0.814    mclk_in_IBUF_inst/OUT
+    E17                  IBUFCTRL (Prop_IBUFCTRL_HDIOB_M_I_O)
+                                                      0.000     0.814 r  mclk_in_IBUF_inst/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.091     0.905    mclk_in_IBUF
+    BUFGCE_HDIO_X1Y3     BUFGCE (Prop_BUFCE_BUFGCE_HDIO_I_O)
+                                                      0.017     0.922 r  mclk_input_buffer/O
+                         net (fo=1, routed)           0.293     1.215    mclk_buffered
+    MMCM_X0Y5            MMCME4_ADV (Prop_MMCM_CLKIN1_CLKOUT0)
+                                                     -1.033     0.182 r  audio_mmcm/CLKOUT0
+                         net (fo=1, routed)           0.146     0.328    audio_raw
+    BUFGCE_X0Y125        BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.017     0.345 r  audio_clock_buffer/O
+    X0Y4 (CLOCK_ROOT)    net (fo=1224, routed)        1.030     1.375    core/audio_clk
+    SLICE_X15Y311        FDPE                                         r  core/audio_reset_pipe_reg[2]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X15Y311        FDPE (Prop_BFF2_SLICEM_C_Q)
+                                                      0.040     1.415 f  core/audio_reset_pipe_reg[2]/Q
+                         net (fo=101, routed)         0.343     1.758    core/endpoint/reset
+    SLICE_X8Y332         FDPE                                         f  core/endpoint/sync_reset_reg/PRE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock audio_raw rise edge)
+                                                      0.000     0.000 r  
+    E17                                               0.000     0.000 r  mclk_in (IN)
+                         net (fo=0)                   0.000     0.000    mclk_in_IBUF_inst/I
+    E17                  INBUF (Prop_INBUF_HDIOB_M_PAD_O)
+                                                      1.058     1.058 r  mclk_in_IBUF_inst/INBUF_INST/O
+                         net (fo=1, routed)           0.000     1.058    mclk_in_IBUF_inst/OUT
+    E17                  IBUFCTRL (Prop_IBUFCTRL_HDIOB_M_I_O)
+                                                      0.000     1.058 r  mclk_in_IBUF_inst/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.113     1.171    mclk_in_IBUF
+    BUFGCE_HDIO_X1Y3     BUFGCE (Prop_BUFCE_BUFGCE_HDIO_I_O)
+                                                      0.019     1.190 r  mclk_input_buffer/O
+                         net (fo=1, routed)           0.325     1.515    mclk_buffered
+    MMCM_X0Y5            MMCME4_ADV (Prop_MMCM_CLKIN1_CLKOUT0)
+                                                     -1.405     0.110 r  audio_mmcm/CLKOUT0
+                         net (fo=1, routed)           0.166     0.276    audio_raw
+    BUFGCE_X0Y125        BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.019     0.295 r  audio_clock_buffer/O
+    X0Y4 (CLOCK_ROOT)    net (fo=1224, routed)        1.150     1.445    core/endpoint/audio_clk
+    SLICE_X8Y332         FDPE                                         r  core/endpoint/sync_reset_reg/C
+
+
+
+
+
+--------------------------------------------------------------------------------------
+Path Group:  (none)
+From Clock:  rmii_ref
+  To Clock:  audio_raw
+
+Max Delay             3 Endpoints
+Min Delay           306 Endpoints
+--------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack:                    inf
+  Source:                 core/reset_request_reg/C
+                            (rising edge-triggered cell FDPE clocked by rmii_ref  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            core/audio_reset_pipe_reg[0]/PRE
+                            (recovery check against rising-edge clock audio_raw  {rise@0.000ns fall@10.172ns period=20.345ns})
+  Path Group:             (none)
+  Path Type:              Recovery (Max at Slow Process Corner)
+  Data Path Delay:        0.683ns  (logic 0.095ns (13.909%)  route 0.588ns (86.091%))
+  Logic Levels:           0  
+  Clock Path Skew:        -1.753ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    1.836ns
+    Source Clock Delay      (SCD):    3.588ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.640ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.319ns
+    Phase Error              (PE):    0.476ns
+  Clock Net Delay (Source):      2.018ns (routing 0.872ns, distribution 1.146ns)
+  Clock Net Delay (Destination): 1.784ns (routing 0.809ns, distribution 0.975ns)
+  Timing Exception:       False Path
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock rmii_ref rise edge)
+                                                      0.000     0.000 r  
+    G16                                               0.000     0.000 r  rmii_refclk (IN)
+                         net (fo=0)                   0.000     0.000    rmii_refclk_IBUF_inst/I
+    G16                  INBUF (Prop_INBUF_HDIOB_M_PAD_O)
+                                                      1.332     1.332 r  rmii_refclk_IBUF_inst/INBUF_INST/O
+                         net (fo=1, routed)           0.000     1.332    rmii_refclk_IBUF_inst/OUT
+    G16                  IBUFCTRL (Prop_IBUFCTRL_HDIOB_M_I_O)
+                                                      0.000     1.332 r  rmii_refclk_IBUF_inst/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.211     1.543    rmii_refclk_IBUF
+    BUFGCE_HDIO_X1Y2     BUFGCE (Prop_BUFCE_BUFGCE_HDIO_I_O)
+                                                      0.028     1.571 r  rmii_input_buffer/O
+    X0Y4 (CLOCK_ROOT)    net (fo=1757, routed)        2.018     3.588    core/rmii_clk
+    SLICE_X15Y311        FDPE                                         r  core/reset_request_reg/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X15Y311        FDPE (Prop_HFF2_SLICEM_C_Q)
+                                                      0.095     3.683 f  core/reset_request_reg/Q
+                         net (fo=3, routed)           0.588     4.271    core/reset_request
+    SLICE_X15Y311        FDPE                                         f  core/audio_reset_pipe_reg[0]/PRE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock audio_raw rise edge)
+                                                      0.000     0.000 r  
+    E17                                               0.000     0.000 r  mclk_in (IN)
+                         net (fo=0)                   0.000     0.000    mclk_in_IBUF_inst/I
+    E17                  INBUF (Prop_INBUF_HDIOB_M_PAD_O)
+                                                      0.843     0.843 r  mclk_in_IBUF_inst/INBUF_INST/O
+                         net (fo=1, routed)           0.000     0.843    mclk_in_IBUF_inst/OUT
+    E17                  IBUFCTRL (Prop_IBUFCTRL_HDIOB_M_I_O)
+                                                      0.000     0.843 r  mclk_in_IBUF_inst/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.175     1.018    mclk_in_IBUF
+    BUFGCE_HDIO_X1Y3     BUFGCE (Prop_BUFCE_BUFGCE_HDIO_I_O)
+                                                      0.024     1.042 r  mclk_input_buffer/O
+                         net (fo=1, routed)           0.503     1.545    mclk_buffered
+    MMCM_X0Y5            MMCME4_ADV (Prop_MMCM_CLKIN1_CLKOUT0)
+                                                     -1.745    -0.200 r  audio_mmcm/CLKOUT0
+                         net (fo=1, routed)           0.228     0.028    audio_raw
+    BUFGCE_X0Y125        BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.024     0.052 r  audio_clock_buffer/O
+    X0Y4 (CLOCK_ROOT)    net (fo=1224, routed)        1.784     1.836    core/audio_clk
+    SLICE_X15Y311        FDPE                                         r  core/audio_reset_pipe_reg[0]/C
+
+
+
+
+
+Min Delay Paths
+--------------------------------------------------------------------------------------
+Slack:                    inf
+  Source:                 core/endpoint/tx_fifo/read_gray_reg[0]/C
+                            (rising edge-triggered cell FDCE clocked by rmii_ref  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            core/endpoint/tx_fifo/read_meta_reg[0]/D
+                            (rising edge-triggered cell FDCE clocked by audio_raw  {rise@0.000ns fall@10.172ns period=20.345ns})
+  Path Group:             (none)
+  Path Type:              Hold (Min at Fast Process Corner)
+  Data Path Delay:        0.101ns  (logic 0.039ns (38.735%)  route 0.062ns (61.265%))
+  Logic Levels:           0  
+  Clock Path Skew:        -0.531ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    1.453ns
+    Source Clock Delay      (SCD):    1.983ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+  Clock Uncertainty:      0.640ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.319ns
+    Phase Error              (PE):    0.476ns
+  Clock Net Delay (Source):      1.026ns (routing 0.446ns, distribution 0.580ns)
+  Clock Net Delay (Destination): 1.158ns (routing 0.506ns, distribution 0.652ns)
+  Timing Exception:       False Path
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock rmii_ref rise edge)
+                                                      0.000     0.000 r  
+    G16                                               0.000     0.000 r  rmii_refclk (IN)
+                         net (fo=0)                   0.000     0.000    rmii_refclk_IBUF_inst/I
+    G16                  INBUF (Prop_INBUF_HDIOB_M_PAD_O)
+                                                      0.849     0.849 r  rmii_refclk_IBUF_inst/INBUF_INST/O
+                         net (fo=1, routed)           0.000     0.849    rmii_refclk_IBUF_inst/OUT
+    G16                  IBUFCTRL (Prop_IBUFCTRL_HDIOB_M_I_O)
+                                                      0.000     0.849 r  rmii_refclk_IBUF_inst/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.091     0.940    rmii_refclk_IBUF
+    BUFGCE_HDIO_X1Y2     BUFGCE (Prop_BUFCE_BUFGCE_HDIO_I_O)
+                                                      0.017     0.957 r  rmii_input_buffer/O
+    X0Y4 (CLOCK_ROOT)    net (fo=1757, routed)        1.026     1.983    core/endpoint/tx_fifo/read_clk
+    SLICE_X15Y302        FDCE                                         r  core/endpoint/tx_fifo/read_gray_reg[0]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X15Y302        FDCE (Prop_DFF_SLICEM_C_Q)
+                                                      0.039     2.022 r  core/endpoint/tx_fifo/read_gray_reg[0]/Q
+                         net (fo=3, routed)           0.062     2.084    core/endpoint/tx_fifo/read_gray[0]
+    SLICE_X14Y302        FDCE                                         r  core/endpoint/tx_fifo/read_meta_reg[0]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock audio_raw rise edge)
+                                                      0.000     0.000 r  
+    E17                                               0.000     0.000 r  mclk_in (IN)
+                         net (fo=0)                   0.000     0.000    mclk_in_IBUF_inst/I
+    E17                  INBUF (Prop_INBUF_HDIOB_M_PAD_O)
+                                                      1.058     1.058 r  mclk_in_IBUF_inst/INBUF_INST/O
+                         net (fo=1, routed)           0.000     1.058    mclk_in_IBUF_inst/OUT
+    E17                  IBUFCTRL (Prop_IBUFCTRL_HDIOB_M_I_O)
+                                                      0.000     1.058 r  mclk_in_IBUF_inst/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.113     1.171    mclk_in_IBUF
+    BUFGCE_HDIO_X1Y3     BUFGCE (Prop_BUFCE_BUFGCE_HDIO_I_O)
+                                                      0.019     1.190 r  mclk_input_buffer/O
+                         net (fo=1, routed)           0.325     1.515    mclk_buffered
+    MMCM_X0Y5            MMCME4_ADV (Prop_MMCM_CLKIN1_CLKOUT0)
+                                                     -1.405     0.110 r  audio_mmcm/CLKOUT0
+                         net (fo=1, routed)           0.166     0.276    audio_raw
+    BUFGCE_X0Y125        BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.019     0.295 r  audio_clock_buffer/O
+    X0Y4 (CLOCK_ROOT)    net (fo=1224, routed)        1.158     1.453    core/endpoint/tx_fifo/write_clk
+    SLICE_X14Y302        FDCE                                         r  core/endpoint/tx_fifo/read_meta_reg[0]/C
+
+
+
+
+
+--------------------------------------------------------------------------------------
+Path Group:  (none)
+From Clock:  
+  To Clock:  rmii_ref
+
+Max Delay             1 Endpoint
+Min Delay             3 Endpoints
+--------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack:                    inf
+  Source:                 audio_mmcm/LOCKED
+                            (internal pin)
+  Destination:            core/reset_request_reg/PRE
+                            (recovery check against rising-edge clock rmii_ref  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Path Group:             (none)
+  Path Type:              Recovery (Max at Slow Process Corner)
+  Data Path Delay:        1.040ns  (logic 0.000ns (0.000%)  route 1.040ns (100.000%))
+  Logic Levels:           0  
+  Clock Uncertainty:      0.225ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE + UU
+    Total System Jitter     (TSJ):    0.050ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+    User Uncertainty         (UU):    0.200ns
+  Clock Net Delay (Destination): 1.778ns (routing 0.792ns, distribution 0.986ns)
+  Timing Exception:       False Path
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+    MMCM_X0Y5            MMCME4_ADV                   0.000     0.000 r  audio_mmcm/LOCKED
+                         net (fo=2, routed)           1.040     1.040    core/audio_clock_locked
+    SLICE_X15Y311        FDPE                                         f  core/reset_request_reg/PRE  (IS_INVERTED)
+  -------------------------------------------------------------------    -------------------
+
+                         (clock rmii_ref rise edge)
+                                                      0.000     0.000 r  
+    G16                                               0.000     0.000 r  rmii_refclk (IN)
+                         net (fo=0)                   0.000     0.000    rmii_refclk_IBUF_inst/I
+    G16                  INBUF (Prop_INBUF_HDIOB_M_PAD_O)
+                                                      0.878     0.878 r  rmii_refclk_IBUF_inst/INBUF_INST/O
+                         net (fo=1, routed)           0.000     0.878    rmii_refclk_IBUF_inst/OUT
+    G16                  IBUFCTRL (Prop_IBUFCTRL_HDIOB_M_I_O)
+                                                      0.000     0.878 r  rmii_refclk_IBUF_inst/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.175     1.053    rmii_refclk_IBUF
+    BUFGCE_HDIO_X1Y2     BUFGCE (Prop_BUFCE_BUFGCE_HDIO_I_O)
+                                                      0.024     1.077 r  rmii_input_buffer/O
+    X0Y4 (CLOCK_ROOT)    net (fo=1757, routed)        1.778     2.855    core/rmii_clk
+    SLICE_X15Y311        FDPE                                         r  core/reset_request_reg/C
+
+
+
+
+
+Min Delay Paths
+--------------------------------------------------------------------------------------
+Slack:                    inf
+  Source:                 audio_mmcm/LOCKED
+                            (internal pin)
+  Destination:            core/reset_request_reg/PRE
+                            (removal check against rising-edge clock rmii_ref  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Path Group:             (none)
+  Path Type:              Removal (Min at Fast Process Corner)
+  Data Path Delay:        0.437ns  (logic 0.000ns (0.000%)  route 0.437ns (100.000%))
+  Logic Levels:           0  
+  Clock Uncertainty:      0.225ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE + UU
+    Total System Jitter     (TSJ):    0.050ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+    User Uncertainty         (UU):    0.200ns
+  Clock Net Delay (Destination): 1.160ns (routing 0.495ns, distribution 0.665ns)
+  Timing Exception:       False Path
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+    MMCM_X0Y5            MMCME4_ADV                   0.000     0.000 r  audio_mmcm/LOCKED
+                         net (fo=2, routed)           0.437     0.437    core/audio_clock_locked
+    SLICE_X15Y311        FDPE                                         f  core/reset_request_reg/PRE  (IS_INVERTED)
+  -------------------------------------------------------------------    -------------------
+
+                         (clock rmii_ref rise edge)
+                                                      0.000     0.000 r  
+    G16                                               0.000     0.000 r  rmii_refclk (IN)
+                         net (fo=0)                   0.000     0.000    rmii_refclk_IBUF_inst/I
+    G16                  INBUF (Prop_INBUF_HDIOB_M_PAD_O)
+                                                      1.094     1.094 r  rmii_refclk_IBUF_inst/INBUF_INST/O
+                         net (fo=1, routed)           0.000     1.094    rmii_refclk_IBUF_inst/OUT
+    G16                  IBUFCTRL (Prop_IBUFCTRL_HDIOB_M_I_O)
+                                                      0.000     1.094 r  rmii_refclk_IBUF_inst/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.113     1.207    rmii_refclk_IBUF
+    BUFGCE_HDIO_X1Y2     BUFGCE (Prop_BUFCE_BUFGCE_HDIO_I_O)
+                                                      0.019     1.226 r  rmii_input_buffer/O
+    X0Y4 (CLOCK_ROOT)    net (fo=1757, routed)        1.160     2.386    core/rmii_clk
+    SLICE_X15Y311        FDPE                                         r  core/reset_request_reg/C
+
+
+
+
+
+--------------------------------------------------------------------------------------
+Path Group:  (none)
+From Clock:  audio_raw
+  To Clock:  rmii_ref
+
+Max Delay             2 Endpoints
+Min Delay           305 Endpoints
+--------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack:                    inf
+  Source:                 core/endpoint/sync_reset_reg/C
+                            (rising edge-triggered cell FDPE clocked by audio_raw  {rise@0.000ns fall@10.172ns period=20.345ns})
+  Destination:            core/endpoint/rmii_reset_pipe_reg[0]/PRE
+                            (recovery check against rising-edge clock rmii_ref  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Path Group:             (none)
+  Path Type:              Recovery (Max at Slow Process Corner)
+  Data Path Delay:        1.207ns  (logic 0.096ns (7.953%)  route 1.111ns (92.047%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.761ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.861ns
+    Source Clock Delay      (SCD):    2.101ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.840ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE + UU
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.319ns
+    Phase Error              (PE):    0.476ns
+    User Uncertainty         (UU):    0.200ns
+  Clock Net Delay (Source):      1.999ns (routing 0.888ns, distribution 1.111ns)
+  Clock Net Delay (Destination): 1.784ns (routing 0.792ns, distribution 0.992ns)
+  Timing Exception:       False Path
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock audio_raw rise edge)
+                                                      0.000     0.000 r  
+    E17                                               0.000     0.000 r  mclk_in (IN)
+                         net (fo=0)                   0.000     0.000    mclk_in_IBUF_inst/I
+    E17                  INBUF (Prop_INBUF_HDIOB_M_PAD_O)
+                                                      1.296     1.296 r  mclk_in_IBUF_inst/INBUF_INST/O
+                         net (fo=1, routed)           0.000     1.296    mclk_in_IBUF_inst/OUT
+    E17                  IBUFCTRL (Prop_IBUFCTRL_HDIOB_M_I_O)
+                                                      0.000     1.296 r  mclk_in_IBUF_inst/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.211     1.507    mclk_in_IBUF
+    BUFGCE_HDIO_X1Y3     BUFGCE (Prop_BUFCE_BUFGCE_HDIO_I_O)
+                                                      0.028     1.535 r  mclk_input_buffer/O
+                         net (fo=1, routed)           0.566     2.101    mclk_buffered
+    MMCM_X0Y5            MMCME4_ADV (Prop_MMCM_CLKIN1_CLKOUT0)
+                                                     -2.284    -0.183 r  audio_mmcm/CLKOUT0
+                         net (fo=1, routed)           0.257     0.074    audio_raw
+    BUFGCE_X0Y125        BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.028     0.102 r  audio_clock_buffer/O
+    X0Y4 (CLOCK_ROOT)    net (fo=1224, routed)        1.999     2.101    core/endpoint/audio_clk
+    SLICE_X8Y332         FDPE                                         r  core/endpoint/sync_reset_reg/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X8Y332         FDPE (Prop_EFF_SLICEL_C_Q)
+                                                      0.096     2.197 f  core/endpoint/sync_reset_reg/Q
+                         net (fo=323, routed)         1.111     3.308    core/endpoint/sync_reset
+    SLICE_X15Y309        FDPE                                         f  core/endpoint/rmii_reset_pipe_reg[0]/PRE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock rmii_ref rise edge)
+                                                      0.000     0.000 r  
+    G16                                               0.000     0.000 r  rmii_refclk (IN)
+                         net (fo=0)                   0.000     0.000    rmii_refclk_IBUF_inst/I
+    G16                  INBUF (Prop_INBUF_HDIOB_M_PAD_O)
+                                                      0.878     0.878 r  rmii_refclk_IBUF_inst/INBUF_INST/O
+                         net (fo=1, routed)           0.000     0.878    rmii_refclk_IBUF_inst/OUT
+    G16                  IBUFCTRL (Prop_IBUFCTRL_HDIOB_M_I_O)
+                                                      0.000     0.878 r  rmii_refclk_IBUF_inst/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.175     1.053    rmii_refclk_IBUF
+    BUFGCE_HDIO_X1Y2     BUFGCE (Prop_BUFCE_BUFGCE_HDIO_I_O)
+                                                      0.024     1.077 r  rmii_input_buffer/O
+    X0Y4 (CLOCK_ROOT)    net (fo=1757, routed)        1.784     2.861    core/endpoint/rmii_clk
+    SLICE_X15Y309        FDPE                                         r  core/endpoint/rmii_reset_pipe_reg[0]/C
+
+
+
+
+
+Min Delay Paths
+--------------------------------------------------------------------------------------
+Slack:                    inf
+  Source:                 core/endpoint/tx_fifo/storage_reg_0_1_210_223/RAMD_D1/CLK
+                            (rising edge-triggered cell RAMD32 clocked by audio_raw  {rise@0.000ns fall@10.172ns period=20.345ns})
+  Destination:            core/endpoint/frame_tx/audio_reg[104]/D
+                            (rising edge-triggered cell FDRE clocked by rmii_ref  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Path Group:             (none)
+  Path Type:              Hold (Min at Fast Process Corner)
+  Data Path Delay:        0.170ns  (logic 0.111ns (65.294%)  route 0.059ns (34.706%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.973ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    2.250ns
+    Source Clock Delay      (SCD):    1.277ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+  Clock Uncertainty:      0.840ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE + UU
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.319ns
+    Phase Error              (PE):    0.476ns
+    User Uncertainty         (UU):    0.200ns
+  Clock Net Delay (Source):      0.932ns (routing 0.454ns, distribution 0.478ns)
+  Clock Net Delay (Destination): 1.024ns (routing 0.495ns, distribution 0.529ns)
+  Timing Exception:       False Path
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock audio_raw rise edge)
+                                                      0.000     0.000 r  
+    E17                                               0.000     0.000 r  mclk_in (IN)
+                         net (fo=0)                   0.000     0.000    mclk_in_IBUF_inst/I
+    E17                  INBUF (Prop_INBUF_HDIOB_M_PAD_O)
+                                                      0.814     0.814 r  mclk_in_IBUF_inst/INBUF_INST/O
+                         net (fo=1, routed)           0.000     0.814    mclk_in_IBUF_inst/OUT
+    E17                  IBUFCTRL (Prop_IBUFCTRL_HDIOB_M_I_O)
+                                                      0.000     0.814 r  mclk_in_IBUF_inst/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.091     0.905    mclk_in_IBUF
+    BUFGCE_HDIO_X1Y3     BUFGCE (Prop_BUFCE_BUFGCE_HDIO_I_O)
+                                                      0.017     0.922 r  mclk_input_buffer/O
+                         net (fo=1, routed)           0.293     1.215    mclk_buffered
+    MMCM_X0Y5            MMCME4_ADV (Prop_MMCM_CLKIN1_CLKOUT0)
+                                                     -1.033     0.182 r  audio_mmcm/CLKOUT0
+                         net (fo=1, routed)           0.146     0.328    audio_raw
+    BUFGCE_X0Y125        BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.017     0.345 r  audio_clock_buffer/O
+    X0Y4 (CLOCK_ROOT)    net (fo=1224, routed)        0.932     1.277    core/endpoint/tx_fifo/storage_reg_0_1_210_223/WCLK
+    SLICE_X9Y298         RAMD32                                       r  core/endpoint/tx_fifo/storage_reg_0_1_210_223/RAMD_D1/CLK
+  -------------------------------------------------------------------    -------------------
+    SLICE_X9Y298         RAMD32 (Prop_D6LUT_SLICEM_CLK_O)
+                                                      0.111     1.388 r  core/endpoint/tx_fifo/storage_reg_0_1_210_223/RAMD_D1/O
+                         net (fo=1, routed)           0.059     1.447    core/endpoint/frame_tx/block_data[217]
+    SLICE_X8Y298         FDRE                                         r  core/endpoint/frame_tx/audio_reg[104]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock rmii_ref rise edge)
+                                                      0.000     0.000 r  
+    G16                                               0.000     0.000 r  rmii_refclk (IN)
+                         net (fo=0)                   0.000     0.000    rmii_refclk_IBUF_inst/I
+    G16                  INBUF (Prop_INBUF_HDIOB_M_PAD_O)
+                                                      1.094     1.094 r  rmii_refclk_IBUF_inst/INBUF_INST/O
+                         net (fo=1, routed)           0.000     1.094    rmii_refclk_IBUF_inst/OUT
+    G16                  IBUFCTRL (Prop_IBUFCTRL_HDIOB_M_I_O)
+                                                      0.000     1.094 r  rmii_refclk_IBUF_inst/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.113     1.207    rmii_refclk_IBUF
+    BUFGCE_HDIO_X1Y2     BUFGCE (Prop_BUFCE_BUFGCE_HDIO_I_O)
+                                                      0.019     1.226 r  rmii_input_buffer/O
+    X0Y4 (CLOCK_ROOT)    net (fo=1757, routed)        1.024     2.250    core/endpoint/frame_tx/clk
+    SLICE_X8Y298         FDRE                                         r  core/endpoint/frame_tx/audio_reg[104]/C
+
+
+
+
+
+--------------------------------------------------------------------------------------
+Path Group:  (none)
+From Clock:  rmii_ref
+  To Clock:  rmii_ref
+
+Max Delay            14 Endpoints
+Min Delay            14 Endpoints
+--------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack:                    inf
+  Source:                 core/endpoint/rmii_reset_pipe_reg[1]/C
+                            (rising edge-triggered cell FDPE clocked by rmii_ref  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            core/endpoint/rx_fifo/write_gray_reg[0]/CLR
+                            (recovery check against rising-edge clock rmii_ref  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Path Group:             (none)
+  Path Type:              Recovery (Max at Slow Process Corner)
+  Data Path Delay:        1.195ns  (logic 0.097ns (8.119%)  route 1.098ns (91.881%))
+  Logic Levels:           0  
+  Clock Path Skew:        -0.755ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.846ns
+    Source Clock Delay      (SCD):    3.601ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.235ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE + UU
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+    User Uncertainty         (UU):    0.200ns
+  Clock Net Delay (Source):      2.030ns (routing 0.872ns, distribution 1.158ns)
+  Clock Net Delay (Destination): 1.769ns (routing 0.792ns, distribution 0.977ns)
+  Timing Exception:       False Path
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock rmii_ref rise edge)
+                                                      0.000     0.000 r  
+    G16                                               0.000     0.000 r  rmii_refclk (IN)
+                         net (fo=0)                   0.000     0.000    rmii_refclk_IBUF_inst/I
+    G16                  INBUF (Prop_INBUF_HDIOB_M_PAD_O)
+                                                      1.332     1.332 r  rmii_refclk_IBUF_inst/INBUF_INST/O
+                         net (fo=1, routed)           0.000     1.332    rmii_refclk_IBUF_inst/OUT
+    G16                  IBUFCTRL (Prop_IBUFCTRL_HDIOB_M_I_O)
+                                                      0.000     1.332 r  rmii_refclk_IBUF_inst/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.211     1.543    rmii_refclk_IBUF
+    BUFGCE_HDIO_X1Y2     BUFGCE (Prop_BUFCE_BUFGCE_HDIO_I_O)
+                                                      0.028     1.571 r  rmii_input_buffer/O
+    X0Y4 (CLOCK_ROOT)    net (fo=1757, routed)        2.030     3.601    core/endpoint/rmii_clk
+    SLICE_X15Y309        FDPE                                         r  core/endpoint/rmii_reset_pipe_reg[1]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X15Y309        FDPE (Prop_AFF2_SLICEM_C_Q)
+                                                      0.097     3.698 f  core/endpoint/rmii_reset_pipe_reg[1]/Q
+                         net (fo=1055, routed)        1.098     4.796    core/endpoint/rx_fifo/write_reset[0]
+    SLICE_X17Y323        FDCE                                         f  core/endpoint/rx_fifo/write_gray_reg[0]/CLR
+  -------------------------------------------------------------------    -------------------
+
+                         (clock rmii_ref rise edge)
+                                                      0.000     0.000 r  
+    G16                                               0.000     0.000 r  rmii_refclk (IN)
+                         net (fo=0)                   0.000     0.000    rmii_refclk_IBUF_inst/I
+    G16                  INBUF (Prop_INBUF_HDIOB_M_PAD_O)
+                                                      0.878     0.878 r  rmii_refclk_IBUF_inst/INBUF_INST/O
+                         net (fo=1, routed)           0.000     0.878    rmii_refclk_IBUF_inst/OUT
+    G16                  IBUFCTRL (Prop_IBUFCTRL_HDIOB_M_I_O)
+                                                      0.000     0.878 r  rmii_refclk_IBUF_inst/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.175     1.053    rmii_refclk_IBUF
+    BUFGCE_HDIO_X1Y2     BUFGCE (Prop_BUFCE_BUFGCE_HDIO_I_O)
+                                                      0.024     1.077 r  rmii_input_buffer/O
+    X0Y4 (CLOCK_ROOT)    net (fo=1757, routed)        1.769     2.846    core/endpoint/rx_fifo/write_clk
+    SLICE_X17Y323        FDCE                                         r  core/endpoint/rx_fifo/write_gray_reg[0]/C
+
+
+
+
+
+Min Delay Paths
+--------------------------------------------------------------------------------------
+Slack:                    inf
+  Source:                 core/endpoint/rmii_reset_pipe_reg[1]/C
+                            (rising edge-triggered cell FDPE clocked by rmii_ref  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            core/endpoint/rx_fifo/read_meta_reg[0]/CLR
+                            (removal check against rising-edge clock rmii_ref  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Path Group:             (none)
+  Path Type:              Removal (Min at Fast Process Corner)
+  Data Path Delay:        0.487ns  (logic 0.039ns (8.003%)  route 0.448ns (91.997%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.387ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    2.377ns
+    Source Clock Delay      (SCD):    1.989ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+  Clock Uncertainty:      0.235ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE + UU
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+    User Uncertainty         (UU):    0.200ns
+  Clock Net Delay (Source):      1.032ns (routing 0.446ns, distribution 0.586ns)
+  Clock Net Delay (Destination): 1.151ns (routing 0.495ns, distribution 0.656ns)
+  Timing Exception:       False Path
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock rmii_ref rise edge)
+                                                      0.000     0.000 r  
+    G16                                               0.000     0.000 r  rmii_refclk (IN)
+                         net (fo=0)                   0.000     0.000    rmii_refclk_IBUF_inst/I
+    G16                  INBUF (Prop_INBUF_HDIOB_M_PAD_O)
+                                                      0.849     0.849 r  rmii_refclk_IBUF_inst/INBUF_INST/O
+                         net (fo=1, routed)           0.000     0.849    rmii_refclk_IBUF_inst/OUT
+    G16                  IBUFCTRL (Prop_IBUFCTRL_HDIOB_M_I_O)
+                                                      0.000     0.849 r  rmii_refclk_IBUF_inst/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.091     0.940    rmii_refclk_IBUF
+    BUFGCE_HDIO_X1Y2     BUFGCE (Prop_BUFCE_BUFGCE_HDIO_I_O)
+                                                      0.017     0.957 r  rmii_input_buffer/O
+    X0Y4 (CLOCK_ROOT)    net (fo=1757, routed)        1.032     1.989    core/endpoint/rmii_clk
+    SLICE_X15Y309        FDPE                                         r  core/endpoint/rmii_reset_pipe_reg[1]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X15Y309        FDPE (Prop_AFF2_SLICEM_C_Q)
+                                                      0.039     2.028 f  core/endpoint/rmii_reset_pipe_reg[1]/Q
+                         net (fo=1055, routed)        0.448     2.477    core/endpoint/rx_fifo/write_reset[0]
+    SLICE_X16Y323        FDCE                                         f  core/endpoint/rx_fifo/read_meta_reg[0]/CLR
+  -------------------------------------------------------------------    -------------------
+
+                         (clock rmii_ref rise edge)
+                                                      0.000     0.000 r  
+    G16                                               0.000     0.000 r  rmii_refclk (IN)
+                         net (fo=0)                   0.000     0.000    rmii_refclk_IBUF_inst/I
+    G16                  INBUF (Prop_INBUF_HDIOB_M_PAD_O)
+                                                      1.094     1.094 r  rmii_refclk_IBUF_inst/INBUF_INST/O
+                         net (fo=1, routed)           0.000     1.094    rmii_refclk_IBUF_inst/OUT
+    G16                  IBUFCTRL (Prop_IBUFCTRL_HDIOB_M_I_O)
+                                                      0.000     1.094 r  rmii_refclk_IBUF_inst/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.113     1.207    rmii_refclk_IBUF
+    BUFGCE_HDIO_X1Y2     BUFGCE (Prop_BUFCE_BUFGCE_HDIO_I_O)
+                                                      0.019     1.226 r  rmii_input_buffer/O
+    X0Y4 (CLOCK_ROOT)    net (fo=1757, routed)        1.151     2.377    core/endpoint/rx_fifo/write_clk
+    SLICE_X16Y323        FDCE                                         r  core/endpoint/rx_fifo/read_meta_reg[0]/C
+
+
+
+
+
+--------------------------------------------------------------------------------------
+Path Group:  (none)
+From Clock:  codec_bit
+  To Clock:  
+
+Max Delay             1 Endpoint
+Min Delay             1 Endpoint
+--------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack:                    inf
+  Source:                 core/endpoint/phase_reg[3]/Q
+                            (clock source 'codec_bit'  {rise@0.000ns fall@162.760ns period=325.520ns})
+  Destination:            dac_bclk
+                            (output port)
+  Path Group:             (none)
+  Path Type:              Max at Slow Process Corner
+  Data Path Delay:        5.607ns  (logic 3.279ns (58.477%)  route 2.328ns (41.523%))
+  Logic Levels:           3  (BUFGCE=1 LUT1=1 OBUF=1)
+  Clock Uncertainty:      0.638ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.050ns
+    Discrete Jitter          (DJ):    0.319ns
+    Phase Error              (PE):    0.476ns
+  Clock Net Delay (Source):      2.005ns (routing 0.888ns, distribution 1.117ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock codec_bit fall edge)
+                                                    162.760   162.760 f  
+    E17                                               0.000   162.760 r  mclk_in (IN)
+                         net (fo=0)                   0.000   162.760    mclk_in_IBUF_inst/I
+    E17                  INBUF (Prop_INBUF_HDIOB_M_PAD_O)
+                                                      1.296   164.056 r  mclk_in_IBUF_inst/INBUF_INST/O
+                         net (fo=1, routed)           0.000   164.056    mclk_in_IBUF_inst/OUT
+    E17                  IBUFCTRL (Prop_IBUFCTRL_HDIOB_M_I_O)
+                                                      0.000   164.056 r  mclk_in_IBUF_inst/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.211   164.267    mclk_in_IBUF
+    BUFGCE_HDIO_X1Y3     BUFGCE (Prop_BUFCE_BUFGCE_HDIO_I_O)
+                                                      0.028   164.295 r  mclk_input_buffer/O
+                         net (fo=1, routed)           0.566   164.861    mclk_buffered
+    MMCM_X0Y5            MMCME4_ADV (Prop_MMCM_CLKIN1_CLKOUT0)
+                                                     -2.284   162.577 r  audio_mmcm/CLKOUT0
+                         net (fo=1, routed)           0.257   162.834    audio_raw
+    BUFGCE_X0Y125        BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.028   162.862 r  audio_clock_buffer/O
+    X0Y4 (CLOCK_ROOT)    net (fo=1224, routed)        2.005   164.867    core/endpoint/audio_clk
+  -------------------------------------------------------------------    -------------------
+    SLICE_X7Y332         FDRE (Prop_GFF_SLICEM_C_Q)
+                                                      0.095   164.962 f  core/endpoint/phase_reg[3]/Q
+                         net (fo=1, routed)           0.753   165.715    core/endpoint/phase[3]
+    BUFGCE_X0Y121        BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.028   165.743 f  core/endpoint/phase[3]_BUFG_inst/O
+                         net (fo=62, routed)          0.888   166.631    core/endpoint/phase_BUFG[3]
+    SLICE_X17Y356        LUT1 (Prop_H6LUT_SLICEM_I0_O)
+                                                      0.100   166.731 r  core/endpoint/codec_bclk_INST_0/O
+                         net (fo=1, routed)           0.687   167.418    lopt
+    B15                  OBUF (Prop_OUTBUF_HDIOB_M_I_O)
+                                                      3.151   170.568 r  dac_bclk_OBUF_inst/O
+                         net (fo=0)                   0.000   170.568    dac_bclk
+    B15                                                               r  dac_bclk (OUT)
+  -------------------------------------------------------------------    -------------------
+
+
+
+
+
+Min Delay Paths
+--------------------------------------------------------------------------------------
+Slack:                    inf
+  Source:                 core/endpoint/phase_reg[3]/Q
+                            (clock source 'codec_bit'  {rise@0.000ns fall@162.760ns period=325.520ns})
+  Destination:            dac_bclk
+                            (output port)
+  Path Group:             (none)
+  Path Type:              Min at Fast Process Corner
+  Data Path Delay:        2.650ns  (logic 1.517ns (57.237%)  route 1.133ns (42.763%))
+  Logic Levels:           3  (BUFGCE=1 LUT1=1 OBUF=1)
+  Clock Uncertainty:      0.638ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.050ns
+    Discrete Jitter          (DJ):    0.319ns
+    Phase Error              (PE):    0.476ns
+  Clock Net Delay (Source):      1.018ns (routing 0.454ns, distribution 0.564ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock codec_bit rise edge)
+                                                      0.000     0.000 r  
+    E17                                               0.000     0.000 r  mclk_in (IN)
+                         net (fo=0)                   0.000     0.000    mclk_in_IBUF_inst/I
+    E17                  INBUF (Prop_INBUF_HDIOB_M_PAD_O)
+                                                      0.814     0.814 r  mclk_in_IBUF_inst/INBUF_INST/O
+                         net (fo=1, routed)           0.000     0.814    mclk_in_IBUF_inst/OUT
+    E17                  IBUFCTRL (Prop_IBUFCTRL_HDIOB_M_I_O)
+                                                      0.000     0.814 r  mclk_in_IBUF_inst/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.091     0.905    mclk_in_IBUF
+    BUFGCE_HDIO_X1Y3     BUFGCE (Prop_BUFCE_BUFGCE_HDIO_I_O)
+                                                      0.017     0.922 r  mclk_input_buffer/O
+                         net (fo=1, routed)           0.293     1.215    mclk_buffered
+    MMCM_X0Y5            MMCME4_ADV (Prop_MMCM_CLKIN1_CLKOUT0)
+                                                     -1.033     0.182 r  audio_mmcm/CLKOUT0
+                         net (fo=1, routed)           0.146     0.328    audio_raw
+    BUFGCE_X0Y125        BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.017     0.345 r  audio_clock_buffer/O
+    X0Y4 (CLOCK_ROOT)    net (fo=1224, routed)        1.018     1.363    core/endpoint/audio_clk
+  -------------------------------------------------------------------    -------------------
+    SLICE_X7Y332         FDRE (Prop_GFF_SLICEM_C_Q)
+                                                      0.039     1.402 r  core/endpoint/phase_reg[3]/Q
+                         net (fo=1, routed)           0.361     1.763    core/endpoint/phase[3]
+    BUFGCE_X0Y121        BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.017     1.780 r  core/endpoint/phase[3]_BUFG_inst/O
+                         net (fo=62, routed)          0.456     2.236    core/endpoint/phase_BUFG[3]
+    SLICE_X17Y356        LUT1 (Prop_H6LUT_SLICEM_I0_O)
+                                                      0.035     2.271 f  core/endpoint/codec_bclk_INST_0/O
+                         net (fo=1, routed)           0.316     2.587    lopt
+    B15                  OBUF (Prop_OUTBUF_HDIOB_M_I_O)
+                                                      1.465     4.051 f  dac_bclk_OBUF_inst/O
+                         net (fo=0)                   0.000     4.051    dac_bclk
+    B15                                                               f  dac_bclk (OUT)
+  -------------------------------------------------------------------    -------------------
+
+
+
+
+
+--------------------------------------------------------------------------------------
+Path Group:  (none)
+From Clock:  rmii_ref
+  To Clock:  
+
+Max Delay             1 Endpoint
+Min Delay             1 Endpoint
+--------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack:                    inf
+  Source:                 core/lan8720_management.phy_management/mdc_reg/C
+                            (rising edge-triggered cell FDRE clocked by rmii_ref  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            mdc
+                            (output port)
+  Path Group:             (none)
+  Path Type:              Max at Slow Process Corner
+  Data Path Delay:        4.082ns  (logic 3.263ns (79.930%)  route 0.819ns (20.070%))
+  Logic Levels:           1  (OBUF=1)
+  Clock Uncertainty:      0.225ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE + UU
+    Total System Jitter     (TSJ):    0.050ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+    User Uncertainty         (UU):    0.200ns
+  Clock Net Delay (Source):      2.016ns (routing 0.872ns, distribution 1.144ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock rmii_ref rise edge)
+                                                      0.000     0.000 r  
+    G16                                               0.000     0.000 r  rmii_refclk (IN)
+                         net (fo=0)                   0.000     0.000    rmii_refclk_IBUF_inst/I
+    G16                  INBUF (Prop_INBUF_HDIOB_M_PAD_O)
+                                                      1.332     1.332 r  rmii_refclk_IBUF_inst/INBUF_INST/O
+                         net (fo=1, routed)           0.000     1.332    rmii_refclk_IBUF_inst/OUT
+    G16                  IBUFCTRL (Prop_IBUFCTRL_HDIOB_M_I_O)
+                                                      0.000     1.332 r  rmii_refclk_IBUF_inst/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.211     1.543    rmii_refclk_IBUF
+    BUFGCE_HDIO_X1Y2     BUFGCE (Prop_BUFCE_BUFGCE_HDIO_I_O)
+                                                      0.028     1.571 r  rmii_input_buffer/O
+    X0Y4 (CLOCK_ROOT)    net (fo=1757, routed)        2.016     3.587    core/lan8720_management.phy_management/clk
+    SLICE_X18Y308        FDRE                                         r  core/lan8720_management.phy_management/mdc_reg/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X18Y308        FDRE (Prop_DFF_SLICEL_C_Q)
+                                                      0.096     3.683 r  core/lan8720_management.phy_management/mdc_reg/Q
+                         net (fo=6, routed)           0.819     4.502    mdc_OBUF
+    H16                  OBUF (Prop_OUTBUF_HDIOB_S_I_O)
+                                                      3.167     7.669 r  mdc_OBUF_inst/O
+                         net (fo=0)                   0.000     7.669    mdc
+    H16                                                               r  mdc (OUT)
+  -------------------------------------------------------------------    -------------------
+
+
+
+
+
+Min Delay Paths
+--------------------------------------------------------------------------------------
+Slack:                    inf
+  Source:                 core/lan8720_management.phy_management/mdc_reg/C
+                            (rising edge-triggered cell FDRE clocked by rmii_ref  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            mdc
+                            (output port)
+  Path Group:             (none)
+  Path Type:              Min at Fast Process Corner
+  Data Path Delay:        1.861ns  (logic 1.520ns (81.683%)  route 0.341ns (18.317%))
+  Logic Levels:           1  (OBUF=1)
+  Clock Uncertainty:      0.225ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE + UU
+    Total System Jitter     (TSJ):    0.050ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+    User Uncertainty         (UU):    0.200ns
+  Clock Net Delay (Source):      1.030ns (routing 0.446ns, distribution 0.584ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock rmii_ref rise edge)
+                                                      0.000     0.000 r  
+    G16                                               0.000     0.000 r  rmii_refclk (IN)
+                         net (fo=0)                   0.000     0.000    rmii_refclk_IBUF_inst/I
+    G16                  INBUF (Prop_INBUF_HDIOB_M_PAD_O)
+                                                      0.849     0.849 r  rmii_refclk_IBUF_inst/INBUF_INST/O
+                         net (fo=1, routed)           0.000     0.849    rmii_refclk_IBUF_inst/OUT
+    G16                  IBUFCTRL (Prop_IBUFCTRL_HDIOB_M_I_O)
+                                                      0.000     0.849 r  rmii_refclk_IBUF_inst/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.091     0.940    rmii_refclk_IBUF
+    BUFGCE_HDIO_X1Y2     BUFGCE (Prop_BUFCE_BUFGCE_HDIO_I_O)
+                                                      0.017     0.957 r  rmii_input_buffer/O
+    X0Y4 (CLOCK_ROOT)    net (fo=1757, routed)        1.030     1.987    core/lan8720_management.phy_management/clk
+    SLICE_X18Y308        FDRE                                         r  core/lan8720_management.phy_management/mdc_reg/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X18Y308        FDRE (Prop_DFF_SLICEL_C_Q)
+                                                      0.039     2.026 r  core/lan8720_management.phy_management/mdc_reg/Q
+                         net (fo=6, routed)           0.341     2.367    mdc_OBUF
+    H16                  OBUF (Prop_OUTBUF_HDIOB_S_I_O)
+                                                      1.481     3.848 r  mdc_OBUF_inst/O
+                         net (fo=0)                   0.000     3.848    mdc
+    H16                                                               r  mdc (OUT)
+  -------------------------------------------------------------------    -------------------
+
+
+
+
+
+--------------------------------------------------------------------------------------
+Path Group:  (none)
+From Clock:  
+  To Clock:  rmii_ref
+
+Max Delay             1 Endpoint
+Min Delay             1 Endpoint
+--------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack:                    inf
+  Source:                 audio_mmcm/LOCKED
+                            (internal pin)
+  Destination:            lock_sync_reg[0]/D
+                            (rising edge-triggered cell FDRE clocked by rmii_ref  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Path Group:             (none)
+  Path Type:              Setup (Max at Slow Process Corner)
+  Data Path Delay:        0.438ns  (logic 0.000ns (0.000%)  route 0.438ns (100.000%))
+  Logic Levels:           0  
+  Clock Uncertainty:      0.225ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE + UU
+    Total System Jitter     (TSJ):    0.050ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+    User Uncertainty         (UU):    0.200ns
+  Clock Net Delay (Destination): 1.755ns (routing 0.792ns, distribution 0.963ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+    MMCM_X0Y5            MMCME4_ADV                   0.000     0.000 r  audio_mmcm/LOCKED
+                         net (fo=2, routed)           0.438     0.438    audio_locked
+    SLICE_X1Y354         FDRE                                         r  lock_sync_reg[0]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock rmii_ref rise edge)
+                                                      0.000     0.000 r  
+    G16                                               0.000     0.000 r  rmii_refclk (IN)
+                         net (fo=0)                   0.000     0.000    rmii_refclk_IBUF_inst/I
+    G16                  INBUF (Prop_INBUF_HDIOB_M_PAD_O)
+                                                      0.878     0.878 r  rmii_refclk_IBUF_inst/INBUF_INST/O
+                         net (fo=1, routed)           0.000     0.878    rmii_refclk_IBUF_inst/OUT
+    G16                  IBUFCTRL (Prop_IBUFCTRL_HDIOB_M_I_O)
+                                                      0.000     0.878 r  rmii_refclk_IBUF_inst/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.175     1.053    rmii_refclk_IBUF
+    BUFGCE_HDIO_X1Y2     BUFGCE (Prop_BUFCE_BUFGCE_HDIO_I_O)
+                                                      0.024     1.077 r  rmii_input_buffer/O
+    X0Y4 (CLOCK_ROOT)    net (fo=1757, routed)        1.755     2.832    rmii_clk
+    SLICE_X1Y354         FDRE                                         r  lock_sync_reg[0]/C
+
+
+
+
+
+Min Delay Paths
+--------------------------------------------------------------------------------------
+Slack:                    inf
+  Source:                 audio_mmcm/LOCKED
+                            (internal pin)
+  Destination:            lock_sync_reg[0]/D
+                            (rising edge-triggered cell FDRE clocked by rmii_ref  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Path Group:             (none)
+  Path Type:              Hold (Min at Fast Process Corner)
+  Data Path Delay:        0.137ns  (logic 0.000ns (0.000%)  route 0.137ns (100.000%))
+  Logic Levels:           0  
+  Clock Uncertainty:      0.225ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE + UU
+    Total System Jitter     (TSJ):    0.050ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+    User Uncertainty         (UU):    0.200ns
+  Clock Net Delay (Destination): 1.145ns (routing 0.495ns, distribution 0.650ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+    MMCM_X0Y5            MMCME4_ADV                   0.000     0.000 r  audio_mmcm/LOCKED
+                         net (fo=2, routed)           0.137     0.137    audio_locked
+    SLICE_X1Y354         FDRE                                         r  lock_sync_reg[0]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock rmii_ref rise edge)
+                                                      0.000     0.000 r  
+    G16                                               0.000     0.000 r  rmii_refclk (IN)
+                         net (fo=0)                   0.000     0.000    rmii_refclk_IBUF_inst/I
+    G16                  INBUF (Prop_INBUF_HDIOB_M_PAD_O)
+                                                      1.094     1.094 r  rmii_refclk_IBUF_inst/INBUF_INST/O
+                         net (fo=1, routed)           0.000     1.094    rmii_refclk_IBUF_inst/OUT
+    G16                  IBUFCTRL (Prop_IBUFCTRL_HDIOB_M_I_O)
+                                                      0.000     1.094 r  rmii_refclk_IBUF_inst/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.113     1.207    rmii_refclk_IBUF
+    BUFGCE_HDIO_X1Y2     BUFGCE (Prop_BUFCE_BUFGCE_HDIO_I_O)
+                                                      0.019     1.226 r  rmii_input_buffer/O
+    X0Y4 (CLOCK_ROOT)    net (fo=1757, routed)        1.145     2.371    rmii_clk
+    SLICE_X1Y354         FDRE                                         r  lock_sync_reg[0]/C
+
+
+
+
+

@@ -1,0 +1,234 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+--------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version      : Vivado v.2025.2 (lin64) Build 6299465 Fri Nov 14 12:34:56 MST 2025
+| Date              : Sat Dec 19 14:40:29 2026
+| Host              : archlinux running 64-bit Arch Linux
+| Command           : report_exceptions -coverage -file /home/RSS/Projects/AES50/build/artifacts/vcu108-ddr-recheck/exceptions.rpt
+| Design            : vcu108_sgmii_aes50_top
+| Device            : xcvu095-ffva2104
+| Speed File        : -2  PRODUCTION 1.26 12-04-2018
+| Design State      : Routed
+| Temperature Grade : E
+--------------------------------------------------------------------------------------------------------------------------------------------------
+
+Exceptions Report
+
+Position  Type                     Setup           Hold   From      Through   To         Endpoints  From (%)  Through (%)  To (%)
+--------  -----------------------  --------------  -----  --------  --------  ---------  ---------  --------  -----------  ------
+3         False Path               false           false            1 pins               1                    100.00        
+4         False Path               false           false            1 pins               0                    0.00          
+5         False Path               false           false            1 pins               0                    0.00          
+6         False Path               -               false                      132 pins   132                               100.00
+7         False Path               -               false                      352 pins   352                               100.00
+8         Max Delay Datapath Only  max_dpo=5       -      1 pins              1 pins     1          100.00                 100.00
+9         Max Delay Datapath Only  max_dpo=5       -      32 pins             32 pins    32         100.00                 100.00
+10        Max Delay Datapath Only  max_dpo=3       -      1 pins              1 pins     1          100.00                 100.00
+11        Max Delay Datapath Only  max_dpo=3       -      1 pins              1 pins     1          100.00                 100.00
+12        Max Delay Datapath Only  max_dpo=3       -      1 pins              1 pins     1          100.00                 100.00
+13        Max Delay Datapath Only  max_dpo=3       -      1 pins              1 pins     1          100.00                 100.00
+14        Max Delay Datapath Only  max_dpo=3       -      28 pins             32 pins    28         100.00                 87.50
+15        Max Delay Datapath Only  max_dpo=3       -      32 pins             32 pins    32         100.00                 100.00
+16        Max Delay Datapath Only  max_dpo=10      -      1 pins              1 pins     1          100.00                 100.00
+17        Max Delay Datapath Only  max_dpo=10      -      20 pins             20 pins    20         100.00                 100.00
+18        Max Delay Datapath Only  max_dpo=10      -      11 pins             20 pins    11         100.00                 55.00
+19        Max Delay Datapath Only  max_dpo=10      -      11 pins             20 pins    11         100.00                 55.00
+20        Max Delay Datapath Only  max_dpo=10      -      11 pins             20 pins    11         100.00                 55.00
+21        Max Delay Datapath Only  max_dpo=10      -      11 pins             20 pins    11         100.00                 55.00
+22        Max Delay Datapath Only  max_dpo=10      -      1 pins              1 pins     1          100.00                 100.00
+23        Max Delay Datapath Only  max_dpo=3       -      1 pins              1 pins     1          100.00                 100.00
+24        Max Delay Datapath Only  max_dpo=3       -      1 pins              1 pins     1          100.00                 100.00
+25        Max Delay Datapath Only  max_dpo=3       -      1 pins              1 pins     1          100.00                 100.00
+26        Max Delay Datapath Only  max_dpo=3       -      16 pins             16 pins    16         100.00                 100.00
+27        Max Delay Datapath Only  max_dpo=3       -      9 pins              9 pins     9          100.00                 100.00
+28        Max Delay Datapath Only  max_dpo=3       -      1 pins              1 pins     1          100.00                 100.00
+29        Max Delay Datapath Only  max_dpo=12      -      1 pins              1 pins     1          100.00                 100.00
+30        Max Delay Datapath Only  max_dpo=12      -      9 pins              9 pins     9          100.00                 100.00
+31        False Path               false           false            1 pins               0                    100.00        
+32        False Path               false           false  1 pins              1 pins     0          0.00                   0.00
+33        False Path               false           false  1 pins              1 pins     0          0.00                   0.00
+34        False Path               false           false  1 pins              1 pins     0          0.00                   0.00
+35        False Path               false           false  1 pins              1 pins     1          100.00                 100.00
+36        False Path               false           false  1 pins              1 pins     1          100.00                 100.00
+37        False Path               false           false  1 pins              1 pins     1          100.00                 100.00
+38        False Path               false           false  16 cells            32 cells   16         100.00                 16.67
+39        False Path               false           false  1 cells             1 cells    1          100.00                 33.33
+40        False Path               false           false  1 cells             1 cells    1          100.00                 33.33
+41        False Path               false           false  1 cells             1 cells    1          100.00                 33.33
+42        False Path               false           false  1 cells             1 cells    1          100.00                 33.33
+43        False Path               false           false  1 cells             1 cells    1          100.00                 33.33
+44        False Path               false           false  1 cells             1 cells    1          100.00                 33.33
+45        False Path               false           false                      6 pins     5                                 83.33
+46        False Path               false           false                      6 pins     5                                 0.00
+47        False Path               false           false                      1 pins     1                                 100.00
+48        False Path               false           false                      1 pins     1                                 100.00
+49        False Path               false           false  16 pins             9 pins     9          68.75                  100.00
+50        False Path               false           false  16 pins             4 pins     4          75.00                  100.00
+51        False Path               false           false  16 pins             20 pins    1          12.50                  5.00
+52        False Path               false           false                      1 pins     1                                 100.00
+53        False Path               false           false                      1 pins     1                                 100.00
+54        False Path               false           false                      1 pins     1                                 100.00
+55        False Path               false           false                      12 pins    10                                83.33
+56        False Path               false           false                      6 pins     5                                 83.33
+57        False Path               false           false                      6 pins     5                                 83.33
+58        False Path               false           false                      6 pins     5                                 83.33
+59        False Path               false           false                      6 pins     5                                 83.33
+60        False Path               false           false                      18 pins    15                                83.33
+61        False Path               false           false  1 pins              1 pins     1          100.00                 100.00
+62        False Path               false           false  1 pins              1 pins     1          100.00                 100.00
+64        False Path               false           false                      1 pins     1                                 100.00
+65        False Path               false           false                      4 ports    4                                 75.00
+72        False Path               false           false  1 ports             1 pins     1          100.00                 100.00
+73        False Path               false           false                      1 ports    1                                 100.00
+74        False Path               false           false                      279 pins   265                               92.83
+75        Max Delay Datapath Only  max_dpo=20      -      1 clocks            1 clocks   305        100.00                 100.00
+76        Max Delay Datapath Only  max_dpo=20      -      1 clocks            1 clocks   306        100.00                 100.00
+77        Max Delay Datapath Only  max_dpo=8       -      5 cells             5 cells    5          100.00                 33.33
+79        Max Delay Datapath Only  max_dpo=8       -      4 cells             5 cells    4          100.00                 26.67
+81        Max Delay Datapath Only  max_dpo=8       -      5 cells             5 cells    5          100.00                 33.33
+83        Max Delay Datapath Only  max_dpo=8       -      4 cells             5 cells    4          100.00                 26.67
+85        Max Delay Datapath Only  max_dpo=20      -      2 cells             2 cells    2          100.00                 33.33
+87        Max Delay Datapath Only  max_dpo=20      -      2 cells             2 cells    2          100.00                 33.33
+89        Max Delay Datapath Only  max_dpo=20      -      2 cells             2 cells    2          100.00                 33.33
+91        Max Delay Datapath Only  max_dpo=20      -      2 cells             2 cells    2          100.00                 33.33
+93        Max Delay Datapath Only  max_dpo=20      -      10 cells            10 cells   10         100.00                 33.33
+95        False Path               false           false                      32 cells   31                                32.29
+98        False Path               false           false            1 pins               3                    100.00        
+99        False Path               false           false            1 pins               3                    100.00        
+101       False Path               false           false            1 pins               3                    100.00        
+103       False Path               false           false            1 pins               3                    100.00        
+105       False Path               false           false            1 pins               3                    100.00        
+106       False Path               false           false            1 pins               3                    100.00        
+107       False Path               false           false            1 pins               3                    100.00        
+108       False Path               false           false            1 pins               3                    100.00        
+109       False Path               false           false            1 pins               3                    100.00        
+110       False Path               false           false            1 pins               3                    100.00        
+111       False Path               false           false            1 pins               3                    100.00        
+112       False Path               false           false            1 pins               3                    100.00        
+113       False Path               false           false            1 pins               3                    100.00        
+114       False Path               false           false            1 pins               3                    100.00        
+115       False Path               false           false            1 pins               3                    100.00        
+116       False Path               false           false            1 pins               3                    100.00        
+117       False Path               false           false            1 pins               3                    100.00        
+118       False Path               false           false            1 pins               3                    100.00        
+119       False Path               false           false            1 pins               3                    100.00        
+120       False Path               false           false            1 pins               3                    100.00        
+121       False Path               false           false            1 pins               3                    100.00        
+122       False Path               false           false            1 pins               3                    100.00        
+123       False Path               false           false            1 pins               3                    100.00        
+124       False Path               false           false            1 pins               3                    100.00        
+126       False Path               false           false            1 pins               3                    100.00        
+128       False Path               false           false            1 pins               3                    100.00        
+130       False Path               false           false            1 pins               3                    100.00        
+131       False Path               false           false            1 pins               3                    100.00        
+133       False Path               false           false            1 pins               3                    100.00        
+134       False Path               false           false            1 pins               3                    100.00        
+135       False Path               false           false            1 pins               3                    100.00        
+137       False Path               false           false            1 pins               3                    100.00        
+139       Max Delay Datapath Only  max_dpo=20.345  -      6 cells             6 cells    6          100.00                 33.33
+141       Max Delay Datapath Only  max_dpo=3.333   -      6 cells             6 cells    6          100.00                 33.33
+143       Max Delay Datapath Only  max_dpo=3.333   -      6 cells             6 cells    6          100.00                 33.33
+145       Max Delay Datapath Only  max_dpo=20.345  -      6 cells             6 cells    6          100.00                 33.33
+147       Max Delay Datapath Only  max_dpo=3.333   -      6 cells             6 cells    6          100.00                 33.33
+149       Max Delay Datapath Only  max_dpo=20.345  -      6 cells             6 cells    6          100.00                 33.33
+151       Max Delay Datapath Only  max_dpo=3.333   -      6 cells             6 cells    6          100.00                 33.33
+153       Max Delay Datapath Only  max_dpo=3.333   -      6 cells             6 cells    6          100.00                 33.33
+155       Max Delay Datapath Only  max_dpo=3.333   -      6 cells             6 cells    6          100.00                 33.33
+157       Max Delay Datapath Only  max_dpo=20.345  -      6 cells             6 cells    6          100.00                 33.33
+159       Max Delay Datapath Only  max_dpo=20.345  -      6 cells             6 cells    6          100.00                 33.33
+161       Max Delay Datapath Only  max_dpo=3.333   -      6 cells             6 cells    6          100.00                 33.33
+163       Max Delay Datapath Only  max_dpo=20.345  -      6 cells             6 cells    6          100.00                 33.33
+165       Max Delay Datapath Only  max_dpo=20.345  -      6 cells             6 cells    6          100.00                 33.33
+167       Max Delay Datapath Only  max_dpo=3.333   -      6 cells             6 cells    6          100.00                 33.33
+169       Max Delay Datapath Only  max_dpo=20.345  -      6 cells             6 cells    6          100.00                 33.33
+171       Max Delay Datapath Only  max_dpo=3.333   -      6 cells             6 cells    6          100.00                 33.33
+173       Max Delay Datapath Only  max_dpo=3.333   -      6 cells             6 cells    6          100.00                 33.33
+175       Max Delay Datapath Only  max_dpo=20.345  -      6 cells             6 cells    6          100.00                 33.33
+177       Max Delay Datapath Only  max_dpo=20.345  -      6 cells             6 cells    6          100.00                 33.33
+179       Max Delay Datapath Only  max_dpo=1000    -      8 cells             8 cells    8          100.00                 33.33
+181       Max Delay Datapath Only  max_dpo=3.333   -      8 cells             8 cells    8          100.00                 33.33
+183       Max Delay Datapath Only  max_dpo=3.333   -      8 cells             8 cells    8          100.00                 33.33
+185       Max Delay Datapath Only  max_dpo=1000    -      8 cells             8 cells    8          100.00                 33.33
+187       Max Delay Datapath Only  max_dpo=3.333   -      4 cells             4 cells    4          100.00                 33.33
+189       Max Delay Datapath Only  max_dpo=3.333   -      4 cells             4 cells    4          100.00                 33.33
+191       Max Delay Datapath Only  max_dpo=1000    -      4 cells             4 cells    4          100.00                 33.33
+193       Max Delay Datapath Only  max_dpo=1000    -      4 cells             4 cells    4          100.00                 33.33
+195       False Path               false           false                      1 cells    0                                 0.00
+196       False Path               false           false                      1 cells    1                                 33.33
+197       False Path               false           false                      1 cells    1                                 33.33
+198       False Path               false           false                      1 cells    0                                 0.00
+199       False Path               false           false                      1 cells    1                                 33.33
+200       False Path               false           false                      1 cells    1                                 33.33
+201       False Path               false           false                      1 cells    1                                 33.33
+202       False Path               false           false                      1 cells    1                                 33.33
+203       False Path               false           false                      1 cells    0                                 0.00
+204       False Path               false           false                      1 cells    1                                 33.33
+205       False Path               false           false                      1 cells    0                                 0.00
+206       False Path               false           false                      1 cells    1                                 33.33
+207       Max Delay Datapath Only  max_dpo=20.345  -      16 pins   32 pins              3          100.00    50.00         
+208       Max Delay Datapath Only  max_dpo=20.345  -      16 pins             3 cells    3          18.75                  33.33
+209       Max Delay Datapath Only  max_dpo=20.345  -      208 pins  416 pins             178        100.00    50.00         
+210       Max Delay Datapath Only  max_dpo=20.345  -      208 pins            178 cells  178        85.58                  33.33
+211       Max Delay Datapath Only  max_dpo=20.345  -      208 pins  416 pins             168        100.00    50.00         
+212       Max Delay Datapath Only  max_dpo=20.345  -      208 pins            168 cells  168        80.77                  33.33
+213       Max Delay Datapath Only  max_dpo=20.345  -      208 pins  416 pins             177        100.00    50.00         
+214       Max Delay Datapath Only  max_dpo=20.345  -      208 pins            177 cells  177        85.10                  33.33
+215       Max Delay Datapath Only  max_dpo=3.333   -      176 pins  352 pins             154        100.00    50.00         
+216       Max Delay Datapath Only  max_dpo=3.333   -      176 pins            154 cells  154        87.50                  33.33
+217       Max Delay Datapath Only  max_dpo=3.333   -      160 pins  320 pins             138        100.00    50.00         
+218       Max Delay Datapath Only  max_dpo=3.333   -      160 pins            138 cells  138        86.25                  33.33
+219       Max Delay Datapath Only  max_dpo=3.333   -      176 pins  352 pins             154        100.00    50.00         
+220       Max Delay Datapath Only  max_dpo=3.333   -      176 pins            154 cells  154        87.50                  33.33
+221       Max Delay Datapath Only  max_dpo=3.333   -      160 pins  320 pins             139        100.00    50.00         
+222       Max Delay Datapath Only  max_dpo=3.333   -      160 pins            139 cells  139        86.88                  33.33
+223       Max Delay Datapath Only  max_dpo=20.345  -      98 pins   196 pins             82         100.00    50.00         
+224       Max Delay Datapath Only  max_dpo=20.345  -      98 pins             82 cells   82         83.67                  33.33
+225       Max Delay Datapath Only  max_dpo=3.333   -      216 pins  432 pins             141        100.00    50.00         
+226       Max Delay Datapath Only  max_dpo=3.333   -      216 pins            141 cells  141        65.28                  33.33
+227       Max Delay Datapath Only  max_dpo=3.333   -      192 pins  384 pins             123        100.00    50.00         
+228       Max Delay Datapath Only  max_dpo=3.333   -      192 pins            123 cells  123        64.06                  33.33
+229       Max Delay Datapath Only  max_dpo=3.333   -      200 pins  400 pins             131        100.00    50.00         
+230       Max Delay Datapath Only  max_dpo=3.333   -      200 pins            131 cells  131        65.50                  33.33
+231       Max Delay Datapath Only  max_dpo=3.333   -      48 pins   96 pins              26         100.00    50.00         
+232       Max Delay Datapath Only  max_dpo=3.333   -      48 pins             26 cells   26         54.17                  33.33
+233       Max Delay Datapath Only  max_dpo=3.333   -      24 pins   48 pins              9          100.00    50.00         
+234       Max Delay Datapath Only  max_dpo=3.333   -      24 pins             9 cells    9          37.50                  33.33
+235       Max Delay Datapath Only  max_dpo=20.345  -      8 pins    16 pins              2          100.00    50.00         
+236       Max Delay Datapath Only  max_dpo=20.345  -      8 pins              2 cells    2          25.00                  33.33
+237       Max Delay Datapath Only  max_dpo=20.345  -      2 pins    4 pins               1          100.00    50.00         
+238       Max Delay Datapath Only  max_dpo=20.345  -      2 pins              2 cells    1          50.00                  33.33
+239       Max Delay Datapath Only  max_dpo=20.345  -      8 pins    16 pins              2          100.00    50.00         
+240       Max Delay Datapath Only  max_dpo=20.345  -      8 pins              2 cells    2          25.00                  33.33
+242       False Path               false           false  59 pins             16 cells   16         27.12                  33.33
+243       Max Delay Datapath Only  max_dpo=33      -      4 cells             4 cells    4          100.00                 33.33
+245       Max Delay Datapath Only  max_dpo=13.332  -      4 cells             4 cells    4          100.00                 33.33
+247       False Path               false           false  59 pins             16 cells   16         27.12                  33.33
+248       Max Delay Datapath Only  max_dpo=13.332  -      4 cells             4 cells    4          100.00                 33.33
+250       Max Delay Datapath Only  max_dpo=33      -      4 cells             4 cells    4          100.00                 33.33
+252       False Path               false           false  1 cells             1 cells    1          100.00                 33.33
+253       False Path               false           false  1 cells             1 cells    1          100.00                 33.33
+254       False Path               false           false  1 cells             1 cells    1          100.00                 33.33
+255       False Path               false           false  1 cells             1 cells    1          100.00                 33.33
+256       False Path               false           false  1 cells             1 cells    1          100.00                 33.33
+257       False Path               false           false  1 cells             1 cells    1          100.00                 33.33
+258       False Path               false           false  1 cells             1 cells    1          100.00                 33.33
+259       False Path               false           false  3 cells             3 cells    3          100.00                 33.33
+260       False Path               false           false  1 cells             1 cells    1          100.00                 33.33
+261       False Path               false           false  1 cells             1 cells    1          100.00                 33.33
+262       False Path               false           false  1 cells             1 cells    1          100.00                 33.33
+263       False Path               false           false  1 cells             1 cells    1          100.00                 33.33
+264       False Path               false           false  28 cells            28 cells   28         100.00                 33.33
+265       False Path               false           false  3 cells             3 cells    3          100.00                 33.33
+266       False Path               false           false  18 cells            18 cells   18         100.00                 33.33
+267       False Path               false           false  1 cells             1 cells    1          100.00                 33.33
+268       False Path               false           false  4 cells             4 cells    4          100.00                 33.33
+269       False Path               false           false  4 cells             4 cells    4          100.00                 33.33
+270       False Path               false           false  3 cells             3 cells    3          100.00                 33.33
+271       False Path               false           false  1 cells             1 cells    1          100.00                 33.33
+272       False Path               false           false  1 cells             1 cells    1          100.00                 33.33
+273       False Path               false           false  1 cells             16 cells   16         100.00                 33.33
+274       False Path               false           false  1 cells             28 cells   28         100.00                 33.33
+275       False Path               false           false  1 cells             18 cells   18         100.00                 33.33
+276       False Path               false           false  1 cells             3 cells    3          100.00                 33.33
+277       False Path               false           false  963 pins            32 cells   32         13.29                  33.33
+
+Warning: the percentages reported indicate the number of pins covered by the exception relative to the number of pins specified implicitly or explicitly.
