@@ -2,13 +2,13 @@
 
 V2 的目标是让两端独立供电，板间只接一根 Cat5e。计划用两对双绞线传输 100BASE-TX 音频数据，另两对通过专用差分前端传输正向和回送同步信号，在接收侧恢复音频时钟。
 
-**当前阶段为 V1 基线复现**（`fe1c80d`）。以下演示仍需共享 MCK、两根同步线和跨板共地。单线缆前端、长线稳定性及商业设备互通均待验证。
+**[V2 本地时钟实测版](bench/v2-local-clock-20261221/README.md)**。断电拆下 PCM1808 和一分二线。两板各自产生音频时钟，使用正向同步、回送和共地。试听时 J52-8 → JB9 仍连接，接收端仅用它做调试观察。三线接法待断电拔线后复测。J52-8 是输出，禁止并接外部时钟源。
 
-VCU108 从 DDR4 循环读取 48 kHz 立体声，经 Cat5e 和 LAN8720 送到 UltraZed-EV，由 PCM5102A 输出模拟音频。实板组合为 `bench-ddr-audio-20261219-v1` 发送端和 `bench-audio-20261219-v1` FIFO 接收端。
+VCU108 从 DDR4 循环读取 48 kHz 立体声，经 Cat5e 和 LAN8720 送到 UltraZed-EV，由 PCM5102A 输出模拟音频。使用 V2 发送镜像和 `v2-local-clock-20261221` 的本地时钟 FIFO 接收镜像。V1 发送镜像需要外部 MCK，无法驱动新接线。
 
 [接线表](docs/board-pinout.md) · [上电播放](docs/howtouse.md) · [系统架构](docs/architecture.md) · [设计规格书](docs/SPEC/README.md) · [XDC 移植](docs/xdc-pinout.md) · [文档目录](docs/README.md)
 
-`rtl/` 保存硬件逻辑，`vivado/` 保存构建与约束，`bench/` 保存冻结台架，`sw/` 和 `sim/` 提供参考模型与仿真。歌曲和 DDR 构建产物由本机准备。协议互通范围见[候选线帧](docs/SPEC/wire-profile.md)。
+`rtl/` 保存硬件逻辑，`vivado/` 保存构建与约束，`bench/` 保存冻结台架，`sw/` 和 `sim/` 提供参考模型与仿真。歌曲由本机准备。协议互通范围见[候选线帧](docs/SPEC/wire-profile.md)。
 
 ## 快速换歌并播放
 
@@ -31,7 +31,7 @@ VCU108 从 DDR4 循环读取 48 kHz 立体声，经 Cat5e 和 LAN8720 送到 Ult
 
 **两板刚上电，电脑已有发送镜像和歌曲**，按下面三步操作。若 UltraZed 已加载 FIFO 接收镜像并一直通电，完成第 1 步后直接到第 3 步。首次克隆或缺少文件时，先看下方的[首次准备](#首次准备)。
 
-**上电前**按[接线表](docs/board-pinout.md)核对三处容易接错的线。PCM1808 的 12.288 MHz MCK 一分二到 J52-8 和 JB9，J52-10 与 JA11 共地，Cat5e 从 VCU108 接到外置 LAN8720 的 RJ45。接好两根同步线和 PCM5102A 后，给两板及三个模块供电，连接两路 USB JTAG。试听用 PCM5102A 的模拟输出。
+**上电前**按[接线表](docs/board-pinout.md)核对 J52-8 → JB9、J52-2 → JA7、JA4 → J52-4 和 J52-10 ↔ JA11。Cat5e 从 VCU108 接到 LAN8720 的 RJ45。给两板、LAN8720 和 PCM5102A 供电，连接两路 USB JTAG。
 
 ### 1. 检查演示文件
 
@@ -41,23 +41,20 @@ VCU108 从 DDR4 循环读取 48 kHz 立体声，经 Cat5e 和 LAN8720 送到 Ult
 cd /home/RSS/Projects/AES50-V2
 export PATH="/opt/Xilinx/2025.2/Vivado/bin:$PATH"
 command -v vivado
-ls -lh build/artifacts/vcu108-ddr/{vcu108_sgmii_aes50_top.bit,song.ltx} build/full/song.pcm
+bash bench/v2-local-clock-20261221/restore.sh
+ls -lh build/artifacts/vcu108-ddr-v2/{vcu108_sgmii_aes50_top.bit,song.ltx} build/full/song.pcm
 ```
 
 确认 Vivado 路径和三个文件均已列出。`.bit` 与 `.ltx` 应来自同一次构建。缺文件时先按下方说明补齐。
 
 ### 2. 先给 UltraZed 下载接收镜像
 
-```bash
-bash bench/bench-audio-20261219-v1/restore.sh
-```
-
-看到四项 `OK` 后，在 Vivado Hardware Manager 选择 **Open Target → Auto Connect**，右键 UltraZed 的 `xczu7` 系列器件，选择 **Program Device**。恢复脚本只负责解压与校验，下载需要在这里完成。
+看到上一步四项 `OK` 后，在 Vivado Hardware Manager 选择 **Open Target → Auto Connect**，右键 UltraZed 的 `xczu7` 系列器件，选择 **Program Device**。恢复脚本只负责解压与校验，下载需要在这里完成。
 
 | 字段 | 选择文件 |
 | --- | --- |
-| Program file | `build/rx_history/elastic/rx.bit` |
-| Probes file | `build/rx_history/elastic/rx.ltx` |
+| Program file | `build/local_rx/rx.bit` |
+| Probes file | `build/local_rx/rx.ltx` |
 
 点击 **Program**，等待成功。核对 VCU108 的 `xcvu095` 所在线缆序列号，随后关闭硬件目标以释放 JTAG。原台架使用 `210308A62363`。若序列号不同，将 [load_song.tcl](vivado/load_song.tcl) 中 `get_hw_targets` 的 `*/210308A62363` 改为实际目标。
 
@@ -79,9 +76,9 @@ frames=15653824 status=90005e33 -> 90011a40
 
 ### 首次准备
 
-首次克隆后先执行第 1 步设置路径。仓库提供冻结接收镜像。发送端构建产物和歌曲由本机准备，按缺少的文件执行相应命令。
+首次克隆后先执行第 1 步设置路径。恢复脚本提供两端实测镜像及探针。歌曲由本机准备。
 
-**缺发送镜像**时，使用装有 VCU108 板卡定义和对应器件支持的 Vivado 2025.2 构建一次。确认时序通过，再检查第 1 步的文件。
+**需要重新构建发送镜像**时，使用装有 VCU108 板卡定义和对应器件支持的 Vivado 2025.2 构建一次。确认时序通过，再检查第 1 步的文件。
 
 ```bash
 vivado -mode batch -source vivado/create_board_project.tcl -tclargs tx xcvu095-ffva2104-2-e build 12.288 --ddr

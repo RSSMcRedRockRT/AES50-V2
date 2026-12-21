@@ -1,30 +1,30 @@
 # 接好线后如何播放整首歌
 
-适用 Linux、Vivado 2025.2、VCU108 和 UltraZed-EV。按[接线表](board-pinout.md)检查公共地、共享 MCK、同步线、网线和 DAC。给两板和三个模块供电，接好两路 USB JTAG。电脑负责加载文件，网线直接连接发送板和 LAN8720。
+适用 Linux、Vivado 2025.2、VCU108 和 UltraZed-EV。断电拆掉 PCM1808 和分线器，实测时 J52-8 → JB9 仅作调试观察，拔线验证待完成。按[接线表](board-pinout.md)检查公共地、同步线、网线和 DAC。给两板、LAN8720 和 PCM5102A 供电，接好两路 USB JTAG。接收板使用本地时钟，等待网络和正向同步。
 
 ## 1. 准备环境
 
-在仓库根目录用同一个 Bash 终端执行。换电脑时将仓库和 Vivado 路径换成实际位置。需要 FFmpeg、gzip、sha256sum 和本地歌曲。Git 仓库提供接收镜像，发送镜像可在第 3 步生成。
+在仓库根目录用同一个 Bash 终端执行。换电脑时将仓库和 Vivado 路径换成实际位置。需要 FFmpeg、gzip、sha256sum 和本地歌曲。Git 仓库提供两端实测镜像。
 
 ```bash
 cd /home/RSS/Projects/AES50-V2
 export PATH="/opt/Xilinx/2025.2/Vivado/bin:$PATH"
 command -v vivado ffmpeg gzip sha256sum
-bash bench/bench-audio-20261219-v1/restore.sh
+bash bench/v2-local-clock-20261221/restore.sh
 ```
 
 看到四项校验均为 `OK` 再继续。恢复脚本只解压文件。下次启动若文件已经存在，可复用。
 
 ## 2. 先配置 UltraZed
 
-打开 Vivado Hardware Manager，选择 Open Target → Auto Connect，找到 `xczu7` 系列器件。右键 Program Device，Program file 选择 `build/rx_history/elastic/rx.bit`，Probes file 选择同目录 `rx.ltx`。完成后关闭硬件目标，释放 JTAG。该镜像包含已通过试听的 FIFO 接收路径。通用 `rx` 工程与此镜像使用不同的接收逻辑。
+打开 Vivado Hardware Manager，选择 Open Target → Auto Connect，找到 `xczu7` 系列器件。右键 Program Device，Program file 选择 `build/local_rx/rx.bit`，Probes file 选择同目录 `rx.ltx`。完成后关闭硬件目标，释放 JTAG。该镜像包含已通过试听的 FIFO 接收路径。通用 `rx` 工程与此镜像使用不同的接收逻辑。
 
 在 Hardware Manager 里同时记下 `xcvu095` 所在的线缆序列号。当前 [load_song.tcl](../vivado/load_song.tcl) 用 `*/210308A62363` 和 `xcvu095*` 筛选发送板。使用另一根线时将脚本里的序列号改成实际值。确认本机 `hw_server` 可在 `localhost:3121` 连接，关闭占用目标的其他会话。
 
 ## 3. 检查发送镜像
 
 ```bash
-image=build/artifacts/vcu108-ddr
+image=build/artifacts/vcu108-ddr-v2
 ls -lh "$image/vcu108_sgmii_aes50_top.bit" "$image/song.ltx"
 ```
 
@@ -69,13 +69,13 @@ frames=15653824 status=90005e33 -> 90011a40
 | --- | --- |
 | `VCU108 cable not found` | 核对目标序列号、USB 数据线、hw_server 和目标占用 |
 | `Expected one JTAG AXI core` | 核对 DDR 版 bit 与 song.ltx 配对，普通片段镜像缺少这个加载端口 |
-| 校准超时或回读失败 | 查 MCK、板卡型号、DDR 配置和供电，记录报错地址，再重新加载 |
+| 校准超时或回读失败 | 查板载 SYSCLK1/2、板卡型号、DDR 配置和供电，记录报错地址，再重新加载 |
 | 只有 LED0 亮 | LED0 表示 SGMII 时钟锁定。核对 LAN8720 供电、JB1、JA8/9、接收镜像和网线。若板载 PHY 需要复位，见下方步骤 |
 | 四灯亮且状态正常，耳机静音 | 确认音频接 UltraZed 侧 JA1/2/3，检查 DAC 共地、SCK 模式、XSMT 与模拟输出 |
-| 播放断续或咔嗒声 | 核对 FIFO 接收镜像、两支 MCK 接触、J52-10 到 JA11 共地和链路是否反复掉线 |
+| 播放断续或咔嗒声 | 核对 FIFO 接收镜像、双向同步线、J52-10 到 JA11 共地和链路是否反复掉线 |
 
-需要复位板载 PHY 时，先恢复第 1 步的诊断文件，按[冻结台架说明](../bench/bench-audio-20261219-v1/README.md)核对目标。可用下列命令在复位后装入 DDR 镜像，再执行第 5 步写歌。
+需要复位板载 PHY 时，先运行 `bash bench/bench-audio-20261219-v1/restore.sh` 恢复 PHY 诊断文件，按[冻结台架说明](../bench/bench-audio-20261219-v1/README.md)核对目标。可用下列命令在复位后装入 DDR 镜像，再执行第 5 步写歌。
 
 ```bash
-vivado -mode batch -source build/rx_history/probe.tcl -tclargs "$PWD/build/artifacts/vcu108-ddr/vcu108_sgmii_aes50_top.bit"
+vivado -mode batch -source build/rx_history/probe.tcl -tclargs "$PWD/build/artifacts/vcu108-ddr-v2/vcu108_sgmii_aes50_top.bit"
 ```

@@ -2,7 +2,7 @@
 lassign $argv path image
 set bytes [file size $path]
 if {$bytes == 0 || $bytes % 8 || $bytes > 0x40000000} {error {Invalid stereo PCM length}}
-if {$image eq ""} {set image build/artifacts/vcu108-ddr}
+if {$image eq ""} {set image build/artifacts/vcu108-ddr-v2}
 set image [file normalize $image]
 foreach artifact {vcu108_sgmii_aes50_top.bit song.ltx} {
     if {![file isfile [file join $image $artifact]]} {error "Missing $image/$artifact"}

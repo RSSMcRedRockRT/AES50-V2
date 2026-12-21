@@ -14,7 +14,8 @@
 | `sync_in` | BF7 | 入 | J52-4 ← JA4 |
 | `dac_sd` | AW16 | 出 | J52-5 本地 DAC DIN |
 | `adc_sd` | BB16 | 入 | J52-7 ← ADC DATA |
-| `mclk_in` | BC16 | 入 | J52-8 ← PCM1808 MCK |
+| `audio_ref_p/n` | G22 / G21 | 入 | 板内 SYSCLK2 300 MHz，DIFF_SSTL12 |
+| `mclk_out` | BC16 | 出 | J52-8 → UltraZed JB9，12.288 MHz，禁止并接外部时钟输出 |
 | `clk625_phy_p/n` | AT22 / AU22 | 入 | 板载 PHY 侧 625 MHz 差分时钟，LVDS_25 |
 | `sgmii_rx_p/n` | AR24 / AT24 | 入 | PHY 到 FPGA，DIFF_HSTL_I_18 |
 | `sgmii_tx_p/n` | AR23 / AR22 | 出 | FPGA 到 PHY，DIFF_HSTL_I_18 |
@@ -29,7 +30,7 @@ J52 信号与 PHY 复位为 LVCMOS18，LED 为 LVCMOS12。J52-6 在本顶层未�
 
 ## UltraZed-EV 载板 PL Pmod
 
-[引脚约束](../vivado/ultrazed_aes50.xdc) · [冻结接收顶层](../bench/bench-audio-20261219-v1/diag.sv)。表内均为 LVCMOS33。
+[引脚约束](../vivado/ultrazed_aes50.xdc) · [冻结接收顶层](../bench/v2-local-clock-20261221/diag.sv)。表内均为 LVCMOS33。
 
 | 端口 | 封装脚 | 方向 | 排针及对端 |
 | --- | --- | --- | --- |
@@ -46,7 +47,7 @@ J52 信号与 PHY 复位为 LVCMOS18，LED 为 LVCMOS12。J52-6 在本顶层未�
 | `rmii_crs_dv` | D15 | 入 | JB4 ← CRS，接收有效指示 |
 | `rmii_txd[0]` | F16 | 出 | JB7 → TX0 |
 | `rmii_txd[1]` | F15 | 出 | JB8 → TX1 |
-| `mclk_in` | E17 | 入 | JB9 ← MCK 12.288 MHz |
+| `mclk_in` | E17 | 入 | JB9 ← MCK 12.288 MHz，仅供 ILA 观察 |
 | `rmii_tx_en` | D17 | 出 | JB10 → TX-EN，发送使能 |
 
 JA10 空闲。TX 数据和使能设 FAST，音频、同步和 MDC 设 SLOW。时钟与数据延迟需随走线重新评估。冻结镜像的调试时钟另见[接收时钟约束](../bench/bench-audio-20261219-v1/clock.xdc)。
@@ -66,6 +67,6 @@ JA10 空闲。TX 数据和使能设 FAST，音频、同步和 MDC 设 SLOW。时
 ## 移植顺序
 
 1. 确认新板 FPGA 型号、可用 PL 连接器、PHY 接口和 DDR 型号。把每行扩成“逻辑端口 → 新板网络名 → 封装脚 → Bank/VCCO → 排针 → 外设”。从新板原理图沿网络追到连接器，核实收发方向、P/N 极性及上拉。
-2. 优先给 MCK 和 REFCLK 选时钟输入脚。当前 BC16 为非专用时钟脚，`CLOCK_DEDICATED_ROUTE FALSE` 是这块板的例外。按新时钟重新算 MMCM 和 `create_clock`。检查[发送时序](../vivado/vcu108_sgmii_aes50_timing.xdc)与[接收时序](../vivado/ultrazed_aes50_timing.xdc)的输入输出延迟。DDR 校准异步例外仅指向首级同步触发器。
+2. 为发送端差分参考、接收端 300 MHz 板内参考 AC8/AC7 和 REFCLK 选择时钟输入脚。发送端 BC16 用 ODDRE1 转发 MCK。按新时钟重新算 MMCM 和 `create_clock`。检查[发送时序](../vivado/vcu108_sgmii_aes50_timing.xdc)与[接收时序](../vivado/ultrazed_aes50_timing.xdc)的输入输出延迟。DDR 校准异步例外仅指向首级同步触发器。
 3. 修改[构建入口](../vivado/create_board_project.tcl)的器件、顶层、IP 和 XDC 选择。若新板使用 RGMII，需实现对应接口和时钟适配。保留音频帧格式及 FIFO 顺序。冻结 RX 镜像绑定原器件，新板需集成冻结接收逻辑并重新实现。
 4. 实现后在 Vivado Tcl 执行 `report_io`、`report_drc`、`report_cdc`、`report_timing_summary`，核对端口覆盖、时钟域和时序。更新加载器的 JTAG 目标及器件筛选，再依次验证时钟、PHY、短曲、整曲回绕。

@@ -24,7 +24,7 @@ MP3、FLAC、WAV 等输入由 ffmpeg 解码并重采样。默认对片段头尾�
 
 ## 构建与写入
 
-先确认 PCM1808 的实际 MCK 为 12.288 MHz。以下命令按该频率构建。24.576 MHz 模块需按对应参数重建两板。
+断电拆下 PCM1808 和一分二线，按 V2 接线表从 J52-8 向 JB9 提供 12.288 MHz。首次使用 V2 时重新构建发送镜像。
 
 ```sh
 /opt/Xilinx/2025.2/Vivado/bin/vivado -mode batch -nolog -nojournal \

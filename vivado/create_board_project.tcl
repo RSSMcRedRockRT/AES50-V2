@@ -110,7 +110,7 @@ if {$board eq "vcu108"} {
     add_files -fileset constrs_1 -norecurse [file join $root vivado vcu108_sgmii_aes50.xdc]
     set frequency_file [file join $destination mck_frequency.xdc]
     set handle [open $frequency_file w]
-    puts $handle "create_clock -name mck -period [expr {1000.0 / $mck_mhz}] \[get_ports mclk_in\]"
+    puts $handle {create_clock -name audio_ref -period 3.333333 [get_ports audio_ref_p]}
     puts $handle {create_clock -name phy_clk625 -period 1.600 [get_ports clk625_phy_p]}
     close $handle
     add_files -fileset constrs_1 -norecurse $frequency_file
@@ -147,7 +147,7 @@ update_compile_order -fileset sim_1
 puts "Configured [get_property NAME [current_project]]: $part top=$top MCK=$mck_mhz MHz"
 if {$action eq "build"} {
     set artifact_name ${board}-aes50
-    if {$ddr} {set artifact_name vcu108-ddr}
+    if {$ddr} {set artifact_name vcu108-ddr-v2}
     if {$song_samples > 0} {set artifact_name ${board}-music}
     set reports [file join $root build artifacts $artifact_name]
     file mkdir $reports

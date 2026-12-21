@@ -1,4 +1,5 @@
-set_clock_uncertainty 0.200 [get_clocks {mck phy_clk625}]
+create_generated_clock -name mck_out -source [get_pins audio_mmcm/CLKOUT1] -divide_by 1 [get_ports mclk_out]
+set_clock_uncertainty 0.200 [get_clocks {audio_ref phy_clk625}]
 set_output_delay -clock codec_bit -reference_pin [get_ports dac_bclk] -max 20.0 [get_ports {dac_lrck dac_sd}]
 set_output_delay -clock codec_bit -reference_pin [get_ports dac_bclk] -min -20.0 [get_ports {dac_lrck dac_sd}]
 set_false_path -from [get_ports sync_in] -to [get_pins core/endpoint/sync_rx/meta_reg/D]

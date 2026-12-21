@@ -11,7 +11,8 @@ module vcu108_sgmii_aes50_top #(
     inout wire [7:0] dram_dm_n, dram_dqs_c, dram_dqs_t,
     inout wire [63:0] dram_dq,
 `endif
-    input wire clk625_phy_p, clk625_phy_n, mclk_in, sync_in, adc_sd,
+    input wire clk625_phy_p, clk625_phy_n, audio_ref_p, audio_ref_n, sync_in, adc_sd,
+    output wire mclk_out,
     input wire sgmii_rx_p, sgmii_rx_n,
     output wire sgmii_tx_p, sgmii_tx_n,
     output wire sync_out, dac_bclk, dac_lrck, dac_sd, phy_reset_n,
@@ -34,7 +35,8 @@ module vcu108_sgmii_aes50_top #(
     end
     wire sgmii_reset = !sgmii_clocking_locked;
 
-    wire mclk_buffered, mclk_buffered_global;
+    wire audio_ref, intermediate_raw, intermediate_clk, intermediate_locked;
+    wire ref_feedback, ref_feedback_buffered, mclk_raw, mclk;
     wire rmii_clk, rmii_feedback, rmii_feedback_buffered;
     wire rmii_clk_raw, rmii_clock_locked;
     wire audio_clk, audio_clk_raw, audio_feedback, audio_feedback_buffered;
@@ -48,8 +50,18 @@ module vcu108_sgmii_aes50_top #(
     // RESET_B deasserted after FPGA configuration.
     assign phy_reset_n = 1'b1;
 
-    IBUF mclk_input_buffer (.I(mclk_in), .O(mclk_buffered));
-    BUFG mclk_global_buffer (.I(mclk_buffered), .O(mclk_buffered_global));
+    // SYSCLK2: 300 MHz * 16 / 5 / 5 = 192 MHz, independent of PHY link.
+    IBUFDS audio_ref_buffer (.I(audio_ref_p), .IB(audio_ref_n), .O(audio_ref));
+    MMCME3_BASE #(
+        .CLKIN1_PERIOD(3.333333), .CLKFBOUT_MULT_F(16.0),
+        .DIVCLK_DIVIDE(5), .CLKOUT0_DIVIDE_F(5.0)
+    ) ref_mmcm (
+        .CLKIN1(audio_ref), .CLKFBIN(ref_feedback_buffered),
+        .CLKFBOUT(ref_feedback), .CLKOUT0(intermediate_raw),
+        .LOCKED(intermediate_locked), .PWRDWN(1'b0), .RST(1'b0)
+    );
+    BUFG ref_feedback_buffer (.I(ref_feedback), .O(ref_feedback_buffered));
+    BUFG intermediate_buffer (.I(intermediate_raw), .O(intermediate_clk));
 
     vcu108_sgmii_clocking sgmii_clocks (
         .refclk625_p(clk625_phy_p), .refclk625_n(clk625_phy_n), .reset(1'b0),
@@ -69,16 +81,18 @@ module vcu108_sgmii_aes50_top #(
     BUFG rmii_clock_buffer (.I(rmii_clk_raw), .O(rmii_clk));
 
     MMCME3_BASE #(
-        .CLKIN1_PERIOD(MCK_24M576 ? 40.690104 : 81.380208),
-        .CLKFBOUT_MULT_F(MCK_24M576 ? 32.0 : 64.0),
-        .DIVCLK_DIVIDE(1), .CLKOUT0_DIVIDE_F(16.0)
+        .CLKIN1_PERIOD(5.208333), .CLKFBOUT_MULT_F(32.0),
+        .DIVCLK_DIVIDE(5), .CLKOUT0_DIVIDE_F(25.0),
+        .CLKOUT1_DIVIDE(MCK_24M576 ? 50 : 100)
     ) audio_mmcm (
-        .CLKIN1(mclk_buffered_global), .CLKFBIN(audio_feedback_buffered),
-        .CLKFBOUT(audio_feedback), .CLKOUT0(audio_clk_raw),
-        .LOCKED(audio_locked), .PWRDWN(1'b0), .RST(1'b0)
+        .CLKIN1(intermediate_clk), .CLKFBIN(audio_feedback_buffered),
+        .CLKFBOUT(audio_feedback), .CLKOUT0(audio_clk_raw), .CLKOUT1(mclk_raw),
+        .LOCKED(audio_locked), .PWRDWN(1'b0), .RST(!intermediate_locked)
     );
     BUFG audio_feedback_buffer (.I(audio_feedback), .O(audio_feedback_buffered));
     BUFG audio_clock_buffer (.I(audio_clk_raw), .O(audio_clk));
+    BUFG mclk_output_buffer (.I(mclk_raw), .O(mclk));
+    ODDRE1 forward_mclk (.C(mclk), .D1(1'b1), .D2(1'b0), .SR(1'b0), .Q(mclk_out));
 
     vcu108_sgmii_pcs sgmii_pcs (
         .txp(sgmii_tx_p), .txn(sgmii_tx_n),
