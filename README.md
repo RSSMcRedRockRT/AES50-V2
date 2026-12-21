@@ -2,9 +2,9 @@
 
 V2 的目标是让两端独立供电，板间只接一根 Cat5e。计划用两对双绞线传输 100BASE-TX 音频数据，另两对通过专用差分前端传输正向和回送同步信号，在接收侧恢复音频时钟。
 
-**[V2 本地时钟实测版](bench/v2-local-clock-20261221/README.md)**。断电拆下 PCM1808 和一分二线。两板各自产生音频时钟，使用正向同步、回送和共地。试听时 J52-8 → JB9 仍连接，接收端仅用它做调试观察。三线接法待断电拔线后复测。J52-8 是输出，禁止并接外部时钟源。
+**[V2 第一阶段三线稳定版](bench/v2-stage1-stable-20261221/README.md)**。断电拆下 PCM1808 和一分二线。两板各自产生音频时钟，使用正向同步、回送和共地。实板已验证一根 Cat5e 加三根杜邦线。J52-8 和 JB9 均留空。J52-8 是输出，禁止并接外部时钟源。
 
-VCU108 从 DDR4 循环读取 48 kHz 立体声，经 Cat5e 和 LAN8720 送到 UltraZed-EV，由 PCM5102A 输出模拟音频。使用 V2 发送镜像和 `v2-local-clock-20261221` 的本地时钟 FIFO 接收镜像。V1 发送镜像需要外部 MCK，无法驱动新接线。
+VCU108 从 DDR4 循环读取 48 kHz 立体声，经 Cat5e 和 LAN8720 送到 UltraZed-EV，由 PCM5102A 输出模拟音频。使用 V2 发送镜像和 `v2-stage1-stable-20261221` 的本地时钟 FIFO 接收镜像。V1 发送镜像需要外部 MCK，无法驱动新接线。
 
 [接线表](docs/board-pinout.md) · [上电播放](docs/howtouse.md) · [系统架构](docs/architecture.md) · [设计规格书](docs/SPEC/README.md) · [XDC 移植](docs/xdc-pinout.md) · [文档目录](docs/README.md)
 
@@ -31,7 +31,7 @@ VCU108 从 DDR4 循环读取 48 kHz 立体声，经 Cat5e 和 LAN8720 送到 Ult
 
 **两板刚上电，电脑已有发送镜像和歌曲**，按下面三步操作。若 UltraZed 已加载 FIFO 接收镜像并一直通电，完成第 1 步后直接到第 3 步。首次克隆或缺少文件时，先看下方的[首次准备](#首次准备)。
 
-**上电前**按[接线表](docs/board-pinout.md)核对 J52-8 → JB9、J52-2 → JA7、JA4 → J52-4 和 J52-10 ↔ JA11。Cat5e 从 VCU108 接到 LAN8720 的 RJ45。给两板、LAN8720 和 PCM5102A 供电，连接两路 USB JTAG。
+**上电前**按[接线表](docs/board-pinout.md)核对 J52-2 → JA7、JA4 → J52-4 和 J52-10 ↔ JA11。Cat5e 从 VCU108 接到 LAN8720 的 RJ45。给两板、LAN8720 和 PCM5102A 供电，连接两路 USB JTAG。
 
 ### 1. 检查演示文件
 
@@ -41,7 +41,7 @@ VCU108 从 DDR4 循环读取 48 kHz 立体声，经 Cat5e 和 LAN8720 送到 Ult
 cd /home/RSS/Projects/AES50-V2
 export PATH="/opt/Xilinx/2025.2/Vivado/bin:$PATH"
 command -v vivado
-bash bench/v2-local-clock-20261221/restore.sh
+bash bench/v2-stage1-stable-20261221/restore.sh
 ls -lh build/artifacts/vcu108-ddr-v2/{vcu108_sgmii_aes50_top.bit,song.ltx} build/full/song.pcm
 ```
 
@@ -53,8 +53,8 @@ ls -lh build/artifacts/vcu108-ddr-v2/{vcu108_sgmii_aes50_top.bit,song.ltx} build
 
 | 字段 | 选择文件 |
 | --- | --- |
-| Program file | `build/local_rx/rx.bit` |
-| Probes file | `build/local_rx/rx.ltx` |
+| Program file | `build/rx_guard/rx.bit` |
+| Probes file | `build/rx_guard/rx.ltx` |
 
 点击 **Program**，等待成功。核对 VCU108 的 `xcvu095` 所在线缆序列号，随后关闭硬件目标以释放 JTAG。原台架使用 `210308A62363`。若序列号不同，将 [load_song.tcl](vivado/load_song.tcl) 中 `get_hw_targets` 的 `*/210308A62363` 改为实际目标。
 

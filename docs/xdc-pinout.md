@@ -15,7 +15,7 @@
 | `dac_sd` | AW16 | 出 | J52-5 本地 DAC DIN |
 | `adc_sd` | BB16 | 入 | J52-7 ← ADC DATA |
 | `audio_ref_p/n` | G22 / G21 | 入 | 板内 SYSCLK2 300 MHz，DIFF_SSTL12 |
-| `mclk_out` | BC16 | 出 | J52-8 → UltraZed JB9，12.288 MHz，禁止并接外部时钟输出 |
+| `mclk_out` | BC16 | 出 | J52-8 留空，仍输出 12.288 MHz，禁止并接外部时钟输出 |
 | `clk625_phy_p/n` | AT22 / AU22 | 入 | 板载 PHY 侧 625 MHz 差分时钟，LVDS_25 |
 | `sgmii_rx_p/n` | AR24 / AT24 | 入 | PHY 到 FPGA，DIFF_HSTL_I_18 |
 | `sgmii_tx_p/n` | AR23 / AR22 | 出 | FPGA 到 PHY，DIFF_HSTL_I_18 |
@@ -30,7 +30,7 @@ J52 信号与 PHY 复位为 LVCMOS18，LED 为 LVCMOS12。J52-6 在本顶层未�
 
 ## UltraZed-EV 载板 PL Pmod
 
-[引脚约束](../vivado/ultrazed_aes50.xdc) · [冻结接收顶层](../bench/v2-local-clock-20261221/diag.sv)。表内均为 LVCMOS33。
+[引脚约束](../vivado/ultrazed_aes50.xdc) · [冻结接收顶层](../bench/v2-stage1-stable-20261221/diag.sv)。表内均为 LVCMOS33。
 
 | 端口 | 封装脚 | 方向 | 排针及对端 |
 | --- | --- | --- | --- |
@@ -47,7 +47,7 @@ J52 信号与 PHY 复位为 LVCMOS18，LED 为 LVCMOS12。J52-6 在本顶层未�
 | `rmii_crs_dv` | D15 | 入 | JB4 ← CRS，接收有效指示 |
 | `rmii_txd[0]` | F16 | 出 | JB7 → TX0 |
 | `rmii_txd[1]` | F15 | 出 | JB8 → TX1 |
-| `mclk_in` | E17 | 入 | JB9 ← MCK 12.288 MHz，仅供 ILA 观察 |
+| `mclk_in` | E17 | 入 | JB9 留空，内部下拉，仅供 ILA 观察 |
 | `rmii_tx_en` | D17 | 出 | JB10 → TX-EN，发送使能 |
 
 JA10 空闲。TX 数据和使能设 FAST，音频、同步和 MDC 设 SLOW。时钟与数据延迟需随走线重新评估。冻结镜像的调试时钟另见[接收时钟约束](../bench/bench-audio-20261219-v1/clock.xdc)。

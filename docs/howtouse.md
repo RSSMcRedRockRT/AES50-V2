@@ -1,6 +1,6 @@
 # 接好线后如何播放整首歌
 
-适用 Linux、Vivado 2025.2、VCU108 和 UltraZed-EV。断电拆掉 PCM1808 和分线器，实测时 J52-8 → JB9 仅作调试观察，拔线验证待完成。按[接线表](board-pinout.md)检查公共地、同步线、网线和 DAC。给两板、LAN8720 和 PCM5102A 供电，接好两路 USB JTAG。接收板使用本地时钟，等待网络和正向同步。
+适用 Linux、Vivado 2025.2、VCU108 和 UltraZed-EV。断电拆掉 PCM1808 和分线器，J52-8 和 JB9 均留空。按[接线表](board-pinout.md)检查公共地、同步线、网线和 DAC。给两板、LAN8720 和 PCM5102A 供电，接好两路 USB JTAG。接收板使用本地时钟，等待网络和正向同步。
 
 ## 1. 准备环境
 
@@ -10,14 +10,14 @@
 cd /home/RSS/Projects/AES50-V2
 export PATH="/opt/Xilinx/2025.2/Vivado/bin:$PATH"
 command -v vivado ffmpeg gzip sha256sum
-bash bench/v2-local-clock-20261221/restore.sh
+bash bench/v2-stage1-stable-20261221/restore.sh
 ```
 
 看到四项校验均为 `OK` 再继续。恢复脚本只解压文件。下次启动若文件已经存在，可复用。
 
 ## 2. 先配置 UltraZed
 
-打开 Vivado Hardware Manager，选择 Open Target → Auto Connect，找到 `xczu7` 系列器件。右键 Program Device，Program file 选择 `build/local_rx/rx.bit`，Probes file 选择同目录 `rx.ltx`。完成后关闭硬件目标，释放 JTAG。该镜像包含已通过试听的 FIFO 接收路径。通用 `rx` 工程与此镜像使用不同的接收逻辑。
+打开 Vivado Hardware Manager，选择 Open Target → Auto Connect，找到 `xczu7` 系列器件。右键 Program Device，Program file 选择 `build/rx_guard/rx.bit`，Probes file 选择同目录 `rx.ltx`。完成后关闭硬件目标，释放 JTAG。该镜像包含已通过试听的 FIFO 接收路径。通用 `rx` 工程与此镜像使用不同的接收逻辑。
 
 在 Hardware Manager 里同时记下 `xcvu095` 所在的线缆序列号。当前 [load_song.tcl](../vivado/load_song.tcl) 用 `*/210308A62363` 和 `xcvu095*` 筛选发送板。使用另一根线时将脚本里的序列号改成实际值。确认本机 `hw_server` 可在 `localhost:3121` 连接，关闭占用目标的其他会话。
 

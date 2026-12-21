@@ -9,11 +9,11 @@
 | 位置 | 实际入口 | 对阅读源码的影响 |
 | --- | --- | --- |
 | VCU108 主端 | V2 第一阶段，`tx … build 12.288 --ddr` | 从 SYSCLK2 合成 MCK，定义 `AES50_DDR_SONG` 启用 DDR4、JTAG AXI 和 `ddr_song_player` |
-| UltraZed-EV 从端 | `v2-local-clock-20261221` 的 `rx.bit` 和 `rx.ltx` | 以冻结的 `diag.sv`、`core.sv`、`stable.sv` 和 `endpoint.sv` 为准，按 FIFO 顺序播出 |
+| UltraZed-EV 从端 | `v2-stage1-stable-20261221` 的 `rx.bit` 和 `rx.ltx` | 以冻结的 `diag.sv`、`core.sv`、`stable.sv` 和 `endpoint.sv` 为准，按 FIFO 顺序播出 |
 | 通用接收工程 | `create_board_project.tcl` 的 `rx` 分支 | 使用 `rtl/` 下的顶层和 `aes50_playback`，适合研究严格时隙与参考向量 |
 | 片段演示 | `tx` 构建时提供歌曲目录 | 用 `pcm_song_player` 从片上 ROM 读取 `song.hex`，歌曲内容参与构建 |
 
-冻结接收源码和通用 RTL 有同名模块。追踪耳机里的声音时，从冻结的 `endpoint.sv` 查 `played` 和 `pcm_out`。追踪 VCU108 的歌曲位置时，从 `rtl/` 下的 `aes50_endpoint.sv` 查 `pcm_tx_tick`。把两套同名定义同时加入工程会造成冲突。[构建入口](../vivado/create_board_project.tcl) · [冻结接收端说明](../bench/v2-local-clock-20261221/README.md)
+冻结接收源码和通用 RTL 有同名模块。追踪耳机里的声音时，从冻结的 `endpoint.sv` 查 `played` 和 `pcm_out`。追踪 VCU108 的歌曲位置时，从 `rtl/` 下的 `aes50_endpoint.sv` 查 `pcm_tx_tick`。把两套同名定义同时加入工程会造成冲突。[构建入口](../vivado/create_board_project.tcl) · [冻结接收端说明](../bench/v2-stage1-stable-20261221/README.md)
 
 ```mermaid
 flowchart TD
@@ -40,7 +40,7 @@ flowchart TD
   RXCLK -->|同步回送| TXCLK
 ```
 
-两个端点都有收发逻辑，网线可以双向传帧。正向同步和回送各走一根独立导线，实测时另接 MCK 调试线，两板共地。歌曲从内存取得。UltraZed 的 PL 直接连接外置 PHY，播放路径无需运行 PS 端应用、配置 IP 地址或由电脑实时送包。
+两个端点都有收发逻辑，网线可以双向传帧。正向同步和回送各走一根独立导线，另用一根线共地。歌曲从内存取得。UltraZed 的 PL 直接连接外置 PHY，播放路径无需运行 PS 端应用、配置 IP 地址或由电脑实时送包。
 
 ## 2. 先分清采样、块和线帧
 
@@ -90,7 +90,7 @@ flowchart TD
 
 | 时钟或事件 | 来源与周期 | 消费者 |
 | --- | --- | --- |
-| MCK | VCU108 J52-8 输出 12.288 MHz，约 81.38 ns | UltraZed JB9 调试输入 |
+| MCK | VCU108 J52-8 输出 12.288 MHz，约 81.38 ns | J52-8 和 JB9 均留空 |
 | `audio_clk` | 两板各自产生 49.152 MHz，约 20.345 ns | 同步、采样、组块、播放。从端 MMCM 倍频 80 再除 20 |
 | BCK | 音频时钟除 16，3.072 MHz | I²S 位时钟，每对采样 64 个周期 |
 | `sample_ce`、LRCK | 每 1,024 个音频周期一个采样时刻，48 kHz | 前者为内部使能，后者为 DAC 声道选择波形 |
@@ -99,7 +99,9 @@ flowchart TD
 | DDR 参考时钟 | VCU108 板内 300 MHz，约 3.333 ns | DDR4 IP 产生独立 UI 时钟 |
 | `user_sys_clk_p/n` | UltraZed 板内 300 MHz | 接收端音频和调试时钟源 |
 
-两板本地振荡器有频差。从端进入 armed 状态后，在同步上升沿检查 `phase[3:0]`。值为 1 时递增两拍，值为 5 时保持一拍，其余正常递增，微调 BCLK 高电平长度。主端从 J52-2 向 JA7 发同步脉冲，从端用 JA4 回送到 J52-4。主端也检查回送，所以即便能读写 DDR，只要同步链没有建立，采样位置仍可能停住。两板的 BCK 和 LRCK 分别驱动本地外设，实测时跨板连接同步、回送、地和 MCK 调试线。
+两板本地振荡器有频差。从端进入 armed 状态后，在同步上升沿检查 `phase[3:0]`。值为 1 时递增两拍，值为 5 时保持一拍，其余正常递增，微调 BCLK 高电平长度。主端从 J52-2 向 JA7 发同步脉冲，从端用 JA4 回送到 J52-4。主端也检查回送，所以即便能读写 DDR，只要同步链没有建立，采样位置仍可能停住。两板的 BCK 和 LRCK 分别驱动本地外设，板间以三根杜邦线传递同步、回送并共地。
+
+接收端[同步检测器](../bench/v2-stage1-stable-20261221/sync.sv)将超时阈值设为 128 拍（约 2.60 µs）。启动时回送经过同步器的输入电平。`armed && locked` 成立后，根据跟踪的本地相位再生回送信号，短时输入缺口期间继续播放。持续超时则解除锁定，重新等待同步。
 
 ### 发送端时钟树
 
@@ -191,7 +193,7 @@ sequenceDiagram
 | 输出幅度 | `locked` 时输出 `played` | 两声道各自有符号右移四位，约衰减 24.1 dB |
 | 验证用途 | 双向固定延迟与故障向量 | 当前实板的连续播放与间断恢复 |
 
-[冻结端点](../bench/v2-local-clock-20261221/endpoint.sv) 在 `sample_index=0` 且 `run_sample`、`rx_read_valid` 同时为真时取出一块。最高的 48 位音频 `[287:240]` 交给 `played`，余下五对存进 `pending_audio`。之后五拍依次移出这五对。第六对播完，索引归零，才需要下一块。这样即便 FIFO 此时已空，手里的五对仍可正常播完。
+[冻结端点](../bench/v2-stage1-stable-20261221/endpoint.sv) 在 `sample_index=0` 且 `run_sample`、`rx_read_valid` 同时为真时取出一块。最高的 48 位音频 `[287:240]` 交给 `played`，余下五对存进 `pending_audio`。之后五拍依次移出这五对。第六对播完，索引归零，才需要下一块。这样即便 FIFO 此时已空，手里的五对仍可正常播完。
 
 假设 A 块刚播完，B 块校验失败，C 块在三个采样节拍后才可见。此时输出可能是 `A4、A5、0、0、0、C0、C1…`。第一次空读将 `streaming` 清零并产生一次 `missing`，后续连续空读继续静音。C 到达即可从 C0 恢复。若 C 已经排在队首，则直接接上 C0。由此可见，拒收计数和听到的静音长度并非一一对应。同步失锁时清空当前块和播放状态，重新建立同步后从新队首开始。
 
@@ -234,9 +236,9 @@ sequenceDiagram
 
 ### 冻结镜像和调试路径
 
-[diag.sv](../bench/v2-local-clock-20261221/diag.sv) 是实板接收顶层，接入独立调试时钟，采集时钟、同步、RMII 和 DAC 引脚状态。[core.sv](../bench/bench-audio-20261219-v1/core.sv) 连接从端和调试计数。[stable.sv](../bench/bench-audio-20261219-v1/stable.sv) 的 MDC 半周期默认 50 个 RMII 拍，折合约 500 kHz，轮询计数 500,000 拍约 10 ms，实际还要加寄存器事务时间。[endpoint.sv](../bench/v2-local-clock-20261221/endpoint.sv) 实现 FIFO 播放。[pcm_test_tone.sv](../bench/bench-audio-20261219-v1/pcm_test_tone.sv) 保留冻结核心的本地测试信号依赖。
+[diag.sv](../bench/v2-stage1-stable-20261221/diag.sv) 是实板接收顶层，接入独立调试时钟，采集时钟、同步、RMII 和 DAC 引脚状态。[core.sv](../bench/bench-audio-20261219-v1/core.sv) 连接从端和调试计数。[stable.sv](../bench/bench-audio-20261219-v1/stable.sv) 的 MDC 半周期默认 50 个 RMII 拍，折合约 500 kHz，轮询计数 500,000 拍约 10 ms，实际还要加寄存器事务时间。[endpoint.sv](../bench/v2-stage1-stable-20261221/endpoint.sv) 实现 FIFO 播放。[pcm_test_tone.sv](../bench/bench-audio-20261219-v1/pcm_test_tone.sv) 保留冻结核心的本地测试信号依赖。
 
-[restore.sh](../bench/v2-local-clock-20261221/restore.sh) 解压并校验两个镜像及各自的探针。`rx.bit` 用于接收板，[phy_diag.sv](../bench/bench-audio-20261219-v1/phy_diag.sv) 对应的临时诊断镜像由 [probe.tcl](../bench/bench-audio-20261219-v1/probe.tcl) 在发送板上复位、检查 PHY，随后装回指定镜像。主工程的 [program_board.tcl](../vivado/program_board.tcl) 服务常规板卡与片段模式，整曲演示使用 `load_song.tcl`。冻结接收工程重建步骤见[恢复说明](../bench/v2-local-clock-20261221/README.md)。
+[restore.sh](../bench/v2-stage1-stable-20261221/restore.sh) 解压并校验两个镜像及各自的探针。`rx.bit` 用于接收板，[phy_diag.sv](../bench/bench-audio-20261219-v1/phy_diag.sv) 对应的临时诊断镜像由 [probe.tcl](../bench/bench-audio-20261219-v1/probe.tcl) 在发送板上复位、检查 PHY，随后装回指定镜像。主工程的 [program_board.tcl](../vivado/program_board.tcl) 服务常规板卡与片段模式，整曲演示使用 `load_song.tcl`。冻结接收工程重建步骤见[恢复说明](../bench/v2-stage1-stable-20261221/README.md)。
 
 ## 9. 软件、仿真与上板如何互相核对
 
