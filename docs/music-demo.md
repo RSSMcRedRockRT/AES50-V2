@@ -7,7 +7,7 @@
 在项目根目录运行，文件路径替换为自己的歌曲。示例从第 30 秒截取 10 秒。
 
 ```sh
-cd /home/RSS/Projects/AES50
+cd /home/RSS/Projects/AES50-V2
 python3 -B -m sw.music '/绝对路径/歌曲.mp3' --start 30 --seconds 10 --output build/music
 ```
 

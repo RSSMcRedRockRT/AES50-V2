@@ -1,4 +1,8 @@
-# AES50 双板音频台架
+# AES50 V2 双板音频台架
+
+V2 的目标是让两端独立供电，板间只接一根 Cat5e。计划用两对双绞线传输 100BASE-TX 音频数据，另两对通过专用差分前端传输正向和回送同步信号，在接收侧恢复音频时钟。
+
+**当前阶段为 V1 基线复现**（`fe1c80d`）。以下演示仍需共享 MCK、两根同步线和跨板共地。单线缆前端、长线稳定性及商业设备互通均待验证。
 
 VCU108 从 DDR4 循环读取 48 kHz 立体声，经 Cat5e 和 LAN8720 送到 UltraZed-EV，由 PCM5102A 输出模拟音频。实板组合为 `bench-ddr-audio-20261219-v1` 发送端和 `bench-audio-20261219-v1` FIFO 接收端。
 
@@ -13,7 +17,7 @@ VCU108 从 DDR4 循环读取 48 kHz 立体声，经 Cat5e 和 LAN8720 送到 Ult
 ```bash
 (
   set -e
-  cd /home/RSS/Projects/AES50
+  cd /home/RSS/Projects/AES50-V2
   song='music/我的新歌.mp3'
   mkdir -p build/full
   ffmpeg -v error -y -i "$song" -ar 48000 -ac 2 -f s32le build/full/song.pcm
@@ -34,7 +38,7 @@ VCU108 从 DDR4 循环读取 48 kHz 立体声，经 Cat5e 和 LAN8720 送到 Ult
 在同一个 Bash 终端执行。以下为原台架路径，其他电脑按实际安装位置修改。
 
 ```bash
-cd /home/RSS/Projects/AES50
+cd /home/RSS/Projects/AES50-V2
 export PATH="/opt/Xilinx/2025.2/Vivado/bin:$PATH"
 command -v vivado
 ls -lh build/artifacts/vcu108-ddr/{vcu108_sgmii_aes50_top.bit,song.ltx} build/full/song.pcm

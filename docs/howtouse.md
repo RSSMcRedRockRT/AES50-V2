@@ -7,7 +7,7 @@
 在仓库根目录用同一个 Bash 终端执行。换电脑时将仓库和 Vivado 路径换成实际位置。需要 FFmpeg、gzip、sha256sum 和本地歌曲。Git 仓库提供接收镜像，发送镜像可在第 3 步生成。
 
 ```bash
-cd /home/RSS/Projects/AES50
+cd /home/RSS/Projects/AES50-V2
 export PATH="/opt/Xilinx/2025.2/Vivado/bin:$PATH"
 command -v vivado ffmpeg gzip sha256sum
 bash bench/bench-audio-20261219-v1/restore.sh
