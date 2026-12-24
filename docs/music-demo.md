@@ -24,9 +24,10 @@ MP3、FLAC、WAV 等输入由 ffmpeg 解码并重采样。默认对片段头尾�
 
 ## 构建与写入
 
-断电拆下 PCM1808 和一分二线，按 V2 接线表从 J52-8 向 JB9 提供 12.288 MHz。首次使用 V2 时重新构建发送镜像。
+**仅限旧 ROM 片段实验和通用 `rx` 工程。** 当前 DDR 三线稳定版请保持 J52-8 和 JB9 留空，按[操作手册](howtouse.md)启动。只有下述通用接收工程依赖外部 MCK。复现实验时断电拆下 PCM1808 和一分二线，在[基础接线](board-pinout.md)上额外连接 J52-8 → JB9，提供 12.288 MHz。恢复稳定版前断电拆除此线。
 
 ```sh
+/opt/Xilinx/2025.2/Vivado/bin/vivado -mode batch -source vivado/create_board_project.tcl -tclargs rx xczu7ev-fbvb900-1-e build 12.288
 /opt/Xilinx/2025.2/Vivado/bin/vivado -mode batch -nolog -nojournal \
   -source vivado/create_board_project.tcl \
   -tclargs tx xcvu095-ffva2104-2-e build 12.288 build/music
@@ -71,4 +72,4 @@ python3 -B -m sw.music 'music/Feint - My Sunset.mp3' --start 0 --seconds 10 --ou
 
 本轮歌曲版布局布线满足用户设定时序约束，WNS +0.166 ns、WHS +0.031 ns、WPWS +0.080 ns。10 秒歌曲版本占用 690/1728 个 Block RAM Tile，约 39.93%。音频内容变化会影响 ROM 优化和布局，替换歌曲后需要重新检查构建报告。
 
-DRC 保留非 GCIO MCK 输入的 PLCK-58 警告。CDC 报告保留 AMD PCS 内部 CDC-1、CDC-13 各一项严重项，报告位置和审查背景见[板级准备](board-pinout.md)。基础夹具的 I2S 仿真抓取 967 对立体声 PCM 与输入逐位一致，断线恢复后另外核对 487 对样本。数字仿真结果和实际歌曲试听分别记录。
+DRC 保留非 GCIO MCK 输入的 PLCK-58 警告。CDC 报告保留 AMD PCS 内部 CDC-1、CDC-13 各一项严重项。基础夹具的 I2S 仿真抓取 967 对立体声 PCM 与输入逐位一致，断线恢复后另外核对 487 对样本。数字仿真结果和实际歌曲试听分别记录。

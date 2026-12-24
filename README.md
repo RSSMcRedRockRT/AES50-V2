@@ -1,98 +1,141 @@
 # AES50 V2 双板音频台架
 
-V2 的目标是让两端独立供电，板间只接一根 Cat5e。计划用两对双绞线传输 100BASE-TX 音频数据，另两对通过专用差分前端传输正向和回送同步信号，在接收侧恢复音频时钟。
-
-**[V2 第一阶段三线稳定版](bench/v2-stage1-stable-20261221/README.md)**。断电拆下 PCM1808 和一分二线。两板各自产生音频时钟，使用正向同步、回送和共地。实板已验证一根 Cat5e 加三根杜邦线。J52-8 和 JB9 均留空。J52-8 是输出，禁止并接外部时钟源。
-
-VCU108 从 DDR4 循环读取 48 kHz 立体声，经 Cat5e 和 LAN8720 送到 UltraZed-EV，由 PCM5102A 输出模拟音频。使用 V2 发送镜像和 `v2-stage1-stable-20261221` 的本地时钟 FIFO 接收镜像。V1 发送镜像需要外部 MCK，无法驱动新接线。
-
-[接线表](docs/board-pinout.md) · [上电播放](docs/howtouse.md) · [系统架构](docs/architecture.md) · [设计规格书](docs/SPEC/README.md) · [XDC 移植](docs/xdc-pinout.md) · [文档目录](docs/README.md)
-
-`rtl/` 保存硬件逻辑，`vivado/` 保存构建与约束，`bench/` 保存冻结台架，`sw/` 和 `sim/` 提供参考模型与仿真。歌曲由本机准备。协议互通范围见[候选线帧](docs/SPEC/wire-profile.md)。
-
-## 快速换歌并播放
-
-两板已能播放时，保持供电和 VCU108 的 USB JTAG 连接。把新歌（MP3、FLAC 或 WAV）放入 `music/`，改好 `song` 里的文件名，在 Bash 中复制执行整段。若 UltraZed 刚断过电，先按下方第 2 步恢复接收端。
-
-```bash
-(
-  set -e
-  cd /home/RSS/Projects/AES50-V2
-  song='music/我的新歌.mp3'
-  mkdir -p build/full
-  ffmpeg -v error -y -i "$song" -ar 48000 -ac 2 -f s32le build/full/song.pcm
-  /opt/Xilinx/2025.2/Vivado/bin/vivado -mode batch -source vivado/load_song.tcl -tclargs build/full/song.pcm
-)
-```
-
-转换会覆盖本机 `song.pcm`。加载时暂时静音，看到 `Verified` 请继续等待。末尾出现 `frames=… status=9… -> 9…` 后，新歌会从头自动循环播放，戴上接在 PCM5102A 输出端的耳机即可试听。
-
-## 快速上板演示
-
-**两板刚上电，电脑已有发送镜像和歌曲**，按下面三步操作。若 UltraZed 已加载 FIFO 接收镜像并一直通电，完成第 1 步后直接到第 3 步。首次克隆或缺少文件时，先看下方的[首次准备](#首次准备)。
-
-**上电前**按[接线表](docs/board-pinout.md)核对 J52-2 → JA7、JA4 → J52-4 和 J52-10 ↔ JA11。Cat5e 从 VCU108 接到 LAN8720 的 RJ45。给两板、LAN8720 和 PCM5102A 供电，连接两路 USB JTAG。
-
-### 1. 检查演示文件
-
-在同一个 Bash 终端执行。以下为原台架路径，其他电脑按实际安装位置修改。
-
-```bash
-cd /home/RSS/Projects/AES50-V2
-export PATH="/opt/Xilinx/2025.2/Vivado/bin:$PATH"
-command -v vivado
-bash bench/v2-stage1-stable-20261221/restore.sh
-ls -lh build/artifacts/vcu108-ddr-v2/{vcu108_sgmii_aes50_top.bit,song.ltx} build/full/song.pcm
-```
-
-确认 Vivado 路径和三个文件均已列出。`.bit` 与 `.ltx` 应来自同一次构建。缺文件时先按下方说明补齐。
-
-### 2. 先给 UltraZed 下载接收镜像
-
-看到上一步四项 `OK` 后，在 Vivado Hardware Manager 选择 **Open Target → Auto Connect**，右键 UltraZed 的 `xczu7` 系列器件，选择 **Program Device**。恢复脚本只负责解压与校验，下载需要在这里完成。
-
-| 字段 | 选择文件 |
-| --- | --- |
-| Program file | `build/rx_guard/rx.bit` |
-| Probes file | `build/rx_guard/rx.ltx` |
-
-点击 **Program**，等待成功。核对 VCU108 的 `xcvu095` 所在线缆序列号，随后关闭硬件目标以释放 JTAG。原台架使用 `210308A62363`。若序列号不同，将 [load_song.tcl](vivado/load_song.tcl) 中 `get_hw_targets` 的 `*/210308A62363` 改为实际目标。
-
-### 3. 加载 VCU108 并试听
-
-```bash
-vivado -mode batch -source vivado/load_song.tcl -tclargs build/full/song.pcm
-```
-
-这条命令会配置发送板、校准 DDR4、写入并逐块回读歌曲。看到 `Verified` 时等待传输完成，期间静音。原台架的《My Sunset》加载成功时，末尾会出现类似输出。
+把一首歌从电脑写入 VCU108 的 DDR4，两块 FPGA 就能通过 Cat5e 传输并循环播放 48 kHz 立体声。歌曲加载完成后，电脑可以退出 Vivado。
 
 ```text
-frames=15653824 status=90005e33 -> 90011a40
+电脑 ──USB JTAG──→ VCU108 ──Cat5e──→ LAN8720 ──RMII──→ UltraZed-EV ──I²S──→ PCM5102A ──→ 模拟输出
 ```
 
-**成功判据**：长曲的两次状态值都以 `9` 开头，播放位置向前推进，PCM5102A 有连续音乐。示例曲约 5 分 26 秒，曲末自动回到开头。发送板断电后重做第 3 步，接收板也断电时先做第 2 步。
+当前[三线稳定版](bench/v2-stage1-stable-20261221/README.md)使用两端本地时钟。除 Cat5e 外，板间还接正向同步、回送同步和公共地。后续目标是用一根 Cat5e 同时传输音频与同步。
 
-若只亮 LED0，先检查 LAN8720 供电、JB1 的 50 MHz REFCLK 和网线。若四灯全亮且状态正常但无声，核对 FIFO 接收镜像及 JA1、JA2、JA3 到 DAC 的 BCK、LCK、DIN。[完整上电流程与故障排查](docs/howtouse.md)
+## 快速上手
 
-### 首次准备
+**首次接线**请断电按[逐针接线表](docs/board-pinout.md)连接。核对 J52-2 → JA7、JA4 → J52-4、J52-10 ↔ JA11。拆除 PCM1808 和 MCK 分线器，**J52-8 与 JB9 留空**。网线从 VCU108 接到外置 LAN8720。接好两路 USB JTAG，给两板和模块上电。
 
-首次克隆后先执行第 1 步设置路径。恢复脚本提供两端实测镜像及探针。歌曲由本机准备。
+在 Linux 下准备 Vivado 2025.2、FFmpeg、Bash、gzip、sha256sum 和 flock。换电脑或线缆时，先核对 [Vivado 路径和 JTAG 目标](docs/howtouse.md)。
 
-**需要重新构建发送镜像**时，使用装有 VCU108 板卡定义和对应器件支持的 Vivado 2025.2 构建一次。确认时序通过，再检查第 1 步的文件。
+**刚上电**，将本地歌曲放入仓库根目录的 `music/`（首次可用 `mkdir -p music` 创建），在根目录执行以下两条命令。
 
 ```bash
-vivado -mode batch -source vivado/create_board_project.tcl -tclargs tx xcvu095-ffva2104-2-e build 12.288 --ddr
+bash demo.sh decode
+bash demo.sh start-pick
 ```
 
-**首次准备歌曲**时，先完成第 2 步，再执行[快速换歌并播放](#快速换歌并播放)中的整段命令。转换后的 PCM 最大为 1 GiB（约 46 分 36 秒）。
+输入歌曲编号并回车。脚本自动恢复镜像、配置两板并写入歌曲。看到 `Verified` 后等写入结束，再从 PCM5102A 试听。断电后重新上电，已有歌单时直接执行 `bash demo.sh start-pick`。
 
-## 开发与仿真
+| 想做什么 | 在项目根目录执行 |
+| --- | --- |
+| 添加歌曲 | 放入 `music/` 后执行 `bash demo.sh decode`，自动跳过已解码且未更新的歌曲 |
+| 查看曲目和时长 | `bash demo.sh list` |
+| 播放中换歌 | `bash demo.sh pick`，输入编号并回车 |
+| 查看播放进度 | `bash demo.sh status` |
 
-```bash
-make check-vectors
-make sim-top
-make sim-top-sgmii
-make sim-music
+支持 M4A、MP3、WAV、FLAC、AAC、OGG 和 Opus。加载期间暂时静音，完成后自动循环。[单曲转换、短片段演示与故障排查](docs/howtouse.md)
+
+## 项目结构
+
+```text
+AES50-V2/
+├── README.md       项目概览、演示步骤和文件索引
+├── demo.sh         解码、选歌、配置双板和查询播放状态
+├── Makefile        仿真与参考向量检查入口
+├── docs/           接线、操作、架构、设计规格与原理图
+├── bench/          实板验证过的镜像、配套源码和恢复工具
+├── rtl/            FPGA 顶层、音频处理、同步与网络传输逻辑
+├── vivado/         工程创建、引脚约束、时序约束和 JTAG 加载
+├── sw/             Python 参考模型、向量生成和单元测试
+├── sim/            HDL 测试台、参考向量和回归脚本
+├── music/          本机放置原始歌曲的目录
+└── build/          本机生成的 PCM、工程、镜像和运行日志
 ```
 
-[软件参考模型](sw/README.md) · [片段实验与仿真](docs/music-demo.md)
+## 文档导航
+
+| 任务 | 入口 |
+| --- | --- |
+| 搭建台架、播放与排障 | [接线表](docs/board-pinout.md) · [上电与换歌](docs/howtouse.md) |
+| 理解数据流、时钟和模块分工 | [系统架构](docs/architecture.md) · [设计规格与验收](docs/SPEC/README.md) |
+| 换板或修改引脚 | [XDC 引脚对照](docs/xdc-pinout.md) · [原理图、Master XDC 与模块照片](docs/schematics/README.md) |
+| 查协议字段和互通范围 | [候选线帧](docs/SPEC/wire-profile.md) · [协议调研](docs/aes50-research.md) |
+| 开发和验证 | [软件模型](sw/README.md) · [参考向量](sim/vectors/README.md) · [ROM 片段实验](docs/music-demo.md) |
+
+## 文件索引
+
+<details>
+<summary>bench/ · 实板镜像、恢复与诊断</summary>
+
+演示使用 [v2-stage1-stable-20261221](bench/v2-stage1-stable-20261221/README.md) 的双板镜像。[v2-local-clock-20261221](bench/v2-local-clock-20261221/README.md) 用于对照早期本地时钟方案。稳定版仍复用下方 V1 目录中的 PHY 初始化、接收核心和约束。
+
+[bench-audio-20261219-v1](bench/bench-audio-20261219-v1/README.md) 保存 FIFO 接收镜像和发送板 PHY 诊断工程。该目录的 `build.tcl` 构建 PHY 诊断镜像。
+
+| 文件 | 用途 |
+| --- | --- |
+| `README.md`、`restore.sh`、`*SHA256SUMS` | 各版本的复现说明、解压恢复脚本和校验清单 |
+| `*.bit.gz`、`*.ltx.gz` | 压缩的 FPGA 配置镜像和配套调试探针 |
+| `diag.sv`、`core.sv`、`endpoint.sv` | 接收调试顶层、台架核心和 FIFO 播放端点 |
+| `stable.sv`、`pcm_test_tone.sv` | LAN8720 管理与测试音源 |
+| `clock.xdc`、`metrics.xdc` | 板内时钟与调试计数器的时序约束 |
+| `phy_diag.sv`、`phy_diag.xdc`、`probe.tcl` | VCU108 PHY 诊断逻辑、管脚约束和初始化流程 |
+| `make.tcl`、`run.py`、`capture.tcl` | 早期接收工程重建、批量采集分析和板上 ILA 采样 |
+| V2 的 `build.tcl`、`sync.sv`、`status.tcl` | 重建接收镜像、实现同步逻辑、读取发送播放位置 |
+| 稳定版的 `check.sv`、`drive.xdc` | 验证同步丢失与重锁，设置输出驱动强度和闲置输入下拉 |
+
+</details>
+
+<details>
+<summary>rtl/ · 歌曲从 DDR 到音频输出经过哪些模块</summary>
+
+| 文件 | 用途 |
+| --- | --- |
+| `vcu108_sgmii_aes50_top.sv` | 发送板顶层，连接播放器、时钟、网络和状态灯 |
+| `vcu108_sgmii_clocking.sv` | 生成 SGMII 所需时钟和就绪信号 |
+| `ultrazed_aes50_top.sv` | 通用接收顶层，实板 FIFO 版本从 `bench/` 查起 |
+| `ddr_song_player.sv`、`pcm_song_player.sv` | 分别从 DDR 预取整曲、从片上 ROM 读取片段 |
+| `aes50_bench_core.sv` | 管理链路复位、音源选择与端点连接 |
+| `aes50_endpoint.sv` | 协调同步启动、音频组块和收发调度 |
+| `aes50_sync.sv` | 生成同步脉冲并检测锁定和超时 |
+| `aes50_cdc.sv` | 在不同时钟域间交接音频块并控制播放 |
+| `aes50_frame.sv` | 编码、解析和校验音频帧 |
+| `rmii_tx.sv`、`rmii_rx.sv` | 分别发送和接收 RMII 数据 |
+| `rmii_gmii_bridge.sv` | 转换 RMII 与 GMII 的位宽和节拍 |
+| `lan8720_mdio.sv` | 识别和管理外置 PHY |
+| `aes50_i2s.sv` | 转换 I²S 串行数据与左右声道样本 |
+
+</details>
+
+<details>
+<summary>vivado/ · 建工程、改引脚或加载歌曲</summary>
+
+| 文件 | 用途 |
+| --- | --- |
+| `create_board_project.tcl` | 创建板级工程，选择顶层、IP 和约束，运行构建 |
+| `song_memory.tcl`、`song_memory.xdc` | 分别配置 DDR4 与 AXI 系统、约束内存参考时钟及校准信号 |
+| `load_song.tcl` | 配置 DDR 发送板，写入、回读并启动歌曲 |
+| `program_board.tcl` | 下载通用收发镜像或 ROM 片段镜像 |
+| `vcu108_sgmii_aes50.xdc`、`ultrazed_aes50.xdc` | 分别定义发送板和接收板的球位与电气标准 |
+| `vcu108_sgmii_aes50_timing.xdc`、`ultrazed_aes50_timing.xdc` | 分别约束两板的时钟与外部接口时序 |
+| `aes50_sgmii_timing.xdc`、`aes50_bench_timing.xdc` | 分别处理 SGMII 和台架公共逻辑的跨时钟域路径 |
+
+</details>
+
+<details>
+<summary>sw/ 与 sim/ · 软件参考、测试台和回归</summary>
+
+在根目录运行 `make check-vectors` 核对参考向量，`make sim-top` 检查双端链路，`make sim-top-sgmii` 检查桥接，`make sim-music` 检查片段播放。
+
+| 文件或目录 | 用途 |
+| --- | --- |
+| `sw/__init__.py`、`sw/__main__.py` | Python 包入口与命令行采样轨迹输出 |
+| `sw/bench.py` | 模拟 DDR 预取、接收队列和音频输出 |
+| `sw/clock.py`、`sw/model.py`、`sw/system.py` | 分别模拟时钟、采样与故障、双端系统调度 |
+| `sw/wire.py`、`sw/interfaces.py` | 分别处理线帧布局和 I²S、MAC、RMII 接口位序 |
+| `sw/music.py`、`sim/music_regression.py` | 分别生成 ROM 片段和比对接收音频 |
+| `sw/vectors.py`、`sw/top_vectors.py` | 分别生成模块级与顶层参考向量 |
+| `sw/compare_v2.py`、`sim/reference/tb_v2_export.vhd` | 对照外部参考实现，后者导出 VHDL 仿真结果 |
+| `sw/tests/test_*.py` | 按文件名覆盖台架、主时钟、音乐、参考模型和系统行为 |
+| `sim/simulate_board_clocks.tcl`、`sim/simulate_sgmii_serial.tcl` | 分别运行板级时钟和 SGMII 串行仿真 |
+| `sim/testbench/tb_*.sv` | 按同名模块或场景运行 RTL 测试，`tb_top.sv` 验证端到端链路 |
+| `sim/vectors/*.hex` | 各场景的输入、预期输出和故障对照数据 |
+| `.gitignore`、`.gitattributes` | 根目录的 Git 忽略规则和文本换行规范 |
+
+</details>

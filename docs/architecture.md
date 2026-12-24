@@ -2,7 +2,7 @@
 
 在当前实板上，电脑把一首歌写进 VCU108 的 DDR4，VCU108 按每秒 48,000 对左右声道采样的速度发送。UltraZed-EV 收到一帧就能取得连续六个时刻的声音，再按本地时钟把它们逐对送入 PCM5102A。电脑完成加载后即可退出 Vivado，歌曲继续循环。断电会清空 DDR4。
 
-要直接上板可从[操作手册](howtouse.md)开始。查排针用[逐线接线表](board-pinout.md)，查封装脚、电平和时钟约束用[XDC 对照表](xdc-pinout.md)。本文沿数据路径介绍实现，数值以 两端本地 49.152 MHz 时钟和 48 kHz 双声道配置为准。
+要直接上板可从[操作手册](howtouse.md)开始。查排针用[逐线接线表](board-pinout.md)，查封装脚、电平和时钟约束用[XDC 对照表](xdc-pinout.md)。本文沿数据路径介绍实现，数值以两端本地 49.152 MHz 时钟和 48 kHz 双声道配置为准。
 
 ## 1. 实板运行的是哪两套逻辑
 
@@ -33,7 +33,7 @@ flowchart TD
   FIFO -->|I²S| DAC[PCM5102A 模拟输出]
   REF[VCU108 SYSCLK2] -->|300 MHz| PLL[两级 MMCM]
   PLL -->|49.152 MHz| TXCLK[主端音频时钟]
-  REF[UltraZed 板内 300 MHz] -->|两级 MMCM| RXCLK[从端音频时钟]
+  RXREF[UltraZed 板内 300 MHz] -->|两级 MMCM| RXCLK[从端音频时钟]
   TXCLK --> PACK
   RXCLK --> FIFO
   TXCLK -->|正向同步| RXCLK
@@ -259,7 +259,7 @@ sequenceDiagram
 | --- | --- | --- |
 | DDR 校准超时、回读失败 | `calibrated`、`ready_n`、参考时钟、镜像与探针 | 检查加载日志中的首次失败地址和板卡 DDR 配置 |
 | LED0 单独亮 | SGMII 时钟已锁，进一步核对速率和双工 | 查接收镜像、LAN8720 REFCLK、MDIO 与 Cat5e，必要时按手册复位 PHY |
-| 播放器已预填但位置不动 | `locked → armed → started → run_sample → ddr_tick` | 依次核实 本地时钟锁定、正向同步、回送和共地 |
+| 播放器已预填但位置不动 | `locked → armed → started → run_sample → ddr_tick` | 依次核实本地时钟锁定、正向同步、回送和共地 |
 | 位置推进，耳机静音 | 收帧、通过、拒收计数和 `rx_read_valid` | 若 `played` 有变化，查 JA1/2/3、DAC 模式、静音脚和模拟输出 |
 | 偶发咔嗒、断续 | 发送状态位 29、接收溢出、缺块、复位和失锁计数 | 先确定事件在哪一侧增加，再看预取水位、PHY 状态与时钟接触 |
 
