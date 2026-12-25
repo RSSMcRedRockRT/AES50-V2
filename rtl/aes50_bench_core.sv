@@ -2,6 +2,7 @@ module aes50_bench_core #(
     parameter bit MASTER = 1,
     parameter bit USE_ADC = 1,
     parameter bit USE_PHY_MDIO = 1,
+    parameter bit ENABLE_FEC = 1,
     parameter integer SONG_SAMPLES = 0,
     parameter SONG_FILE = "song.hex"
 ) (
@@ -87,7 +88,8 @@ module aes50_bench_core #(
     end
 
 `endif
-    aes50_endpoint #(.MASTER(MASTER), .PCM_TEST_PORT(SONG_SAMPLES > 0 || !USE_ADC), .LOCK_TICKS(491520)) endpoint (
+    aes50_endpoint #(.MASTER(MASTER), .PCM_TEST_PORT(SONG_SAMPLES > 0 || !USE_ADC),
+                     .ENABLE_FEC(ENABLE_FEC), .LOCK_TICKS(491520)) endpoint (
         .audio_clk, .rmii_clk, .reset, .sync_in, .sync_out, .locked, .sample_ce,
         .pcm_in(source_pcm), .pcm_out(played_pcm), .pcm_tx_tick,
         .codec_adc_ws(dac_lrck), .codec_adc_sd(adc_sd),

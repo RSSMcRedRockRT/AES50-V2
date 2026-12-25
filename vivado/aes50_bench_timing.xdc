@@ -13,12 +13,23 @@ set rmii_clock [get_clocks -of_objects [get_pins core/rmii_clk]]
 set_max_delay -datapath_only 20.0 -from $audio_clock -to $rmii_clock
 set_max_delay -datapath_only 20.0 -from $rmii_clock -to $audio_clock
 
-# MDC toggles on clock enables. MDIO changes after MDC falls and the
-# controller reads 20 ns before MDC rises. Verify board paths against
-# the minimum half-period (1 us) minus the PHY's 300 ns read latency.
+# LAN8720A DS00002165, SMI timing. PHY data is valid within 300 ns of
+# MDC rising. Bound the asynchronous input at the RMII capture clock and
+# separately bound its enable-qualified path to the controller sample point.
 create_generated_clock -name mdc_out -source [get_pins core/rmii_clk] -divide_by 100 [get_ports mdc]
 set mdio_capture [get_cells -hier -filter {NAME =~ core/lan8720_management.phy_management/read_data_reg* || NAME =~ core/lan8720_management.phy_management/turnaround_ok_reg*}]
-set_max_delay -datapath_only 40.0 -from [get_ports mdio] -to $mdio_capture
+set_input_delay -clock rmii_ref -rise -max 302.0 [get_ports mdio]
+set_input_delay -clock rmii_ref -rise -min 0.0 [get_ports mdio]
+set_input_delay -clock rmii_ref -fall -add_delay -max 302.0 [get_ports mdio]
+set_input_delay -clock rmii_ref -fall -add_delay -min 0.0 [get_ports mdio]
+# Cover both RMII clock edges for the bidirectional MDIO input path.
+set_input_delay -clock rmii_ref -clock_fall -rise -add_delay -max 302.0 [get_ports mdio]
+set_input_delay -clock rmii_ref -clock_fall -rise -add_delay -min 0.0 [get_ports mdio]
+set_input_delay -clock rmii_ref -clock_fall -fall -add_delay -max 302.0 [get_ports mdio]
+set_input_delay -clock rmii_ref -clock_fall -fall -add_delay -min 0.0 [get_ports mdio]
+# The read enable samples 20 ns before the next MDC rising edge.
+set_max_delay 980.0 -from [get_ports mdio] -to $mdio_capture
+set_min_delay 0.0 -from [get_ports mdio] -to $mdio_capture
 set_max_delay -datapath_only 40.0 -from $rmii_clock -to [get_ports mdio]
 
 # Async sync input has a two-flop receiver. Preserve the second-stage timing.

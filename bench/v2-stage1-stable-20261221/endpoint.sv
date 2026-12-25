@@ -1,6 +1,7 @@
 module aes50_endpoint #(
     parameter bit MASTER = 1,
     parameter bit PCM_TEST_PORT = 0,
+    parameter bit ENABLE_FEC = 1,
     parameter integer LOCK_TICKS = 0
 ) (
     input logic audio_clk, rmii_clk, reset,
@@ -16,7 +17,7 @@ module aes50_endpoint #(
     output logic tx_en,
     output logic [1:0] txd,
     output logic tx_overflow, rx_overflow, rejected, missing,
-    output wire [175:0] metrics, output logic [3:0] parity_rows
+    output logic [175:0] metrics, output logic [3:0] parity_rows
 );
     timeunit 1ns;
     timeprecision 1ps;
@@ -93,7 +94,10 @@ module aes50_endpoint #(
 
     aes50_i2s_rx adc (.bclk(codec_bclk), .rst(reset), .ws(codec_adc_ws), .sd(codec_adc_sd),
         .valid(adc_valid), .pcm(adc_pcm));
-    aes50_i2s_tx dac (.bclk(codec_bclk), .rst(reset), .pcm(pcm_out), .ws(codec_dac_ws), .sd(codec_dac_sd));
+    // BCLK changes on audio_clk rising edges. Stage PCM on the opposite edge.
+    logic [47:0] dac_pcm;
+    always_ff @(negedge audio_clk) dac_pcm <= pcm_out;
+    aes50_i2s_tx dac (.bclk(codec_bclk), .rst(reset), .pcm(dac_pcm), .ws(codec_dac_ws), .sd(codec_dac_sd));
     // ADC data is stable from the final right-channel bit to the next sample boundary.
     wire [47:0] source_pcm = PCM_TEST_PORT ? pcm_in : adc_pcm;
 
@@ -157,7 +161,7 @@ module aes50_endpoint #(
     end
     rmii_rx phy_rx (.clk(rmii_clk), .rst(rmii_rst), .crs_dv, .rx_er, .rxd,
         .valid(rx_valid), .error(rx_error), .dibit(rx_dibit));
-    aes50_frame_rx frame_rx (.clk(rmii_clk), .rst(rmii_rst), .valid(rx_valid), .error(rx_error),
+    aes50_frame_rx #(.ENABLE_FEC(ENABLE_FEC)) frame_rx (.clk(rmii_clk), .rst(rmii_rst), .valid(rx_valid), .error(rx_error),
         .dibit(rx_dibit), .accepted, .rejected, .block_data(rx_block), .parity_rows);
     assign rx_overflow = accepted && !rx_write_ready;
     aes50_block_fifo #(.WIDTH(299), .REGISTER_OUTPUT(1), .SHARED_DOMAIN_RESETS(1)) rx_fifo (
@@ -208,10 +212,10 @@ module aes50_endpoint #(
         if (accepted) good <= good+1'b1;
         if (rejected) bad <= bad+1'b1;
         if (rx_overflow) congested <= congested+1'b1;
-        prior_reset <= reset;
-        if (reset && !prior_reset) resets <= resets+1'b1;
     end
     always_ff @(posedge audio_clk) begin
+        prior_reset <= reset;
+        if (reset && !prior_reset) resets <= resets+1'b1;
         prior_lock <= locked;
         prior_start <= started;
         if (started && !prior_start) starts <= starts+1'b1;
@@ -222,5 +226,18 @@ module aes50_endpoint #(
             if (played==0) silent <= silent+1'b1;
         end
     end
-    assign metrics={packets,good,bad,congested,samples,silent,gaps,resets,unlocks,starts,short_frames};
+    function automatic logic [15:0] gray(input logic [15:0] count);
+        return count ^ (count >> 1);
+    endfunction
+
+    // Each counter increments by one. Register its Gray encoding in its
+    // own clock domain before transferring it to the independent ILA clock.
+    initial metrics = '0;
+    always_ff @(posedge rmii_clk) begin
+        metrics[175:112] <= {gray(packets), gray(good), gray(bad), gray(congested)};
+        metrics[15:0] <= gray(short_frames);
+    end
+    always_ff @(posedge audio_clk)
+        metrics[111:16] <= {gray(samples), gray(silent), gray(gaps),
+                            gray(resets), gray(unlocks), gray(starts)};
 endmodule

@@ -1,6 +1,7 @@
 module aes50_endpoint #(
     parameter bit MASTER = 1,
     parameter bit PCM_TEST_PORT = 0,
+    parameter bit ENABLE_FEC = 1,
     parameter integer LOCK_TICKS = 0
 ) (
     input logic audio_clk, rmii_clk, reset,
@@ -138,7 +139,7 @@ module aes50_endpoint #(
     end
     rmii_rx phy_rx (.clk(rmii_clk), .rst(rmii_rst), .crs_dv, .rx_er, .rxd,
         .valid(rx_valid), .error(rx_error), .dibit(rx_dibit));
-    aes50_frame_rx frame_rx (.clk(rmii_clk), .rst(rmii_rst), .valid(rx_valid), .error(rx_error),
+    aes50_frame_rx #(.ENABLE_FEC(ENABLE_FEC)) frame_rx (.clk(rmii_clk), .rst(rmii_rst), .valid(rx_valid), .error(rx_error),
         .dibit(rx_dibit), .accepted, .rejected, .block_data(rx_block), .parity_rows);
     assign rx_overflow = accepted && !rx_write_ready;
     aes50_block_fifo #(.WIDTH(299), .REGISTER_OUTPUT(1), .SHARED_DOMAIN_RESETS(1)) rx_fifo (

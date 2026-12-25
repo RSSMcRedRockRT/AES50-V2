@@ -33,7 +33,24 @@ sim-i2s:
 	iverilog -g2012 -s tb_i2s -o build/sim/i2s.vvp $(I2S_RTL)
 	vvp build/sim/i2s.vvp
 
-sim-frame:
+.PHONY: sim-header
+HEADER_RX := bench/v2-stage1-stable-20261221
+sim-header:
+	mkdir -p build/sim
+	python3 -B -m sim.header_vectors
+	iverilog -g2012 -s tb_header -o build/sim/header.vvp rtl/aes50_frame.sv sim/testbench/tb_header.sv
+	vvp build/sim/header.vvp
+	iverilog -g2012 -s tb_header_fifo -o build/sim/header-fifo.vvp $(HEADER_RX)/sync.sv $(HEADER_RX)/endpoint.sv rtl/aes50_i2s.sv rtl/aes50_cdc.sv rtl/aes50_frame.sv rtl/rmii_tx.sv rtl/rmii_rx.sv sim/testbench/tb_header_fifo.sv
+	vvp build/sim/header-fifo.vvp
+
+.PHONY: sim-fec
+sim-fec:
+	mkdir -p build/sim
+	python3 -B -m sim.fec_vectors
+	iverilog -g2012 -s tb_fec -o build/sim/fec.vvp rtl/aes50_frame.sv sim/testbench/tb_fec.sv
+	vvp build/sim/fec.vvp
+
+sim-frame: sim-header sim-fec
 	mkdir -p build/sim
 	iverilog -g2012 -s tb_frame -o build/sim/frame.vvp rtl/aes50_frame.sv rtl/rmii_tx.sv sim/testbench/tb_frame.sv
 	vvp build/sim/frame.vvp

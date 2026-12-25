@@ -1,5 +1,6 @@
 module vcu108_sgmii_aes50_top #(
     parameter bit MCK_24M576 = 0,
+    parameter bit ENABLE_FEC = 1,
     parameter integer SONG_SAMPLES = 0
 ) (
 `ifdef AES50_DDR_SONG
@@ -133,7 +134,7 @@ module vcu108_sgmii_aes50_top #(
 `else
     localparam bit USE_ADC = 1;
 `endif
-    aes50_bench_core #(.MASTER(1), .USE_ADC(USE_ADC), .USE_PHY_MDIO(0),
+    aes50_bench_core #(.MASTER(1), .USE_ADC(USE_ADC), .USE_PHY_MDIO(0), .ENABLE_FEC(ENABLE_FEC),
                        .SONG_SAMPLES(SONG_SAMPLES)) core (
 `ifdef AES50_DDR_SONG
         .ddr_pcm, .ddr_tick,

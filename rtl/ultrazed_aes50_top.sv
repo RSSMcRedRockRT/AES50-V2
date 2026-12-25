@@ -1,5 +1,6 @@
 module ultrazed_aes50_top #(
-    parameter bit MCK_24M576 = 0
+    parameter bit MCK_24M576 = 0,
+    parameter bit ENABLE_FEC = 1
 ) (
     input wire mclk_in, rmii_refclk, sync_in, rmii_crs_dv,
     input wire [1:0] rmii_rxd,
@@ -36,7 +37,7 @@ module ultrazed_aes50_top #(
     BUFG audio_feedback_buffer (.I(feedback), .O(feedback_buffered));
     BUFG audio_clock_buffer (.I(audio_raw), .O(audio_clk));
 
-    aes50_bench_core #(.MASTER(0), .USE_ADC(0)) core (
+    aes50_bench_core #(.MASTER(0), .USE_ADC(0), .ENABLE_FEC(ENABLE_FEC)) core (
         .audio_clk, .audio_clock_locked(audio_locked), .rmii_clk, .rmii_clock_locked(1'b1),
         .sync_in, .adc_sd(1'b0), .external_phy_link(1'b0), .rmii_crs_dv,
         .rmii_rx_er(1'b0), .rmii_rxd,

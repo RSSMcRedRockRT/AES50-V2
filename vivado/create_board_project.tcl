@@ -34,7 +34,11 @@ if {$song_directory ne ""} {
     close $handle
     if {$song_samples < 1 || $song_samples > 480000} {error {Song must contain 1..480000 samples}}
 }
-set destination [file join $root build vivado $name]
+set build_root [file join $root build]
+if {[info exists ::env(AES50_BUILD_DIR)]} {
+    set build_root [file normalize $::env(AES50_BUILD_DIR)]
+}
+set destination [file join $build_root vivado $name]
 if {$part ne $expected_part} {error "Board $board requires $expected_part"}
 set project_file [file join $destination $name.xpr]
 if {$ddr} {
@@ -78,6 +82,11 @@ if {$ddr} {
 }
 set_property top $top [get_filesets sources_1]
 set generics "MCK_24M576=[expr {$mck_mhz eq {24.576}}]"
+set fec_enable 1
+if {[info exists ::env(AES50_ENABLE_FEC)]} {
+    set fec_enable [expr {$::env(AES50_ENABLE_FEC) ne {0}}]
+}
+append generics " ENABLE_FEC=$fec_enable"
 if {$role eq "tx"} {append generics " SONG_SAMPLES=$song_samples"}
 if {$song_samples > 0} {
     add_files -fileset sources_1 -norecurse $song_file
@@ -149,11 +158,14 @@ if {$action eq "build"} {
     set artifact_name ${board}-aes50
     if {$ddr} {set artifact_name vcu108-ddr-v2}
     if {$song_samples > 0} {set artifact_name ${board}-music}
-    set reports [file join $root build artifacts $artifact_name]
+    set reports [file join $build_root artifacts $artifact_name]
     file mkdir $reports
     # A failed rebuild must not leave a previous release available for download.
     file delete -force [file join $reports ${top}.bit]
     reset_run synth_1
+    if {$ddr && [info exists ::env(AES50_IMPL_STRATEGY)]} {
+        set_property strategy $::env(AES50_IMPL_STRATEGY) [get_runs impl_1]
+    }
     launch_runs impl_1 -to_step write_bitstream -jobs 1
     wait_on_run impl_1
     if {[get_property PROGRESS [get_runs impl_1]] ne {100%}} {
@@ -176,6 +188,7 @@ if {$action eq "build"} {
     report_io -file [file join $reports io.rpt]
     report_bus_skew -file [file join $reports bus_skew.rpt]
     report_methodology -file [file join $reports methodology.rpt]
+    check_timing -verbose -file [file join $reports check_verbose.rpt]
     set skew_handle [open [file join $reports bus_skew.rpt] r]
     set skew_text [read $skew_handle]
     close $skew_handle

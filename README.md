@@ -56,15 +56,15 @@ AES50-V2/
 | 搭建台架、播放与排障 | [接线表](docs/board-pinout.md) · [上电与换歌](docs/howtouse.md) |
 | 理解数据流、时钟和模块分工 | [系统架构](docs/architecture.md) · [设计规格与验收](docs/SPEC/README.md) |
 | 换板或修改引脚 | [XDC 引脚对照](docs/xdc-pinout.md) · [原理图、Master XDC 与模块照片](docs/schematics/README.md) |
-| 查协议字段和互通范围 | [候选线帧](docs/SPEC/wire-profile.md) · [协议调研](docs/aes50-research.md) |
-| 开发和验证 | [软件模型](sw/README.md) · [参考向量](sim/vectors/README.md) · [ROM 片段实验](docs/music-demo.md) |
+| 查协议字段和互通范围 | [候选线帧与 FEC](docs/SPEC/wire-profile.md) · [包头 CRC-8](docs/SPEC/header.md) · [协议调研](docs/aes50-research.md) |
+| 开发和验证 | [软件模型](sw/README.md) · [参考向量](sim/vectors/README.md) · [双板布线检查](docs/board-signoff.md) · [ROM 片段实验](docs/music-demo.md) |
 
 ## 文件索引
 
 <details>
 <summary>bench/ · 实板镜像、恢复与诊断</summary>
 
-演示使用 [v2-stage1-stable-20261221](bench/v2-stage1-stable-20261221/README.md) 的双板镜像。[v2-local-clock-20261221](bench/v2-local-clock-20261221/README.md) 用于对照早期本地时钟方案。稳定版仍复用下方 V1 目录中的 PHY 初始化、接收核心和约束。
+演示使用 [v2-stage1-stable-20261221](bench/v2-stage1-stable-20261221/README.md) 的双板镜像。稳定版仍复用下方 V1 目录中的 PHY 初始化、接收核心和约束。
 
 [bench-audio-20261219-v1](bench/bench-audio-20261219-v1/README.md) 保存 FIFO 接收镜像和发送板 PHY 诊断工程。该目录的 `build.tcl` 构建 PHY 诊断镜像。
 

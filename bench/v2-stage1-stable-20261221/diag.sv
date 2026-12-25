@@ -1,5 +1,6 @@
 module ultrazed_aes50_top #(
-    parameter bit MCK_24M576 = 0
+    parameter bit MCK_24M576 = 0,
+    parameter bit ENABLE_FEC = 1
 ) (
     input wire user_sys_clk_p, user_sys_clk_n, mclk_in, rmii_refclk, sync_in, rmii_crs_dv,
     input wire [1:0] rmii_rxd,
@@ -36,7 +37,7 @@ module ultrazed_aes50_top #(
     BUFG audio_feedback_buffer (.I(feedback), .O(feedback_buffered));
     BUFG audio_clock_buffer (.I(audio_raw), .O(audio_clk));
 
-    aes50_bench_core #(.MASTER(0), .USE_ADC(0)) core (
+    aes50_bench_core #(.MASTER(0), .USE_ADC(0), .ENABLE_FEC(ENABLE_FEC)) core (
         .audio_clk, .audio_clock_locked(audio_locked), .rmii_clk, .rmii_clock_locked(1'b1),
         .sync_in, .adc_sd(1'b0), .external_phy_link(1'b0), .rmii_crs_dv,
         .rmii_rx_er(1'b0), .rmii_rxd,
@@ -49,20 +50,30 @@ module ultrazed_aes50_top #(
 
     IBUFDS sys_buf (.I(user_sys_clk_p), .IB(user_sys_clk_n), .O(sys_raw));
     BUFGCE_DIV #(.BUFGCE_DIVIDE(2)) divider (.I(sys_raw), .CE(1'b1), .CLR(1'b0), .O(debug_clk));
+    logic [2:0] audio_activity = 0, rmii_activity = 0;
+    always_ff @(posedge audio_clk) audio_activity <= audio_activity + 1'b1;
+    always_ff @(posedge rmii_clk) rmii_activity <= rmii_activity + 1'b1;
+
     (* ASYNC_REG="TRUE" *) logic [15:0] meta, observed;
     always_ff @(posedge debug_clk) begin
-        meta <= {audio_clk, mdc, rmii_tx_en, rmii_rxd, rmii_crs_dv, dac_sd, dac_lrck, dac_bclk, sync_out, sync_in, mclk_buffered, status};
+        meta <= {audio_activity[2], mdc, rmii_tx_en, rmii_rxd, rmii_crs_dv, dac_sd, dac_lrck, dac_bclk, sync_out, sync_in, mclk_buffered, status};
         observed <= meta;
     end
     (* ASYNC_REG="TRUE" *) logic [1:0] ref_seen;
-    always_ff @(posedge debug_clk) ref_seen <= {ref_seen[0], rmii_clk};
-    (* ASYNC_REG="TRUE" *) logic [175:0] meta_history, observed_history;
+    always_ff @(posedge debug_clk) ref_seen <= {ref_seen[0], rmii_activity[2]};
+    (* ASYNC_REG="TRUE" *) logic [175:0] meta_history, synced_history;
+    logic [175:0] observed_history;
+    function automatic logic [15:0] ungray(input logic [15:0] value);
+        for (int i = 0; i < 16; i++) ungray[i] = ^(value >> i);
+    endfunction
     logic [15:0] losses = 0;
     logic [3:0] seen = 0;
     logic previous_lock = 0;
     always_ff @(posedge debug_clk) begin
         meta_history <= history;
-        observed_history <= meta_history;
+        synced_history <= meta_history;
+        for (int i = 0; i < 11; i++)
+            observed_history[16*i+:16] <= ungray(synced_history[16*i+:16]);
         seen <= seen | observed[3:0];
         previous_lock <= observed[0];
         if (previous_lock && !observed[0]) losses <= losses + 1'b1;

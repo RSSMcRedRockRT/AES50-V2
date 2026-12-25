@@ -1,5 +1,10 @@
 /build/
+/music/
 /.Xil/
+__pycache__/
+*.py[cod]
+*.pcm
+*.vvp
 *.jou
 *.log
 *.vcd

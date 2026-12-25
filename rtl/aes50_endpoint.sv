@@ -1,6 +1,7 @@
 module aes50_endpoint #(
     parameter bit MASTER = 1,
     parameter bit PCM_TEST_PORT = 0,
+    parameter bit ENABLE_FEC = 1,
     parameter integer LOCK_TICKS = 0
 ) (
     input logic audio_clk, rmii_clk, reset,
@@ -72,7 +73,10 @@ module aes50_endpoint #(
 
     aes50_i2s_rx adc (.bclk(codec_bclk), .rst(reset), .ws(codec_adc_ws), .sd(codec_adc_sd),
         .valid(adc_valid), .pcm(adc_pcm));
-    aes50_i2s_tx dac (.bclk(codec_bclk), .rst(reset), .pcm(pcm_out), .ws(codec_dac_ws), .sd(codec_dac_sd));
+    // BCLK changes on audio_clk rising edges. Stage PCM on the opposite edge.
+    logic [47:0] dac_pcm;
+    always_ff @(negedge audio_clk) dac_pcm <= pcm_out;
+    aes50_i2s_tx dac (.bclk(codec_bclk), .rst(reset), .pcm(dac_pcm), .ws(codec_dac_ws), .sd(codec_dac_sd));
     // ADC data is stable from the final right-channel bit to the next sample boundary.
     wire [47:0] source_pcm = PCM_TEST_PORT ? pcm_in : adc_pcm;
 
@@ -136,7 +140,7 @@ module aes50_endpoint #(
     end
     rmii_rx phy_rx (.clk(rmii_clk), .rst(rmii_rst), .crs_dv, .rx_er, .rxd,
         .valid(rx_valid), .error(rx_error), .dibit(rx_dibit));
-    aes50_frame_rx frame_rx (.clk(rmii_clk), .rst(rmii_rst), .valid(rx_valid), .error(rx_error),
+    aes50_frame_rx #(.ENABLE_FEC(ENABLE_FEC)) frame_rx (.clk(rmii_clk), .rst(rmii_rst), .valid(rx_valid), .error(rx_error),
         .dibit(rx_dibit), .accepted, .rejected, .block_data(rx_block), .parity_rows);
     assign rx_overflow = accepted && !rx_write_ready;
     aes50_block_fifo #(.WIDTH(299), .REGISTER_OUTPUT(1), .SHARED_DOMAIN_RESETS(1)) rx_fifo (
