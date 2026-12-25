@@ -184,7 +184,7 @@ def _repair_row(row: list[int], checks: list[int]) -> int:
 
 
 def decode_frame(frame: bytes, *, destination: bytes | None = None, source: bytes | None = None,
-                 user: int | None = None) -> DecodedFrame:
+                 user: int | None = None, enable_fec: bool = True) -> DecodedFrame:
     """Prefer intact MAC frames; only deliver repairs verified by the original FCS."""
     if len(frame) != WIRE_BYTES:
         raise ValueError('unexpected 48 kHz frame length')
@@ -196,18 +196,21 @@ def decode_frame(frame: bytes, *, destination: bytes | None = None, source: byte
     errors = header.errors(destination=destination, source=source, user=user)
     if errors:
         raise ValueError(f'bad 48 kHz header: {errors.name}')
+    if candidate is not None and not enable_fec:
+        raise ValueError('bad MAC FCS: FEC disabled')
     segments = [0] * len(AUDIO_COLUMNS)
     parity_error_rows = 0
     corrected = 0
     for index in range(ROWS):
         offset = HEADER_LAYOUT.size + index * 128
         row = list(unpack('<32I', body[offset:offset + 128]))
-        checks = [row[c] ^ _parity(row, c) for c in (*PARITY_COLUMNS, 31)]
-        if any(checks):
-            parity_error_rows += 1
-            if candidate is not None:
-                corrected += _repair_row(row, checks)
-                candidate[8 + offset:8 + offset + 128] = pack('<32I', *row)
+        if enable_fec:
+            checks = [row[c] ^ _parity(row, c) for c in (*PARITY_COLUMNS, 31)]
+            if any(checks):
+                parity_error_rows += 1
+                if candidate is not None:
+                    corrected += _repair_row(row, checks)
+                    candidate[8 + offset:8 + offset + 128] = pack('<32I', *row)
         for lc, column in enumerate(AUDIO_COLUMNS):
             segments[lc] |= row[column] << (32 * index)
     if candidate is not None:

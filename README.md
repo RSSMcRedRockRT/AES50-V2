@@ -14,14 +14,14 @@
 
 在 Linux 下准备 Vivado 2025.2、FFmpeg、Bash、gzip、sha256sum 和 flock。换电脑或线缆时，先核对 [Vivado 路径和 JTAG 目标](docs/howtouse.md)。
 
-**刚上电**，将本地歌曲放入仓库根目录的 `music/`（首次可用 `mkdir -p music` 创建），在根目录执行以下两条命令。
+**刚上电**，将本地歌曲放入仓库根目录的 `music/`（首次可用 `mkdir -p music` 创建），在根目录执行以下两条命令。`demo.sh` 默认使用已经完成时序优化并实板验证的镜像。
 
 ```bash
 bash demo.sh decode
 bash demo.sh start-pick
 ```
 
-输入歌曲编号并回车。脚本自动恢复镜像、配置两板并写入歌曲。看到 `Verified` 后等写入结束，再从 PCM5102A 试听。断电后重新上电，已有歌单时直接执行 `bash demo.sh start-pick`。
+输入歌曲编号并回车。脚本自动启动 `hw_server`、配置两板并写入歌曲。看到 `Verified` 后等写入结束，再从 PCM5102A 试听。断电后重新上电，已有歌单时直接执行 `bash demo.sh start-pick`。需要使用稳定归档时，在命令前加 `AES50_DEMO_PROFILE=stable`。
 
 | 想做什么 | 在项目根目录执行 |
 | --- | --- |

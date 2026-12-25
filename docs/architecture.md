@@ -9,7 +9,7 @@
 | 位置 | 实际入口 | 对阅读源码的影响 |
 | --- | --- | --- |
 | VCU108 主端 | V2 第一阶段，`tx … build 12.288 --ddr` | 从 SYSCLK2 合成 MCK，定义 `AES50_DDR_SONG` 启用 DDR4、JTAG AXI 和 `ddr_song_player` |
-| UltraZed-EV 从端 | `v2-stage1-stable-20261221` 的 `rx.bit` 和 `rx.ltx` | 以冻结的 `diag.sv`、`core.sv`、`stable.sv` 和 `endpoint.sv` 为准，按 FIFO 顺序播出 |
+| UltraZed-EV 从端 | `build/timing-opt/rx_guard_rebuild/rx.bit` 和 `rx.ltx` | `demo.sh` 默认使用优化版接收镜像，按 FIFO 顺序播出。稳定归档仍可用 `AES50_DEMO_PROFILE=stable` 回退 |
 | 通用接收工程 | `create_board_project.tcl` 的 `rx` 分支 | 使用 `rtl/` 下的顶层和 `aes50_playback`，适合研究严格时隙与参考向量 |
 | 片段演示 | `tx` 构建时提供歌曲目录 | 用 `pcm_song_player` 从片上 ROM 读取 `song.hex`，歌曲内容参与构建 |
 
@@ -184,7 +184,7 @@ sequenceDiagram
 
 ### 为什么实板接收端可以连续播放
 
-`rmii_rx` 从 PHY 引脚产生 `valid`、`error` 和 `dibit`。`aes50_frame_rx` 检查帧格式与校验，给出 `accepted`、`rejected`、`parity_rows`。端点在收帧起始附近获取本地窗口编号 `frame_slot`，将其与收到的块一起入队。接下来由所选接收端决定何时消费。
+`rmii_rx` 从 PHY 引脚产生 `valid`、`error` 和 `dibit`。`aes50_frame_rx` 先检查前导、包头字段和包头 CRC-8，再验证 MAC FCS。`ENABLE_FEC=1` 时，它用行校验定位并修复可纠正的数据位，重新核对 FCS 后才交付音频块。模块给出 `accepted`、`rejected`、`parity_rows` 和纠错计数。端点在收帧起始附近获取本地窗口编号 `frame_slot`，将其与收到的块一起入队。接下来由所选接收端决定何时消费。
 
 | 场景 | 通用 `aes50_playback` | 冻结 `endpoint.sv` |
 | --- | --- | --- |
@@ -238,13 +238,13 @@ sequenceDiagram
 
 [diag.sv](../bench/v2-stage1-stable-20261221/diag.sv) 是实板接收顶层，接入独立调试时钟，采集时钟、同步、RMII 和 DAC 引脚状态。[core.sv](../bench/bench-audio-20261219-v1/core.sv) 连接从端和调试计数。[stable.sv](../bench/bench-audio-20261219-v1/stable.sv) 的 MDC 半周期默认 50 个 RMII 拍，折合约 500 kHz，轮询计数 500,000 拍约 10 ms，实际还要加寄存器事务时间。[endpoint.sv](../bench/v2-stage1-stable-20261221/endpoint.sv) 实现 FIFO 播放。[pcm_test_tone.sv](../bench/bench-audio-20261219-v1/pcm_test_tone.sv) 保留冻结核心的本地测试信号依赖。
 
-[restore.sh](../bench/v2-stage1-stable-20261221/restore.sh) 解压并校验两个镜像及各自的探针。`rx.bit` 用于接收板，[phy_diag.sv](../bench/bench-audio-20261219-v1/phy_diag.sv) 对应的临时诊断镜像由 [probe.tcl](../bench/bench-audio-20261219-v1/probe.tcl) 在发送板上复位、检查 PHY，随后装回指定镜像。主工程的 [program_board.tcl](../vivado/program_board.tcl) 服务常规板卡与片段模式，整曲演示使用 `load_song.tcl`。冻结接收工程重建步骤见[恢复说明](../bench/v2-stage1-stable-20261221/README.md)。
+[demo.sh](../demo.sh) 默认从 `build/timing-opt` 选择优化后的两板镜像，执行 `start-pick`、`pick` 和 `change` 时自动启动本机 `hw_server` 并复用同一套加载流程。设置 `AES50_DEMO_PROFILE=stable` 时，[restore.sh](../bench/v2-stage1-stable-20261221/restore.sh) 会解压并校验稳定归档，再使用归档中的镜像。`rx.bit` 用于接收板，[phy_diag.sv](../bench/bench-audio-20261219-v1/phy_diag.sv) 对应的临时诊断镜像由 [probe.tcl](../bench/bench-audio-20261219-v1/probe.tcl) 在发送板上复位、检查 PHY，随后装回指定镜像。主工程的 [program_board.tcl](../vivado/program_board.tcl) 服务常规板卡与片段模式，整曲演示使用 `load_song.tcl`。冻结接收工程重建步骤见[恢复说明](../bench/v2-stage1-stable-20261221/README.md)。
 
 ## 9. 软件、仿真与上板如何互相核对
 
 | 要核实的行为 | 入口 | 能观测到的范围 |
 | --- | --- | --- |
-| 整曲跨块回绕、饥饿恢复和幅值 | [sw/bench.py](../sw/bench.py) | `Player` 模拟预取与消费，`Receiver` 模拟队列和静音，`render` 从首块时刻输出 WAV，默认内存及时供数 |
+| 整曲跨块回绕、饥饿恢复和幅值 | [sw/bench.py](../sw/bench.py) | `Player` 模拟 DDR 预取与消费，`Receiver` 模拟队列和静音。默认快跑传递块，`--wire` 经过包头 CRC-8、FEC、MAC FCS 和接收 FIFO，再从首块时刻输出 WAV |
 | 严格时隙和同步 | [model.py](../sw/model.py)、[clock.py](../sw/clock.py)、[system.py](../sw/system.py) | 参考时钟、链路延迟、双向调度、故障及 WAV 轨迹 |
 | 数据编码与外部对照 | [wire.py](../sw/wire.py)、[interfaces.py](../sw/interfaces.py)、[compare_v2.py](../sw/compare_v2.py) | 帧布局、I²S、MAC、RMII 位序及外部参考实现差分 |
 | RTL 与向量 | [vectors.py](../sw/vectors.py)、[top_vectors.py](../sw/top_vectors.py)、[测试台](../sim/testbench/)、[Makefile](../Makefile) | `make check-vectors` 核对参考数据，`make sim-top-sgmii` 检查双向桥接，`make sim-rmii` 检查帧与接口 |

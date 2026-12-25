@@ -2,11 +2,16 @@
 
 ## 当前 DDR4 与 FIFO 实板模式
 
+软件模型与当前硬件保持同一条主路径：48 kHz s32le 文件 -> 24 位采样对 -> 每 6 对一个端点块 -> 候选 AES50 线帧 -> 包头 CRC-8、FEC 和 MAC FCS -> 接收 FIFO -> I²S 右移四位。`sw.bench` 默认仍提供快速采样块模式，`--wire` 会实际调用 `sw.wire.encode_frame()` 和 `decode_frame()`。
+
 在仓库根目录执行，输入与 [上板加载](../docs/howtouse.md) 共用同一份 PCM。
 
 ```bash
 python3 -B -m sw.bench build/full/song.pcm build/full/received.wav
 python3 -B -m sw.bench build/full/song.pcm build/full/drop.wav --samples 48000 --drop-block 10
+python3 -B -m sw.bench build/full/song.pcm build/full/wire.wav --samples 600 --wire
+python3 -B -m sw.bench build/full/song.pcm build/full/fec.wav --samples 600 --wire --flip-payload-bit 2 17
+python3 -B -m sw.bench build/full/song.pcm build/full/no-fec.wav --samples 600 --wire --no-fec --flip-payload-bit 2 17
 ```
 
 默认输出一整轮 48 kHz 双声道 24 位 WAV。`--samples` 按采样对计，超过曲长自动回绕。每六对一块，曲末连续填入下一轮。`--drop-block` 模拟丢包，`--reject-block` 模拟拒收，块号从 0 开始。空队列输出静音，连续缺块只在从播放进入静音时记一次。下个有效块到达即恢复。输出采用冻结接收端的有符号算术右移四位。
